@@ -4,13 +4,22 @@
 
 export const APP = {
   name: 'Lire, compter et s’amuser\u00a0!',
-  version: '1.23.5',
+  version: '1.23.6',
   author: 'Michaël Durieux',
   contact: 'Michael.Durieux@gmail.com', // remarques, bugs, idées d'évolution
 };
 
 /** Journal des modifications, de la plus récente à la plus ancienne. */
 export const CHANGELOG = [
+  {
+    version: '1.23.6',
+    date: '2026-11-29',
+    changes: [
+      'Monnaie : des pièces et des billets plus gros, le montant bien au milieu.',
+      'Coloriage magique : les pastilles de couleur restent dans leur bouton.',
+      'Jouer à plusieurs, téléphone en portrait : seulement la photo et le score de chacun (plus de prénoms coupés), bien alignés avec les boutons du son et de la voix.',
+    ],
+  },
   {
     version: '1.23.5',
     date: '2026-11-26',
