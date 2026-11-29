@@ -1759,9 +1759,11 @@ html:has(.parents .parent-tabs) { scroll-padding-top: calc(var(--safe-top) + 84p
 }
 
 /* monnaie : pièces et billets (le montant est toujours écrit) */
-.stage-money { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; max-width: 360px; }
+.stage-money { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; max-width: 420px; }
+/* le montant et « € » ensemble, au milieu de la pièce */
 .coin {
-  display: inline-grid; place-items: center; grid-auto-flow: column; gap: 1px;
+  display: inline-flex; align-items: baseline; justify-content: center; gap: 1px; line-height: 1; padding-top: 0.1em;
+  align-content: center; flex-wrap: wrap;
   width: 54px; height: 54px; border-radius: 50%; font-weight: 700; font-size: 0.85rem; color: #3b2a05;
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18), inset 0 0 0 5px var(--ring);
 }
@@ -1778,6 +1780,11 @@ html:has(.parents .parent-tabs) { scroll-padding-top: calc(var(--safe-top) + 84p
 .note-10 { background: #f4a7a0; }
 .note-20 { background: #9ec5f0; }
 .note-50 { background: #f6c27a; }
+/* à compter : des pièces et des billets bien visibles */
+.stage-money .coin, .price-paid .coin { width: 78px; height: 78px; font-size: 1.15rem; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18), inset 0 0 0 7px var(--ring); }
+.stage-money .coin b, .price-paid .coin b { font-size: 2.1rem; }
+.stage-money .note, .price-paid .note { width: 116px; height: 62px; border-radius: 10px; font-size: 1.15rem; }
+.stage-money .note b, .price-paid .note b { font-size: 1.8rem; }
 .stage-price { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .price-item { font-size: min(90px, 22vw); line-height: 1.1; }
 .price-tag {
@@ -2115,12 +2122,12 @@ body[data-season="ete"] { background: #fffbea; }
 .magic-palette { display: flex; flex-direction: column; gap: 8px; }
 .magic-buttons { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; }
 .magic-color {
-  min-width: 0; min-height: 60px; border-radius: 16px; background: var(--card); display: flex; flex-direction: column;
+  min-width: 0; min-height: 60px; padding: 7px 4px; border-radius: 16px; background: var(--card); display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 2px; box-shadow: 0 4px 0 var(--line), inset 0 0 0 3px var(--line);
 }
 .magic-color.on { box-shadow: 0 4px 0 var(--line), inset 0 0 0 4px var(--ink); transform: translateY(-3px); }
 .magic-color.hint { animation: glow 1s ease-in-out infinite; }
-.magic-swatch { width: 30px; height: 30px; border-radius: 50%; background: var(--paint); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.15); }
+.magic-swatch { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--paint); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.15); }
 .magic-n { font-size: 1.15rem; font-weight: 700; line-height: 1; }
 .magic-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 1.2rem; }
 .magic-key b { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--card); box-shadow: inset 0 0 0 2px var(--line); }
@@ -2227,7 +2234,8 @@ body[data-season="ete"] { background: #fffbea; }
   .pz-model { height: 48px; }
   .memory-grid { gap: 6px; width: min(100%, calc((100dvh - 80px) * var(--cols) / var(--rows))); }
   .magic-drawing { width: min(100%, calc(100dvh - 80px)); }
-  .magic-color { min-height: 52px; }
+  .magic-color { min-height: 52px; padding: 5px 4px; }
+  .magic-swatch { width: 24px; height: 24px; }
   .dots-drawing { width: min(100%, calc(100dvh - 76px)); }
   .stage-flag .flag { width: min(100%, 240px, calc((100dvh - 130px) * 1.5)); }
   /* la carte prend plus de place que la consigne */
@@ -2483,16 +2491,18 @@ body[data-season="ete"] { background: #fffbea; }
 .duo-player:not(.turn) .duo-name { display: none; }
 /* téléphone en portrait : le son et la voix prennent la place des prénoms ; qui joue se voit au grand
    portrait entouré (et au portrait à côté de la consigne) */
-@media (max-width: 439px) {
+@media (max-width: 439px), (orientation: portrait) and (max-width: 600px) {
   .duo-player.turn .duo-name { display: none; }
 }
 .duo-points { flex: none; font-size: 0.95rem; }
 .duo-score .progress { gap: 3px; }
 .duo-score .step { width: 8px; height: 8px; }
 .duo-score .step.current { box-shadow: 0 0 0 2px var(--accent) inset; }
-@media (min-width: 440px) {
+@media (min-width: 601px), (orientation: landscape) and (min-width: 440px) {
   .duo-player:not(.turn) .duo-name { display: inline; }
 }
+/* les petits points de la partie dépassent sous la barre : les portraits restent alignés avec les boutons */
+.duo-score { margin-bottom: -12px; }
 /* à trois ou plus : les autres joueurs en plus petit, leur score dans une pastille sur leur portrait ;
    à cinq ou six sur un téléphone, leurs portraits se chevauchent, sans pastille (tout tient dans la barre) */
 .duo-score.many .duo-players { gap: 2px; }
