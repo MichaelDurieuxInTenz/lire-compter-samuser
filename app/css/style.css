@@ -3791,6 +3791,12 @@ body.a11y-contrast { background: #fff !important; color: #000; }
   .screen.play:has(> .stage) > .choices { grid-area: zone; margin: 0; align-self: center; }
   .screen.play:has(> .stage) > .feedback { grid-area: fb; }
   .screen.play:not(:has(> .stage)) { max-width: 760px; }
+  /* les grilles et les dessins prennent la hauteur de leur colonne (plus de consigne au-dessus) */
+  .sudoku { width: min(100%, 640px, calc(100dvh / var(--zoom, 1) - 170px)); }
+  .memory-grid { width: min(100%, 760px, calc((100dvh / var(--zoom, 1) - 170px) * var(--cols) / var(--rows))); }
+  .puzzle-board { width: min(100%, 620px, calc(100dvh / var(--zoom, 1) - 170px)); }
+  .stage-column > :first-child { zoom: 1.5; }
+  .stage-money { zoom: 1.35; }
   /* le dessin caché prend toute la hauteur de sa colonne */
   .picross, .stage-picross:has(.pc-legend) .picross {
     --cell: min(80px,
