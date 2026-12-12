@@ -4,13 +4,21 @@
 
 export const APP = {
   name: 'Lire, compter et s’amuser\u00a0!',
-  version: '1.23.6',
+  version: '1.24.0',
   author: 'Michaël Durieux',
   contact: 'Michael.Durieux@gmail.com', // remarques, bugs, idées d'évolution
 };
 
 /** Journal des modifications, de la plus récente à la plus ancienne. */
 export const CHANGELOG = [
+  {
+    version: '1.24.0',
+    date: '2026-12-12',
+    changes: [
+      'Grand écran en paysage (écran de voiture, ordinateur) : l’app utilise toute la surface. L’accueil et les listes de jeux s’étalent sur la largeur, et dans les jeux le dessin est à gauche, la consigne et les réponses à droite.',
+      'Le dessin caché est plus clair : la consigne explique les nombres de gauche (lignes) et du haut (colonnes), un exemple sous les petites grilles montre « 3 » et « 1 1 », une ligne qui a trop de cases coloriées est signalée par « ! », et après « Vérifier » les cases coloriées en trop restent marquées jusqu’à ce qu’on les efface.',
+    ],
+  },
   {
     version: '1.23.6',
     date: '2026-11-29',

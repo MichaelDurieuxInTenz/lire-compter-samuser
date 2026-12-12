@@ -2256,7 +2256,7 @@ function symmetryZone(ctx) {
 
 function picrossZone(ctx) {
   const { q } = ctx;
-  const { cols, rows, rowClues, colClues, solution, given, colors, name } = q.stage;
+  const { cols, rows, rowClues, colClues, solution, given, colors, name, legend } = q.stage;
   const goal = new Set(solution);
   const filled = new Set(given); // les cases données sont déjà coloriées (et ne s'effacent pas)
   const crossed = new Set(); // les croix : des cases que l'enfant sait vides
@@ -2276,10 +2276,25 @@ function picrossZone(ctx) {
     cells[i].classList.toggle('crossed', crossed.has(i));
     cells[i].setAttribute('aria-label', cellLabel(i));
   };
-  // une ligne (ou une colonne) qui a ses bons nombres est barrée
+  // une ligne (ou une colonne) qui a ses bons nombres est barrée ; celle qui a déjà trop de cases
+  // coloriées (plus que ses nombres, ou un groupe plus long que le plus grand) est signalée par « ! »
+  const tooMany = (line, clue) => {
+    const groups = runs(line).split(',').filter(Boolean).map(Number);
+    const sum = clue.reduce((a, b) => a + b, 0);
+    return groups.reduce((a, b) => a + b, 0) > sum || groups.some((g) => g > Math.max(0, ...clue));
+  };
+  // une ligne où « Vérifier » a montré une case en trop n'est pas finie, même si ses nombres y sont
+  const hasWrong = (indices) => indices.some((i) => cells[i].classList.contains('wrong'));
+  const markClue = (el, line, clue, label, indices) => {
+    const done = runs(line) === clue.join(',') && !hasWrong(indices);
+    const over = !done && tooMany(line, clue);
+    el.classList.toggle('done', done);
+    el.classList.toggle('over', over);
+    el.setAttribute('aria-label', `${label} : ${clue.length ? clue.join(', ') : 'aucune case'}${done ? ', fini' : over ? ', trop de cases coloriées' : ''}`);
+  };
   const refreshClues = () => {
-    rowEls.forEach((el, r) => el.classList.toggle('done', runs(lineOf(r)) === rowClues[r].join(',')));
-    colEls.forEach((el, c) => el.classList.toggle('done', runs(colOf(c)) === colClues[c].join(',')));
+    rowEls.forEach((el, r) => markClue(el, lineOf(r), rowClues[r], `Ligne ${r + 1}`, Array.from({ length: cols }, (_, c) => r * cols + c)));
+    colEls.forEach((el, c) => markClue(el, colOf(c), colClues[c], `Colonne ${c + 1}`, Array.from({ length: rows }, (_, r) => r * cols + c)));
   };
   const finished = () => filled.size === goal.size && [...goal].every((i) => filled.has(i));
   const win = () => {
@@ -2353,13 +2368,28 @@ function picrossZone(ctx) {
     if (finished()) return win();
     const wrong = [...filled].filter((i) => !goal.has(i));
     const missing = solution.filter((i) => !filled.has(i));
+    // les cases coloriées en trop restent marquées (« ! ») jusqu'à ce que l'enfant y touche
     wrong.forEach((i) => cells[i].classList.add('wrong'));
-    setTimeout(() => wrong.forEach((i) => cells[i].classList.remove('wrong')), 1600);
-    if (ctx.session.attempts >= 1) missing.forEach((i) => cells[i].classList.add('hint'));
-    markWrong(ctx, {
-      message: wrong.length ? 'Regarde bien les nombres : une case est en trop !' : `Il manque ${missing.length} case${missing.length > 1 ? 's' : ''} !`,
-      given: `${filled.size} cases`,
-    });
+    refreshClues();
+    // à partir de la deuxième erreur, les cases qui manquent sont entourées (sans leur croix)
+    const help = ctx.session.attempts >= 1;
+    if (help) {
+      missing.forEach((i) => {
+        crossed.delete(i);
+        cells[i].classList.add('hint');
+        draw(i);
+      });
+    }
+    let message;
+    if (wrong.length) {
+      message = wrong.length === 1
+        ? 'Une case est coloriée en trop : touche-la pour l’effacer.'
+        : 'Des cases sont coloriées en trop : touche-les pour les effacer.';
+    } else {
+      message = `Il manque ${missing.length} case${missing.length > 1 ? 's' : ''} !`;
+    }
+    if (help && missing.length) message += ' Colorie les cases entourées.';
+    markWrong(ctx, { message, given: `${filled.size} cases` });
   };
   const tools = [['fill', '✏️ Colorier'], ['cross', '✕ Croix']].map(([id, text]) => h('button', {
     class: `pc-tool${id === tool ? ' on' : ''}`, 'data-tool': id, 'aria-pressed': String(id === tool),
@@ -2376,7 +2406,15 @@ function picrossZone(ctx) {
     h('button', { class: 'big-btn primary validate-btn', onclick: validate }, '✔ Vérifier'));
   cells.forEach((_, i) => draw(i));
   refreshClues();
-  return { stage: h('div', { class: 'stage stage-picross' }, board), zone };
+  // petites grilles : un exemple sous la grille (« 3 » = trois cases à la suite, « 1 1 » = une case,
+  // un blanc, une case)
+  const square = (on) => h('i', { class: on ? 'on' : '' });
+  const example = (clue, line, label) => h('span', { class: 'pc-example', role: 'img', 'aria-label': label },
+    h('b', {}, clue), h('span', { class: 'pc-arrow', 'aria-hidden': 'true' }, '→'), h('span', { class: 'pc-squares' }, line.map(square)));
+  const legendEl = legend ? h('div', { class: 'pc-legend' },
+    example('3', [1, 1, 1], '3 : trois cases coloriées à la suite'),
+    example('1 1', [1, 0, 1], '1 1 : une case, un blanc, puis une case')) : null;
+  return { stage: h('div', { class: 'stage stage-picross' }, board, legendEl), zone };
 }
 
 // ---- Le puzzle : toucher deux pièces pour les échanger

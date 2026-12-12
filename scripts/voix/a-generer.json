@@ -9801,15 +9801,6 @@
   "file": "fr/06fd032201df7b7c.mp3"
  },
  {
-  "key": "fr|1|Colorie les cases pour trouver le dessin caché.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "phrase",
-  "text": "Colorie les cases pour trouver le dessin caché.",
-  "voice": "estelle",
-  "file": "fr/083a3e49775e131b.mp3"
- },
- {
   "key": "fr|1|Demain, ce sera mercredi.",
   "lang": "fr",
   "rate": 1,
@@ -20448,6 +20439,15 @@
   "file": "fr/3e9dcb3edce1ae13.mp3"
  },
  {
+  "key": "fr|1|Colorie les cases entourées.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Colorie les cases entourées.",
+  "voice": "estelle",
+  "file": "fr/6eda67317fcac0e4.mp3"
+ },
+ {
   "key": "fr|1|Touche le point qui brille !",
   "lang": "fr",
   "rate": 1,
@@ -28591,6 +28591,15 @@
   "text": "La grenouille doit aller plus loin.",
   "voice": "estelle",
   "file": "fr/3369ab897def6109.mp3"
+ },
+ {
+  "key": "fr|1|Un dessin est caché dans la grille.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Un dessin est caché dans la grille.",
+  "voice": "estelle",
+  "file": "fr/5533991e046cdc4a.mp3"
  },
  {
   "key": "en|0.9|Mia brushes her teeth every morning.",
@@ -39636,6 +39645,15 @@
   "file": "fr/a9d879adf957b1c8.mp3"
  },
  {
+  "key": "fr|1|Mets une croix sur les cases qui restent blanches.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Mets une croix sur les cases qui restent blanches.",
+  "voice": "estelle",
+  "file": "fr/12a5a56f85bd2964.mp3"
+ },
+ {
   "key": "fr|1|Oui, le magasin du boulanger, c'est la boulangerie.",
   "lang": "fr",
   "rate": 1,
@@ -41661,6 +41679,15 @@
   "file": "fr/6683bd20b9631831.mp3"
  },
  {
+  "key": "fr|1|Chaque nombre dit combien de cases colorier à la suite.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Chaque nombre dit combien de cases colorier à la suite.",
+  "voice": "estelle",
+  "file": "fr/59b1693683821ca9.mp3"
+ },
+ {
   "key": "fr|1|Qui dit : « Je vais vous préparer une soupe au caillou !",
   "lang": "fr",
   "rate": 1,
@@ -42433,6 +42460,15 @@
   "text": "Quel mot désigne la science qui étudie les êtres vivants ?",
   "voice": "estelle",
   "file": "fr/187887d94d2ace5c.mp3"
+ },
+ {
+  "key": "fr|1|Une case est coloriée en trop : touche-la pour l'effacer.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Une case est coloriée en trop : touche-la pour l'effacer.",
+  "voice": "estelle",
+  "file": "fr/520abd767299a9f1.mp3"
  },
  {
   "key": "fr|1|Regarde : la moitié, c'est partager en deux parts égales.",
@@ -44955,6 +44991,15 @@
   "file": "fr/dabb31ef7481f461.mp3"
  },
  {
+  "key": "fr|1|Des cases sont coloriées en trop : touche-les pour les effacer.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Des cases sont coloriées en trop : touche-les pour les effacer.",
+  "voice": "estelle",
+  "file": "fr/63b12ad3d5389f63.mp3"
+ },
+ {
   "key": "fr|1|Compte les minutes de 5 en 5, en suivant les nombres du cadran.",
   "lang": "fr",
   "rate": 1,
@@ -45295,6 +45340,15 @@
   "text": "Quel fleuve traverse Lyon et se jette dans la mer Méditerranée ?",
   "voice": "estelle",
   "file": "fr/67cf0e4917ec71d3.mp3"
+ },
+ {
+  "key": "fr|1|Colorie les cases pour trouver le dessin caché.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Colorie les cases pour trouver le dessin caché.",
+  "voice": "estelle",
+  "file": "fr/083a3e49775e131b.mp3"
  },
  {
   "key": "fr|1|La loi de séparation des Églises et de l'État est votée en 1905.",
@@ -50139,15 +50193,6 @@
   "file": "fr/7613b98e2e521ef8.mp3"
  },
  {
-  "key": "fr|1|Chaque nombre dit combien de cases se suivent sur la ligne ou la colonne.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "phrase",
-  "text": "Chaque nombre dit combien de cases se suivent sur la ligne ou la colonne.",
-  "voice": "estelle",
-  "file": "fr/b6bb7d612e5523ed.mp3"
- },
- {
   "key": "fr|1|Oui : pendant un siège, l'ennemi encercle le château pour affamer ses défenseurs.",
   "lang": "fr",
   "rate": 1,
@@ -50236,6 +50281,15 @@
   "text": "Oui : les lois de 1875 organisent la Troisième République, qui dure jusqu'en 1940.",
   "voice": "estelle",
   "file": "fr/687d7f1d93536f45.mp3"
+ },
+ {
+  "key": "fr|1|Les nombres à gauche sont pour les lignes, les nombres en haut pour les colonnes.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Les nombres à gauche sont pour les lignes, les nombres en haut pour les colonnes.",
+  "voice": "estelle",
+  "file": "fr/947935bc6a24c4e4.mp3"
  },
  {
   "key": "fr|1|Oui : depuis 2013, la Charte de la laïcité est affichée dans les écoles publiques.",
@@ -52101,6 +52155,15 @@
   "file": "fr/d2f82482cc97e174.mp3"
  },
  {
+  "key": "fr|1|Chaque nombre dit combien de cases se suivent sur la ligne ou la colonne.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Chaque nombre dit combien de cases se suivent sur la ligne ou la colonne.",
+  "voice": "estelle",
+  "file": "fr/b6bb7d612e5523ed.mp3"
+ },
+ {
   "key": "en|0.9|banana",
   "lang": "en",
   "rate": 0.9,
@@ -52324,15 +52387,6 @@
   "text": "Écoute bien la phrase.",
   "voice": "estelle",
   "file": "fr/f68e2c1e088a99d2.mp3"
- },
- {
-  "key": "fr|1|Les nombres disent combien de cases se suivent, sur chaque ligne et sur chaque colonne.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "phrase",
-  "text": "Les nombres disent combien de cases se suivent, sur chaque ligne et sur chaque colonne.",
-  "voice": "estelle",
-  "file": "fr/8a6bff4696f1da56.mp3"
  },
  {
   "key": "fr|1|Aide le chien à trouver l'os, au centre.",
@@ -53026,6 +53080,15 @@
   "text": "Pour manger ta soupe, que prends-tu ?",
   "voice": "estelle",
   "file": "fr/6e8ec4614ca46f0d.mp3"
+ },
+ {
+  "key": "fr|1|Quand il y a deux nombres, il y a deux groupes de cases, avec au moins une case vide entre eux.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Quand il y a deux nombres, il y a deux groupes de cases, avec au moins une case vide entre eux.",
+  "voice": "estelle",
+  "file": "fr/735f935f72124b58.mp3"
  },
  {
   "key": "fr|0.8|la",
@@ -131688,132 +131751,6 @@
   "file": "fr/2fd49214cec47159.mp3"
  },
  {
-  "key": "fr|1|Il est tout au nord, autour du pôle Nord.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "phrase",
-  "text": "Il est tout au nord, autour du pôle Nord.",
-  "voice": "estelle",
-  "file": "fr/0fd3d27d9141ae2b.mp3"
- },
- {
-  "key": "fr|1|Comment savoir ce que ressent un copain ?",
-  "lang": "fr",
-  "rate": 1,
-  "type": "phrase",
-  "text": "Comment savoir ce que ressent un copain ?",
-  "voice": "estelle",
-  "file": "fr/729ffc5a075c78e0.mp3"
- },
- {
-  "key": "fr|1|des ballons",
-  "lang": "fr",
-  "rate": 1,
-  "type": "phrase",
-  "text": "des ballons",
-  "voice": "estelle",
-  "file": "fr/9c458201e61ba0ab.mp3"
- },
- {
-  "key": "fr|1|Pars de la Tchéquie et va vers le nord-est.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "phrase",
-  "text": "Pars de la Tchéquie et va vers le nord-est.",
-  "voice": "estelle",
-  "file": "fr/51c94c3ab8984cd0.mp3"
- },
- {
-  "key": "fr|1|Une goutte d'huile tombe sur ton tee-shirt.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "phrase",
-  "text": "Une goutte d'huile tombe sur ton tee-shirt.",
-  "voice": "estelle",
-  "file": "fr/e779b36acfdced55.mp3"
- },
- {
-  "key": "fr|1|On ne met jamais les doigts dans une prise.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "phrase",
-  "text": "On ne met jamais les doigts dans une prise.",
-  "voice": "estelle",
-  "file": "fr/d34acf4e38a82fb1.mp3"
- },
- {
-  "key": "fr|1|2 fois 100 ?",
-  "lang": "fr",
-  "rate": 1,
-  "type": "phrase",
-  "text": "2 fois 100 ?",
-  "voice": "estelle",
-  "file": "fr/ac8027955fce0bc5.mp3"
- },
- {
-  "key": "fr|1|100 fois 9 ?",
-  "lang": "fr",
-  "rate": 1,
-  "type": "phrase",
-  "text": "100 fois 9 ?",
-  "voice": "estelle",
-  "file": "fr/6ffb05ed572aeb0b.mp3"
- },
- {
-  "key": "en|0.9|ninety-seven",
-  "lang": "en",
-  "rate": 0.9,
-  "type": "phrase",
-  "text": "ninety-seven",
-  "voice": "estelle",
-  "file": "en/735f36db6fea7366.mp3"
- },
- {
-  "key": "en|0.9|eighty-eight",
-  "lang": "en",
-  "rate": 0.9,
-  "type": "phrase",
-  "text": "eighty-eight",
-  "voice": "estelle",
-  "file": "en/5929e2b3dff1ac8c.mp3"
- },
- {
-  "key": "en|0.9|seventy-four",
-  "lang": "en",
-  "rate": 0.9,
-  "type": "phrase",
-  "text": "seventy-four",
-  "voice": "estelle",
-  "file": "en/67fc630facd62198.mp3"
- },
- {
-  "key": "en|0.8|ninety-eight",
-  "lang": "en",
-  "rate": 0.8,
-  "type": "phrase",
-  "text": "ninety-eight",
-  "voice": "estelle",
-  "file": "en/d5f1b309575939b1.mp3"
- },
- {
-  "key": "fr|1|Les fleurs poussent, car elles ont de l'eau.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "phrase",
-  "text": "Les fleurs poussent, car elles ont de l'eau.",
-  "voice": "estelle",
-  "file": "fr/6c820e8d81725241.mp3"
- },
- {
-  "key": "fr|1|Autrefois, le boulanger travaillait la nuit.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "phrase",
-  "text": "Autrefois, le boulanger travaillait la nuit.",
-  "voice": "estelle",
-  "file": "fr/aa864a9ea777991f.mp3"
- },
- {
   "key": "fr|1|À toi,",
   "lang": "fr",
   "rate": 1,
@@ -132093,6 +132030,15 @@
   "file": "fr/fd2426de3e98ccb0.mp3"
  },
  {
+  "key": "fr|1|Autrefois,",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "Autrefois,",
+  "voice": "estelle",
+  "file": "fr/170e5dfe69fbf5db.mp3"
+ },
+ {
   "key": "fr|1|poisson,",
   "lang": "fr",
   "rate": 1,
@@ -132136,15 +132082,6 @@
   "text": "souris,",
   "voice": "estelle",
   "file": "fr/7bc767097cdff3b0.mp3"
- },
- {
-  "key": "fr|1|Autrefois,",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "Autrefois,",
-  "voice": "estelle",
-  "file": "fr/170e5dfe69fbf5db.mp3"
  },
  {
   "key": "fr|1|nez,",
@@ -155682,6 +155619,15 @@
   "file": "fr/853005cfcaddc97e.mp3"
  },
  {
+  "key": "fr|1|Pars de la Tchéquie",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "Pars de la Tchéquie",
+  "voice": "estelle",
+  "file": "fr/08e7cfb1d68ab409.mp3"
+ },
+ {
   "key": "fr|1|tu peux acheter la petite voiture,",
   "lang": "fr",
   "rate": 1,
@@ -155986,6 +155932,15 @@
   "text": "ce sont des outils !",
   "voice": "estelle",
   "file": "fr/65a262a96da0ff63.mp3"
+ },
+ {
+  "key": "fr|1|Les fleurs poussent,",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "Les fleurs poussent,",
+  "voice": "estelle",
+  "file": "fr/01b89d03886eec4c.mp3"
  },
  {
   "key": "fr|1|100",
@@ -157581,6 +157536,24 @@
   "file": "fr/bb805e29f526b912.mp3"
  },
  {
+  "key": "fr|1|Il est tout au nord,",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "Il est tout au nord,",
+  "voice": "estelle",
+  "file": "fr/0b809dad8429ce92.mp3"
+ },
+ {
+  "key": "fr|1|autour du pôle Nord.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "autour du pôle Nord.",
+  "voice": "estelle",
+  "file": "fr/331d77f023849c04.mp3"
+ },
+ {
   "key": "fr|1|Interrupteur fermé :",
   "lang": "fr",
   "rate": 1,
@@ -158490,6 +158463,15 @@
   "file": "fr/61a3e7cf97e1d2e3.mp3"
  },
  {
+  "key": "fr|1|car elles ont de l'eau.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "car elles ont de l'eau.",
+  "voice": "estelle",
+  "file": "fr/beeea9cc43a32ff4.mp3"
+ },
+ {
   "key": "fr|1|Il y a 12 issues en tout,",
   "lang": "fr",
   "rate": 1,
@@ -158884,6 +158866,15 @@
   "text": "c'est comme trois tortues :",
   "voice": "estelle",
   "file": "fr/4c9b00ff4c557bc6.mp3"
+ },
+ {
+  "key": "fr|1|et va vers le nord-est.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "et va vers le nord-est.",
+  "voice": "estelle",
+  "file": "fr/7631a6fbc8a6332e.mp3"
  },
  {
   "key": "fr|1|on ne voit plus le sel,",
@@ -166698,6 +166689,15 @@
   "file": "fr/11783009bb5bc805.mp3"
  },
  {
+  "key": "fr|1|le boulanger travaillait la nuit.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "le boulanger travaillait la nuit.",
+  "voice": "estelle",
+  "file": "fr/8d193e6f3c3d7039.mp3"
+ },
+ {
   "key": "fr|1|Pour mesurer le poids d'un melon,",
   "lang": "fr",
   "rate": 1,
@@ -173419,87 +173419,6 @@
   "text": "comme le Soleil.",
   "voice": "estelle",
   "file": "fr/78373c1f15a55d42.mp3"
- },
- {
-  "key": "fr|1|je mets un pull.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "je mets un pull.",
-  "voice": "estelle",
-  "file": "fr/20c6b098a28e3972.mp3"
- },
- {
-  "key": "fr|1|Pour savoir si un objet est en fer,",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "Pour savoir si un objet est en fer,",
-  "voice": "estelle",
-  "file": "fr/b37da3ebba8a61c5.mp3"
- },
- {
-  "key": "fr|1|5 fois 3,",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "5 fois 3,",
-  "voice": "estelle",
-  "file": "fr/ac51e97ceb0bac54.mp3"
- },
- {
-  "key": "fr|1|il y a 4 poissons.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "il y a 4 poissons.",
-  "voice": "estelle",
-  "file": "fr/112fec7aacfbdec4.mp3"
- },
- {
-  "key": "fr|1|7 photos par page.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "7 photos par page.",
-  "voice": "estelle",
-  "file": "fr/147352639f12deae.mp3"
- },
- {
-  "key": "fr|1|9 photos par page.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "9 photos par page.",
-  "voice": "estelle",
-  "file": "fr/9c2f7b68d90589f9.mp3"
- },
- {
-  "key": "fr|1|c'est 3000 mètres.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "c'est 3000 mètres.",
-  "voice": "estelle",
-  "file": "fr/65846b9581afe94f.mp3"
- },
- {
-  "key": "fr|1|ou 5 centimètres ?",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "ou 5 centimètres ?",
-  "voice": "estelle",
-  "file": "fr/929513ce41333320.mp3"
- },
- {
-  "key": "fr|1|Hugo se sent fier.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "Hugo se sent fier.",
-  "voice": "estelle",
-  "file": "fr/412fb4eadecd364e.mp3"
  },
  {
   "key": "fr|1|Bravo",
@@ -182862,6 +182781,15 @@
   "file": "fr/f5095ebce5a41002.mp3"
  },
  {
+  "key": "fr|1|cueille 21 fleurs :",
+  "lang": "fr",
+  "rate": 1,
+  "type": "segment",
+  "text": "cueille 21 fleurs :",
+  "voice": "estelle",
+  "file": "fr/3caffbc7c12fbcec.mp3"
+ },
+ {
   "key": "fr|1|plus",
   "lang": "fr",
   "rate": 1,
@@ -183654,6 +183582,15 @@
   "file": "fr/05c0c4b9f31c5925.mp3"
  },
  {
+  "key": "fr|1|il y a",
+  "lang": "fr",
+  "rate": 1,
+  "type": "morceau",
+  "text": "il y a",
+  "voice": "estelle",
+  "file": "fr/4d9b132bdcea7a55.mp3"
+ },
+ {
   "key": "fr|1|fraises",
   "lang": "fr",
   "rate": 1,
@@ -183661,6 +183598,15 @@
   "text": "fraises",
   "voice": "estelle",
   "file": "fr/3ca125040c17def3.mp3"
+ },
+ {
+  "key": "fr|1|poissons.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "morceau",
+  "text": "poissons.",
+  "voice": "estelle",
+  "file": "fr/94d4c766cbff5737.mp3"
  },
  {
   "key": "fr|1|Entre quels milliers se trouve",
@@ -183681,15 +183627,6 @@
   "file": "fr/fc560d54ab5e5ad4.mp3"
  },
  {
-  "key": "fr|1|il y a",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "il y a",
-  "voice": "estelle",
-  "file": "fr/4d9b132bdcea7a55.mp3"
- },
- {
   "key": "fr|1|L'horloge montre",
   "lang": "fr",
   "rate": 1,
@@ -183706,15 +183643,6 @@
   "text": "Quelle est la moitié de",
   "voice": "estelle",
   "file": "fr/2d0a8ab92f0796a9.mp3"
- },
- {
-  "key": "fr|1|poissons.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "poissons.",
-  "voice": "estelle",
-  "file": "fr/94d4c766cbff5737.mp3"
  },
  {
   "key": "fr|1|fraises entre",
@@ -185589,15 +185517,6 @@
   "file": "fr/935b8e3b0e52c787.mp3"
  },
  {
-  "key": "fr|1|fleurs :",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "fleurs :",
-  "voice": "estelle",
-  "file": "fr/8716c54bdefbfca7.mp3"
- },
- {
   "key": "fr|1|Mets la moitié de",
   "lang": "fr",
   "rate": 1,
@@ -185688,15 +185607,6 @@
   "file": "fr/06ed05a75a2b1248.mp3"
  },
  {
-  "key": "fr|1|cueille",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "cueille",
-  "voice": "estelle",
-  "file": "fr/c762004a5a94735b.mp3"
- },
- {
   "key": "fr|1|Chaque lapin a",
   "lang": "fr",
   "rate": 1,
@@ -185722,6 +185632,15 @@
   "text": "mille.",
   "voice": "estelle",
   "file": "fr/855fee1ad171fc50.mp3"
+ },
+ {
+  "key": "fr|1|fleurs :",
+  "lang": "fr",
+  "rate": 1,
+  "type": "morceau",
+  "text": "fleurs :",
+  "voice": "estelle",
+  "file": "fr/8716c54bdefbfca7.mp3"
  },
  {
   "key": "fr|1|carottes entre ses",
@@ -185803,6 +185722,15 @@
   "text": "Un vélo coûte",
   "voice": "estelle",
   "file": "fr/983df3e829ee8b75.mp3"
+ },
+ {
+  "key": "fr|1|cueille",
+  "lang": "fr",
+  "rate": 1,
+  "type": "morceau",
+  "text": "cueille",
+  "voice": "estelle",
+  "file": "fr/c762004a5a94735b.mp3"
  },
  {
   "key": "fr|1|fleurs,",
@@ -186813,6 +186741,15 @@
   "file": "fr/17db5a67e95c251c.mp3"
  },
  {
+  "key": "fr|1|photos par page.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "morceau",
+  "text": "photos par page.",
+  "voice": "estelle",
+  "file": "fr/b8c8bd6b66b73583.mp3"
+ },
+ {
   "key": "fr|1|Deux chiens pèsent",
   "lang": "fr",
   "rate": 1,
@@ -187045,6 +186982,15 @@
   "text": "Deux tortues pèsent",
   "voice": "estelle",
   "file": "fr/cb5b58731c84182f.mp3"
+ },
+ {
+  "key": "fr|1|centimètres ?",
+  "lang": "fr",
+  "rate": 1,
+  "type": "morceau",
+  "text": "centimètres ?",
+  "voice": "estelle",
+  "file": "fr/61a8a044c121bdc8.mp3"
  },
  {
   "key": "fr|1|images de moins que",
@@ -187929,15 +187875,6 @@
   "file": "fr/5f6992548bf3012a.mp3"
  },
  {
-  "key": "fr|1|centimètres ?",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "centimètres ?",
-  "voice": "estelle",
-  "file": "fr/61a8a044c121bdc8.mp3"
- },
- {
   "key": "fr|1|trapèzes",
   "lang": "fr",
   "rate": 1,
@@ -188503,15 +188440,6 @@
   "text": "bonbons entre ses",
   "voice": "estelle",
   "file": "fr/f2a8534e8d2dbc35.mp3"
- },
- {
-  "key": "fr|1|photos par page.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "photos par page.",
-  "voice": "estelle",
-  "file": "fr/b8c8bd6b66b73583.mp3"
  },
  {
   "key": "fr|1|des vaches ?",
@@ -190062,6 +189990,15 @@
   "file": "fr/98d6e60300705c70.mp3"
  },
  {
+  "key": "fr|1|je mets un pull.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "morceau",
+  "text": "je mets un pull.",
+  "voice": "estelle",
+  "file": "fr/20c6b098a28e3972.mp3"
+ },
+ {
   "key": "fr|1|ballons de plus.",
   "lang": "fr",
   "rate": 1,
@@ -190080,6 +190017,15 @@
   "file": "fr/a793721f2e759157.mp3"
  },
  {
+  "key": "fr|1|Pour savoir si un objet est en fer,",
+  "lang": "fr",
+  "rate": 1,
+  "type": "morceau",
+  "text": "Pour savoir si un objet est en fer,",
+  "voice": "estelle",
+  "file": "fr/b37da3ebba8a61c5.mp3"
+ },
+ {
   "key": "fr|1|donc la poule pèse",
   "lang": "fr",
   "rate": 1,
@@ -190087,6 +190033,15 @@
   "text": "donc la poule pèse",
   "voice": "estelle",
   "file": "fr/82502fb3e07f152f.mp3"
+ },
+ {
+  "key": "fr|1|Hugo se sent fier.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "morceau",
+  "text": "Hugo se sent fier.",
+  "voice": "estelle",
+  "file": "fr/412fb4eadecd364e.mp3"
  },
  {
   "key": "fr|1|L'enfant grandit :",
@@ -191160,6 +191115,24 @@
   "file": "fr/58d740d9364d58df.mp3"
  },
  {
+  "key": "fr|1|Comment savoir ce que ressent un copain ?",
+  "lang": "fr",
+  "rate": 1,
+  "type": "morceau",
+  "text": "Comment savoir ce que ressent un copain ?",
+  "voice": "estelle",
+  "file": "fr/729ffc5a075c78e0.mp3"
+ },
+ {
+  "key": "fr|1|des ballons",
+  "lang": "fr",
+  "rate": 1,
+  "type": "morceau",
+  "text": "des ballons",
+  "voice": "estelle",
+  "file": "fr/9c458201e61ba0ab.mp3"
+ },
+ {
   "key": "fr|1|la tortue pond des œufs !",
   "lang": "fr",
   "rate": 1,
@@ -191167,6 +191140,60 @@
   "text": "la tortue pond des œufs !",
   "voice": "estelle",
   "file": "fr/4aa3e22c031c66e1.mp3"
+ },
+ {
+  "key": "fr|1|Une goutte d'huile tombe sur ton tee-shirt.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "morceau",
+  "text": "Une goutte d'huile tombe sur ton tee-shirt.",
+  "voice": "estelle",
+  "file": "fr/e779b36acfdced55.mp3"
+ },
+ {
+  "key": "fr|1|On ne met jamais les doigts dans une prise.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "morceau",
+  "text": "On ne met jamais les doigts dans une prise.",
+  "voice": "estelle",
+  "file": "fr/d34acf4e38a82fb1.mp3"
+ },
+ {
+  "key": "en|0.9|ninety-seven",
+  "lang": "en",
+  "rate": 0.9,
+  "type": "morceau",
+  "text": "ninety-seven",
+  "voice": "estelle",
+  "file": "en/735f36db6fea7366.mp3"
+ },
+ {
+  "key": "en|0.9|eighty-eight",
+  "lang": "en",
+  "rate": 0.9,
+  "type": "morceau",
+  "text": "eighty-eight",
+  "voice": "estelle",
+  "file": "en/5929e2b3dff1ac8c.mp3"
+ },
+ {
+  "key": "en|0.9|seventy-four",
+  "lang": "en",
+  "rate": 0.9,
+  "type": "morceau",
+  "text": "seventy-four",
+  "voice": "estelle",
+  "file": "en/67fc630facd62198.mp3"
+ },
+ {
+  "key": "en|0.8|ninety-eight",
+  "lang": "en",
+  "rate": 0.8,
+  "type": "morceau",
+  "text": "ninety-eight",
+  "voice": "estelle",
+  "file": "en/d5f1b309575939b1.mp3"
  },
  {
   "key": "fr|1|Les nouvelles dents doivent durer toute la vie.",
@@ -194119,96 +194146,6 @@
   "text": "fifteen minus five?",
   "voice": "estelle",
   "file": "en/ef0ce802aa0c859a.mp3"
- },
- {
-  "key": "fr|1|secteurs jusqu'à tomber sur le secteur orange",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "secteurs jusqu'à tomber sur le secteur orange",
-  "voice": "estelle",
-  "file": "fr/38ba07221f39485e.mp3"
- },
- {
-  "key": "fr|1|il y a une petite boule de poils",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "il y a une petite boule de poils",
-  "voice": "estelle",
-  "file": "fr/d1ef0e33d191028c.mp3"
- },
- {
-  "key": "fr|1|on verse doucement l'eau claire,",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "on verse doucement l'eau claire,",
-  "voice": "estelle",
-  "file": "fr/6502feeacea6b729.mp3"
- },
- {
-  "key": "fr|1|Si un appareil fait de la fumée,",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "Si un appareil fait de la fumée,",
-  "voice": "estelle",
-  "file": "fr/2269fc25ff9fc120.mp3"
- },
- {
-  "key": "fr|1|c'est un adulte qui s'en occupe.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "c'est un adulte qui s'en occupe.",
-  "voice": "estelle",
-  "file": "fr/28c8db417d5b2c13.mp3"
- },
- {
-  "key": "fr|1|les feuilles des arbres bougent.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "les feuilles des arbres bougent.",
-  "voice": "estelle",
-  "file": "fr/36927792a8dc09db.mp3"
- },
- {
-  "key": "fr|0.8|terre",
-  "lang": "fr",
-  "rate": 0.8,
-  "type": "morceau",
-  "text": "terre",
-  "voice": "estelle",
-  "file": "fr/0de9cc4e8b69e099.mp3"
- },
- {
-  "key": "fr|1|plume",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "plume",
-  "voice": "estelle",
-  "file": "fr/4a247e49db79908c.mp3"
- },
- {
-  "key": "fr|1|pouce",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "pouce",
-  "voice": "estelle",
-  "file": "fr/7e5c0bc6009d960a.mp3"
- },
- {
-  "key": "fr|1|Touche la souris sur la table.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "Touche la souris sur la table.",
-  "voice": "estelle",
-  "file": "fr/83afeb0f1cdf55c4.mp3"
  },
  {
   "key": "fr|1|frappe",
@@ -200997,6 +200934,15 @@
   "file": "fr/1bc86d8b5357654a.mp3"
  },
  {
+  "key": "fr|1|plume",
+  "lang": "fr",
+  "rate": 1,
+  "type": "mot",
+  "text": "plume",
+  "voice": "estelle",
+  "file": "fr/4a247e49db79908c.mp3"
+ },
+ {
   "key": "fr|1|plumer",
   "lang": "fr",
   "rate": 1,
@@ -201517,6 +201463,15 @@
   "text": "lèvre",
   "voice": "estelle",
   "file": "fr/f7a683eba79fcbe3.mp3"
+ },
+ {
+  "key": "fr|1|pouce",
+  "lang": "fr",
+  "rate": 1,
+  "type": "mot",
+  "text": "pouce",
+  "voice": "estelle",
+  "file": "fr/7e5c0bc6009d960a.mp3"
  },
  {
   "key": "fr|1|chausson",
@@ -233991,6 +233946,15 @@
   "file": "fr/36642d76e4b9aff3.mp3"
  },
  {
+  "key": "fr|1|groupes",
+  "lang": "fr",
+  "rate": 1,
+  "type": "mot",
+  "text": "groupes",
+  "voice": "estelle",
+  "file": "fr/1ac13cd00d85c98b.mp3"
+ },
+ {
   "key": "fr|1|escalier",
   "lang": "fr",
   "rate": 1,
@@ -237499,15 +237463,6 @@
   "text": "religieuse",
   "voice": "estelle",
   "file": "fr/5095cd9d81a0677d.mp3"
- },
- {
-  "key": "fr|1|groupes",
-  "lang": "fr",
-  "rate": 1,
-  "type": "mot",
-  "text": "groupes",
-  "voice": "estelle",
-  "file": "fr/1ac13cd00d85c98b.mp3"
  },
  {
   "key": "fr|1|guerres",
@@ -264240,6 +264195,24 @@
   "file": "fr/174a553f626e246d.mp3"
  },
  {
+  "key": "fr|1|l'effacer",
+  "lang": "fr",
+  "rate": 1,
+  "type": "mot",
+  "text": "l'effacer",
+  "voice": "estelle",
+  "file": "fr/1647f93c9d8be7ad.mp3"
+ },
+ {
+  "key": "fr|1|entourées",
+  "lang": "fr",
+  "rate": 1,
+  "type": "mot",
+  "text": "entourées",
+  "voice": "estelle",
+  "file": "fr/d56cda532e40d4d3.mp3"
+ },
+ {
   "key": "fr|1|rendue",
   "lang": "fr",
   "rate": 1,
@@ -264391,15 +264364,6 @@
   "text": "bouton",
   "voice": "estelle",
   "file": "fr/3446e6638f048a99.mp3"
- },
- {
-  "key": "fr|1|l'effacer",
-  "lang": "fr",
-  "rate": 1,
-  "type": "mot",
-  "text": "l'effacer",
-  "voice": "estelle",
-  "file": "fr/1647f93c9d8be7ad.mp3"
  },
  {
   "key": "fr|1|coloriés",
@@ -268243,6 +268207,60 @@
   "text": "Zoé",
   "voice": "estelle",
   "file": "fr/d74d3e908a4944f5.mp3"
+ },
+ {
+  "key": "fr|1|il y a une petite boule de poils",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "il y a une petite boule de poils",
+  "voice": "estelle",
+  "file": "fr/d1ef0e33d191028c.mp3"
+ },
+ {
+  "key": "fr|1|on verse doucement l'eau claire,",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "on verse doucement l'eau claire,",
+  "voice": "estelle",
+  "file": "fr/6502feeacea6b729.mp3"
+ },
+ {
+  "key": "fr|1|Si un appareil fait de la fumée,",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "Si un appareil fait de la fumée,",
+  "voice": "estelle",
+  "file": "fr/2269fc25ff9fc120.mp3"
+ },
+ {
+  "key": "fr|1|c'est un adulte qui s'en occupe.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "c'est un adulte qui s'en occupe.",
+  "voice": "estelle",
+  "file": "fr/28c8db417d5b2c13.mp3"
+ },
+ {
+  "key": "fr|1|les feuilles des arbres bougent.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "les feuilles des arbres bougent.",
+  "voice": "estelle",
+  "file": "fr/36927792a8dc09db.mp3"
+ },
+ {
+  "key": "fr|1|Touche la souris sur la table.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "Touche la souris sur la table.",
+  "voice": "estelle",
+  "file": "fr/83afeb0f1cdf55c4.mp3"
  },
  {
   "key": "fr|1|c'est le Soleil qui l'éclaire.",
@@ -282861,51 +282879,6 @@
   "file": "fr/fab30f3fcfb65350.mp3"
  },
  {
-  "key": "fr|1|Tu sens que tu vas te mettre en colère.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "Tu sens que tu vas te mettre en colère.",
-  "voice": "estelle",
-  "file": "fr/13af30a5c8a6f2a7.mp3"
- },
- {
-  "key": "fr|1|Le visage a beaucoup de petits muscles.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "Le visage a beaucoup de petits muscles.",
-  "voice": "estelle",
-  "file": "fr/0aa03715df4a5e79.mp3"
- },
- {
-  "key": "fr|1|la foudre tombe souvent sur les arbres.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "la foudre tombe souvent sur les arbres.",
-  "voice": "estelle",
-  "file": "fr/85aea2bea190b326.mp3"
- },
- {
-  "key": "fr|1|la capitale de la Suisse.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "la capitale de la Suisse.",
-  "voice": "estelle",
-  "file": "fr/ad783555b6b340d2.mp3"
- },
- {
-  "key": "fr|1|la capitale de l'Espagne.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "la capitale de l'Espagne.",
-  "voice": "estelle",
-  "file": "fr/0821a47a66327709.mp3"
- },
- {
   "key": "fr|1|poisson : 2 syllabes !",
   "lang": "fr",
   "rate": 1,
@@ -286101,6 +286074,15 @@
   "file": "fr/01718fb171d69d08.mp3"
  },
  {
+  "key": "fr|1|Les fleurs poussent, car elles ont de l'eau.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Les fleurs poussent, car elles ont de l'eau.",
+  "voice": "estelle",
+  "file": "fr/6c820e8d81725241.mp3"
+ },
+ {
   "key": "fr|1|Les filles chantent, puis elles dansent.",
   "lang": "fr",
   "rate": 1,
@@ -286333,6 +286315,15 @@
   "text": "Lou.",
   "voice": "estelle",
   "file": "fr/07241cd6a612b243.mp3"
+ },
+ {
+  "key": "fr|0.8|terre",
+  "lang": "fr",
+  "rate": 0.8,
+  "type": "phrase",
+  "text": "terre",
+  "voice": "estelle",
+  "file": "fr/0de9cc4e8b69e099.mp3"
  },
  {
   "key": "fr|1|Emma joue avec Lina.",
@@ -288133,6 +288124,15 @@
   "text": "des signaux",
   "voice": "estelle",
   "file": "fr/518860e1516a51b5.mp3"
+ },
+ {
+  "key": "fr|1|Autrefois, le boulanger travaillait la nuit.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Autrefois, le boulanger travaillait la nuit.",
+  "voice": "estelle",
+  "file": "fr/aa864a9ea777991f.mp3"
  },
  {
   "key": "fr|1|Avant, je mangeais à la cantine.",
@@ -294129,6 +294129,15 @@
   "file": "fr/5f8dc4044c915e9e.mp3"
  },
  {
+  "key": "fr|1|2 fois 100 ?",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "2 fois 100 ?",
+  "voice": "estelle",
+  "file": "fr/ac8027955fce0bc5.mp3"
+ },
+ {
   "key": "fr|1|2 fois 100, égale 200",
   "lang": "fr",
   "rate": 1,
@@ -294154,6 +294163,15 @@
   "text": "Combien font 9 fois 100 ?",
   "voice": "estelle",
   "file": "fr/704f519feae695fb.mp3"
+ },
+ {
+  "key": "fr|1|100 fois 9 ?",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "100 fois 9 ?",
+  "voice": "estelle",
+  "file": "fr/6ffb05ed572aeb0b.mp3"
  },
  {
   "key": "fr|1|100 fois 9, égale 900",
@@ -304110,6 +304128,15 @@
   "file": "fr/b2004e61d687d91c.mp3"
  },
  {
+  "key": "fr|1|Il est tout au nord, autour du pôle Nord.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Il est tout au nord, autour du pôle Nord.",
+  "voice": "estelle",
+  "file": "fr/0fd3d27d9141ae2b.mp3"
+ },
+ {
   "key": "fr|1|Oui, c'est la Grèce !",
   "lang": "fr",
   "rate": 1,
@@ -304396,6 +304423,15 @@
   "text": "La France est au sud-ouest de la Belgique.",
   "voice": "estelle",
   "file": "fr/915593e138788b96.mp3"
+ },
+ {
+  "key": "fr|1|Pars de la Tchéquie et va vers le nord-est.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Pars de la Tchéquie et va vers le nord-est.",
+  "voice": "estelle",
+  "file": "fr/51c94c3ab8984cd0.mp3"
  },
  {
   "key": "fr|1|La Pologne est au nord-est de la Tchéquie.",
@@ -304857,6 +304893,15 @@
   "file": "fr/1db4748417ac7c06.mp3"
  },
  {
+  "key": "fr|1|Tu sens que tu vas te mettre en colère.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Tu sens que tu vas te mettre en colère.",
+  "voice": "estelle",
+  "file": "fr/13af30a5c8a6f2a7.mp3"
+ },
+ {
   "key": "fr|1|Respirer lentement, ça aide à se calmer.",
   "lang": "fr",
   "rate": 1,
@@ -305305,6 +305350,15 @@
   "text": "Le cœur envoie le sang dans tout le corps.",
   "voice": "estelle",
   "file": "fr/2688940c4e37d7af.mp3"
+ },
+ {
+  "key": "fr|1|Le visage a beaucoup de petits muscles.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Le visage a beaucoup de petits muscles.",
+  "voice": "estelle",
+  "file": "fr/0aa03715df4a5e79.mp3"
  },
  {
   "key": "fr|1|Les dents qui doivent durer toute la vie sont des dents…",
@@ -321408,6 +321462,15 @@
   "file": "fr/6059f934f487f089.mp3"
  },
  {
+  "key": "fr|1|5 fois 3,",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "5 fois 3,",
+  "voice": "estelle",
+  "file": "fr/ac51e97ceb0bac54.mp3"
+ },
+ {
   "key": "fr|1|9 fois 2,",
   "lang": "fr",
   "rate": 1,
@@ -321451,6 +321514,15 @@
   "text": "il y a 10 pommes.",
   "voice": "estelle",
   "file": "fr/4b80e2ff18ffac3d.mp3"
+ },
+ {
+  "key": "fr|1|il y a 4 poissons.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "il y a 4 poissons.",
+  "voice": "estelle",
+  "file": "fr/112fec7aacfbdec4.mp3"
  },
  {
   "key": "fr|1|3 fois 4,",
@@ -322144,6 +322216,24 @@
   "text": "7 par bouquet.",
   "voice": "estelle",
   "file": "fr/38332b0c36ee612b.mp3"
+ },
+ {
+  "key": "fr|1|7 photos par page.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "7 photos par page.",
+  "voice": "estelle",
+  "file": "fr/147352639f12deae.mp3"
+ },
+ {
+  "key": "fr|1|9 photos par page.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "9 photos par page.",
+  "voice": "estelle",
+  "file": "fr/9c2f7b68d90589f9.mp3"
  },
  {
   "key": "fr|1|9 mille,",
@@ -323829,6 +323919,15 @@
   "file": "fr/af2cb5987136e9e3.mp3"
  },
  {
+  "key": "fr|1|ou 5 centimètres ?",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "ou 5 centimètres ?",
+  "voice": "estelle",
+  "file": "fr/929513ce41333320.mp3"
+ },
+ {
   "key": "fr|1|10 mètres",
   "lang": "fr",
   "rate": 1,
@@ -323845,6 +323944,15 @@
   "text": "3000 mètres,",
   "voice": "estelle",
   "file": "fr/95aabd64a45c00c1.mp3"
+ },
+ {
+  "key": "fr|1|c'est 3000 mètres.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "c'est 3000 mètres.",
+  "voice": "estelle",
+  "file": "fr/65846b9581afe94f.mp3"
  },
  {
   "key": "fr|1|4000 grammes,",
@@ -324945,6 +325053,15 @@
   "file": "fr/8b704818b5fa12e7.mp3"
  },
  {
+  "key": "fr|1|la capitale de la Suisse.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "la capitale de la Suisse.",
+  "voice": "estelle",
+  "file": "fr/ad783555b6b340d2.mp3"
+ },
+ {
   "key": "fr|1|Touche Pretoria,",
   "lang": "fr",
   "rate": 1,
@@ -324961,6 +325078,15 @@
   "text": "la capitale de l'Italie.",
   "voice": "estelle",
   "file": "fr/1dd96b20ea878d28.mp3"
+ },
+ {
+  "key": "fr|1|la capitale de l'Espagne.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "la capitale de l'Espagne.",
+  "voice": "estelle",
+  "file": "fr/0821a47a66327709.mp3"
  },
  {
   "key": "fr|1|Touche Brasília,",
@@ -326502,6 +326628,15 @@
   "file": "fr/96a8fb36a6968b59.mp3"
  },
  {
+  "key": "fr|1|la foudre tombe souvent sur les arbres.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "la foudre tombe souvent sur les arbres.",
+  "voice": "estelle",
+  "file": "fr/85aea2bea190b326.mp3"
+ },
+ {
   "key": "fr|1|Dans une voiture bien fermée,",
   "lang": "fr",
   "rate": 1,
@@ -327168,15 +327303,6 @@
   "file": "fr/54beb83798c4042f.mp3"
  },
  {
-  "key": "fr|1|cueille 21 fleurs :",
-  "lang": "fr",
-  "rate": 1,
-  "type": "segment",
-  "text": "cueille 21 fleurs :",
-  "voice": "estelle",
-  "file": "fr/3caffbc7c12fbcec.mp3"
- },
- {
   "key": "fr|1|unité,",
   "lang": "fr",
   "rate": 1,
@@ -327526,5 +327652,14 @@
   "text": "I'm",
   "voice": "estelle",
   "file": "en/fec6f2ddfb5f9ffa.mp3"
+ },
+ {
+  "key": "fr|1|secteurs jusqu'à tomber sur le secteur orange",
+  "lang": "fr",
+  "rate": 1,
+  "type": "morceau",
+  "text": "secteurs jusqu'à tomber sur le secteur orange",
+  "voice": "estelle",
+  "file": "fr/38ba07221f39485e.mp3"
  }
 ]

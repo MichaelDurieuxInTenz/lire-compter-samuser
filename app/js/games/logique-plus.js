@@ -654,15 +654,18 @@ export const picross = {
     const harder = (i) => rowClues[Math.floor(i / size)].length > 1 || colClues[i % size].length > 1;
     const hints = [...shuffle(rng, solution.filter(harder)), ...shuffle(rng, solution.filter((i) => !harder(i)))]
       .slice(0, given).sort((a, b) => a - b);
+    // deux nombres (ou plus) sur une ligne : ce sont des groupes séparés, à dire dès qu'il y en a
+    const groups = [...rowClues, ...colClues].some((clue) => clue.length > 1)
+      ? ' Quand il y a deux nombres, il y a deux groupes de cases, avec au moins une case vide entre eux.' : '';
     return {
       key: `picross:${level}:${picture.name}:${flip ? 'reflet' : 'droit'}:${hints.join('-')}`,
       interaction: 'picross',
-      text: 'Colorie les cases pour trouver le dessin.',
-      instruction: level === 1
-        ? 'Colorie les cases pour trouver le dessin caché. Chaque nombre dit combien de cases se suivent sur la ligne ou la colonne.'
-        : 'Colorie les cases pour trouver le dessin caché. Les nombres disent combien de cases se suivent, sur chaque ligne et sur chaque colonne.',
+      text: 'Les nombres disent combien de cases colorier.',
+      instruction: 'Un dessin est caché dans la grille. Les nombres à gauche sont pour les lignes, les nombres en haut'
+        + ' pour les colonnes. Chaque nombre dit combien de cases colorier à la suite.' + groups
+        + ' Mets une croix sur les cases qui restent blanches.',
       short: { key: 'picross', text: 'Trouve le dessin caché !' },
-      stage: { type: 'picross', cols: size, rows: size, rowClues, colClues, solution, given: hints, colors: colors.map((ch) => (ch ? PIXEL_COLORS[ch] : null)), name: picture.name },
+      stage: { type: 'picross', cols: size, rows: size, rowClues, colClues, solution, given: hints, legend: level <= 2, colors: colors.map((ch) => (ch ? PIXEL_COLORS[ch] : null)), name: picture.name },
       choices: [],
       answer: null,
       success: { speak: `Bravo, c’est ${picture.name} !` },

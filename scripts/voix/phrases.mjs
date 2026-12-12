@@ -104,6 +104,9 @@ const LOG = `${HERE}parole-e2e.json`;
 const SCENARIO_NAMES = ['Eva-Rose', 'Éva-Rose', 'Matteo', 'Lou', 'Zoé', 'Paris Saint-Germain Féminines'];
 // phrases fixes toujours enregistrées (dont celle du bouton d'essai des Réglages, vérifiée par le test)
 const TOUJOURS = ['Bravo ! Tu as trouvé la bonne réponse.', 'Essaie encore !', 'Bravo !', 'Choisis un jeu !', 'Choisis ton niveau !',
+  // le dessin caché (main.js, picrossZone) : après « Vérifier »
+  'Une case est coloriée en trop : touche-la pour l’effacer.', 'Des cases sont coloriées en trop : touche-les pour les effacer.',
+  'Colorie les cases entourées.',
   // « Buenos Aires » se dit avec son « s » : seul, le mot « buenos » est refusé par le contrôle des phonèmes
   // (qui l'attend muet, comme en français) ; les phrases de la carte du monde sont donc enregistrées entières
   'Touche Buenos Aires, la capitale de l’Argentine.', 'Oui ! Buenos Aires est la capitale de l’Argentine.', 'Sa capitale est Buenos Aires.',
