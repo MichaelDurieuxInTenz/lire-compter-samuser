@@ -9,10 +9,6 @@ Des jeux pour apprendre **à lire, à compter et à parler anglais**, de la peti
 
 👉 **Adresse de l'application : <https://fun.ermdx.app>**
 
-L'ancienne adresse (`mdurieux2.github.io/lire-compter-samuser`) n'est plus publiée : ouvrir la
-nouvelle adresse et y remettre l'icône sur l'écran d'accueil. Les profils sont enregistrés sur
-l'appareil pour chaque adresse : ils sont à recréer à la nouvelle adresse.
-
 ---
 
 ## Installer l'application
@@ -44,7 +40,9 @@ dans le menu Partager, tout en bas. Si elle n'y est pas : *Modifier les actions�
 
 Sur ordinateur, tout se fait à la souris : cliquer, glisser (labyrinthes, étiquettes à placer),
 tracer (relier, entourer). L'écran fonctionne **en portrait comme en paysage**, sur téléphone
-aussi : en paysage, le dessin est à gauche, la consigne et les réponses à droite.
+aussi : en paysage, le dessin est à gauche, la consigne et les réponses à droite. Sur un **grand écran
+en paysage** (ordinateur, écran de voiture), l'app utilise toute la surface : l'accueil et les listes de
+jeux s'étalent sur la largeur, et les jeux se présentent en deux colonnes.
 
 ---
 
@@ -58,7 +56,8 @@ aussi : en paysage, le dessin est à gauche, la consigne et les réponses à dro
 3. Il choisit le **Défi du jour** (5 questions variées, une série de jours 🔥), **Je révise**
    (les jeux ratés qui reviennent), un des jeux **⭐ Conseillé pour toi** par ses parents, ou une
    rubrique : **Lire et écrire**, **Histoires**, **Nombres et calcul**, **Jeux et logique**,
-   **Temps et mesures**, **Le monde**, **Sciences**, **Anglais**. Ses autocollants sont dans **Mon album**.
+   **Temps et mesures**, **Le monde**, **Sciences**, **Anglais**, et la boîte à **Outils** (voir plus bas).
+   Ses autocollants sont dans **Mon album**, et **Mon personnage** se change de tenue.
 4. Chaque jeu montre le niveau atteint (les points). En touchant **Niveaux ▾**, on choisit
    directement un niveau.
 5. **👫 Jouer à deux**, ou **Jouer ensemble** dès trois enfants (sur « Qui joue ? ») : de deux à six
@@ -93,77 +92,61 @@ l'enfant, et on peut aussi le choisir directement.
 
 ### Les jeux
 
-**Français**
+Rangés comme dans l'application, rubrique par rubrique (128 jeux).
+
+**Lire et écrire**
 - *Écouter les sons* : frappe les syllabes, les rimes.
 - *Lettres et sons* : les lettres, le premier son, les syllabes.
-- *Lire* : le bon mot, les petits mots, la bonne phrase, **petits textes** avec des questions
-  de compréhension (dont des textes de saison, plus fréquents pendant leur saison) ; au cours moyen,
-  **lire et comprendre** (récits, documentaires, poèmes, scènes de théâtre, lettres : l'implicite, le genre du
-  texte, le sens d'un mot, qui parle, l'ordre des événements).
-- *Pour le cours moyen* : **la conjugaison du CM** (jusqu'au passé simple et au plus-que-parfait),
-  **la phrase et ses fonctions** (sujet, COD, COI, compléments circonstanciels, attribut, épithète),
-  **accords et homophones** et **les mots du CM** (synonymes, préfixes, suffixes, homonymes).
-- *Histoires* : lues en karaoké, par la voix d'Estelle ou **par la voix d'un parent** ;
-  des histoires d'Halloween, de Noël, d'hiver, de printemps, d'été et d'automne reviennent pendant leur saison.
-  **Dans l'ordre** : remettre de 3 à 5 images d'une histoire dans l'ordre (le début, la fin, avant, après).
-- *Grammaire* : le bon petit mot (a/à, et/est, son/sont, on/ont), le, la, les, un, une ;
-  **la conjugaison** (être, avoir, aller, faire et les verbes en -er au présent, au futur et au passé
-  composé), **les accords** (pluriel en s ou x, féminin, l'adjectif et le verbe, la lettre ajoutée
-  soulignée), **ponctuation et majuscules** (choisir . ? ou ! d'après l'intonation d'Estelle).
-- *Vocabulaire* : **les mots** (catégories, contraires, synonymes, familles de mots).
+- *Lire* : le bon mot, les petits mots, lis la phrase.
 - **Lire à voix haute** (du CP au CM2) : l'enfant lit le plus de syllabes, de mots ou de texte possible
   en une minute, comme aux évaluations nationales ; un adulte écoute et touche les mots ratés (barrés en
   rouge), puis le dernier mot lu. Le score (mots correctement lus par minute) et son évolution sont dans le Suivi.
 - **Textes déchiffrables** (CP) : si les parents ont coché les sons déjà vus en classe, les jeux de
   lecture n'utilisent que des mots lisibles avec ces sons et les mots-outils choisis.
-- *Labyrinthes* : le chemin des lettres (alphabet, épeler un mot).
-- *Écrire* : **écris au doigt** (suivre le modèle dans le bon sens : traits et boucles,
-  chiffres, capitales, minuscules attachées, puis son prénom) et **la dictée de mots** (on entend le mot, on touche les lettres dans
-  l'ordre ; puis sans l'image, puis avec des lettres pièges b/d, m/n, é/è…).
+- *Vocabulaire* : **les mots** (catégories, contraires, synonymes, familles de mots) et **les mots du CM**
+  (synonymes, préfixes, suffixes, homonymes).
+- *Grammaire* : **ponctuation et majuscules** (choisir . ? ou ! d'après l'intonation d'Estelle), le bon
+  petit mot (a/à, et/est, son/sont, on/ont), un, une, le, la, **la conjugaison** (être, avoir, aller, faire
+  et les verbes en -er au présent, au futur et au passé composé), **les accords** (pluriel en s ou x,
+  féminin, l'adjectif et le verbe), **l'imparfait** (CE2) ; au cours moyen, **la conjugaison du CM**
+  (jusqu'au passé simple et au plus-que-parfait), **la phrase et ses fonctions** (sujet, COD, COI,
+  compléments circonstanciels, attribut, épithète) et **accords et homophones**.
+- *Écrire* : **écris au doigt** (suivre le modèle dans le bon sens : traits et boucles, chiffres,
+  capitales, minuscules attachées, puis son prénom) et **la dictée de mots** (on entend le mot, on touche
+  les lettres dans l'ordre ; puis sans l'image, puis avec des lettres pièges b/d, m/n, é/è…).
 
-**Maths**
+**Histoires**
+- **Histoires lues** en karaoké, par la voix d'Estelle ou **par la voix d'un parent** ; des histoires
+  d'Halloween, de Noël, d'hiver, de printemps, d'été et d'automne reviennent pendant leur saison.
+- **Petits textes** avec des questions de compréhension (dont des textes de saison).
+- **Dans l'ordre** : remettre de 3 à 5 images d'une histoire dans l'ordre (le début, la fin, avant, après).
+- **Lire et comprendre** (cours moyen) : récits, documentaires, poèmes, scènes de théâtre, lettres ;
+  l'implicite, le genre du texte, le sens d'un mot, qui parle, l'ordre des événements.
+
+**Nombres et calcul**
 - *Dénombrement* : *Combien ?* (on touche chaque objet, la voix compte), *Vite vu !* (dé,
   boîtes de 10, dizaines en vue éclair), *Le panier* (listes de courses : « 6 bananes,
   3 pommes et 2 fraises »), *Fais des patates* (entourer au doigt des paquets de 2, 5 ou 10,
-  puis compter le tout), *Relie les quantités*, *Dizaines et unités*.
-- *Nombres et calcul* : comparer, la suite des nombres, **le calcul en 36 paliers** (+5, −5,
+  puis compter le tout), *Dizaines et unités*, *Relie les quantités*.
+- *Nombres et calcul* : le plus grand, la suite des nombres, **le calcul en 36 paliers** (+5, −5,
   ±5, +10 … ±100, avec pavé numérique, « Relie » et « Complète »), *les calculs à trous*
   (glisser les nombres dans les cases, chaque calcul juste devient vert), *relie les calculs*
-  (tracer un trait jusqu'au résultat), faire 10, ranger dans l'ordre, petits problèmes
-  racontés avec le prénom de l'enfant, doubles et moitiés, les tables.
+  (tracer un trait jusqu'au résultat), faire 10, les tables et le **défi chrono des tables**
+  (10 multiplications le plus vite possible ; le record de chaque niveau est gardé), ranger dans
+  l'ordre, petits problèmes racontés avec le prénom de l'enfant, doubles et moitiés.
 - *Pour aller plus loin* : **les problèmes en schémas** (choisir le schéma en barres, puis calculer),
   **tableaux et graphiques** (pictogrammes, barres), **la droite numérique** (placer et lire un nombre),
   **les fractions** (moitié, tiers, quart d'une pizza ou d'une quantité), **le partage** (distribuer
   au doigt, le reste, faire des paquets) et **l'addition posée** (en colonnes, avec la retenue).
 - *Pour le CE2* : **les grands nombres** (lire, décomposer, comparer, encadrer jusqu'à 10 000),
-  **la multiplication** (par 10 et 100, décomposer, puis posée avec retenue), **la division** (partage,
-  groupements, quotient et reste) et **périmètres et longueurs** (unités, conversions, périmètre d'un polygone).
+  **la multiplication** (par 10 et 100, décomposer, puis posée avec retenue) et **la division** (partage,
+  groupements, quotient et reste).
 - *Pour le cours moyen* (CM1 et CM2, dix niveaux chacun) : **les très grands nombres** (jusqu'aux
   centaines de millions, multiples et diviseurs), **les nombres décimaux** (fractions décimales, droite
   graduée, comparer, ranger, × et ÷ par 10, 100, 1 000), **les fractions du CM**, **le calcul mental du CM**,
   **les opérations du CM** (virgule sous la virgule, multiplier par un nombre à deux chiffres, quotient et
   reste, division décimale), **les problèmes du CM** (proportionnalité, fractions, durées, programmes de
-  calcul), **données et hasard** (tableaux, diagrammes, courbes, diagramme circulaire, probabilités),
-  **les mesures du CM** (conversions, durées, aires) et **la géométrie du CM** (angles, droites, figures
-  codées, cercle, solides, patron du cube).
-- *Formes et logique* : les formes, les suites de motifs, l'intrus, **cherche et trouve** (retrouver une image parmi
-  6 à 27 autres, de plus en plus petites, tournées et ressemblantes ; un visage ; celle qui n'est pas comme les autres),
-  les ombres, le **sudoku**
-  (4 × 4 en images, puis en chiffres, 6 × 6, jusqu'au **9 × 9** avec de moins en moins d'indices), la **symétrie** sur quadrillage,
-  **compte les cubes** (empilements en 3D, avec des cubes cachés).
-- *Logique pour aller plus loin* : **le tableau logique** (la case vide d'un tableau de formes,
-  couleurs et motifs), **les balances** (trouver le poids d'un animal, d'une à trois balances), **le dessin
-  caché** (colorier les cases d'après les nombres des lignes et des colonnes, de 4 × 4 à 8 × 8).
-- *Heure et mesures* : lire l'heure (heures pile, et demie, et quart, de 5 en 5 minutes) et
-  **règle l'horloge** (tourner les aiguilles au doigt ou avec les boutons, « dans 1 heure… »,
-  les heures de l'après-midi).
-- **Défi chrono des tables** : 10 multiplications le plus vite possible (une erreur ne fait pas
-  perdre, le temps continue) ; le record de chaque niveau est gardé.
-- *Labyrinthes* : de 4 × 4 à 9 × 9 cases (doigt, flèches, ou toucher une case ; 💡 pour un
-  indice), avec des boucles ou des clés à ramasser ; **le labyrinthe rond** (de 3 anneaux au grand
-  rond, aller au centre ou en sortir, avec une clé) ; et le chemin des nombres (de 1 en 1, de 2 en 2, de 5 en 5, de 10 en 10, à rebours).
-  Au bout d'une impasse, la branche fausse se colore en rouge, avec une croix au bout, et l'app dit
-  « Impasse ! Reviens en arrière. » (le bon chemin n'est jamais montré).
+  calcul) et **données et hasard** (tableaux, diagrammes, courbes, diagramme circulaire, probabilités).
 
 **Jeux et logique**
 - *Puzzles, memory et coloriages* : **le puzzle** (de 4 à 25 pièces, toucher deux pièces pour les
@@ -171,39 +154,50 @@ l'enfant, et on peut aussi le choisir directement.
   **le coloriage magique** (chaque zone a un nombre ou un calcul, sa couleur est dans la palette),
   **les points à relier** au doigt (de 1 en 1, de 2 en 2, de 5 en 5, de 10 en 10, à rebours : un
   dessin apparaît).
+- *Logique* : les formes, les suites de motifs, l'intrus, **cherche et trouve** (retrouver une image parmi
+  6 à 27 autres, de plus en plus petites, tournées et ressemblantes ; un visage ; celle qui n'est pas comme
+  les autres), les ombres, le **sudoku** (4 × 4 en images, puis en chiffres, 6 × 6, jusqu'au **9 × 9** avec
+  de moins en moins d'indices), **le tableau logique** (la case vide d'un tableau de formes, couleurs et
+  motifs), **les balances** (trouver le poids d'un animal, d'une à trois balances) et **le dessin caché**
+  (colorier les cases d'après les nombres des lignes et des colonnes, de 4 × 4 à 8 × 8 ; un exemple sous
+  les petites grilles, un « ! » sur une ligne qui a trop de cases coloriées).
+- *Formes et espace* : la **symétrie** sur quadrillage, **reproduis le dessin** (copier, décaler,
+  retourner, agrandir une figure sur quadrillage), **les pièces du carré** (compléter un carré avec des
+  triangles et des rectangles), **compte les cubes** (empilements en 3D, avec des cubes cachés) et, au
+  cours moyen, **la géométrie du CM** (angles, parallèles et perpendiculaires, figures, cercle, solides,
+  patron du cube).
+- *Labyrinthes* : de 4 × 4 à 9 × 9 cases (doigt, flèches, ou toucher une case ; 💡 pour un
+  indice), avec des boucles ou des clés à ramasser ; **le labyrinthe rond** (de 3 anneaux au grand
+  rond, aller au centre ou en sortir, avec une clé) ; le chemin des nombres (de 1 en 1, de 2 en 2,
+  de 5 en 5, de 10 en 10, à rebours) et le chemin des lettres (alphabet, épeler un mot).
+  Au bout d'une impasse, la branche fausse se colore en rouge, avec une croix au bout, et l'app dit
+  « Impasse ! Reviens en arrière. » (le bon chemin n'est jamais montré).
 
-**Anglais** (10 thèmes : couleurs, nombres, animaux, nourriture, corps, vêtements, école,
-météo, émotions, famille)
-- *Écouter et lire* : écoute et touche, lis et touche, le mot anglais, relie en anglais, épelle.
-- *Nombres et couleurs* : compte en anglais, **les nombres jusqu'à 100** (écouter, lire, écrire),
-  **calcule en anglais** (« two plus three »), **mélange les couleurs** (« red and yellow make
-  orange »), **colorie en anglais** (lire « 1 red, 2 blue… »).
-- *Mots et phrases* : **le memory anglais** (image et mot), **l'intrus**, **les contraires**
-  (big / small, hot / cold…), « Where is the cat? », **les petites phrases** à remettre dans
-  l'ordre, parler anglais (saluer, comptines), et **l'anglais du CM** (l'alphabet, la date, l'heure,
-  la famille, I like / I don't like, se décrire, la ville, who/what/where/when, le présent simple).
+**Temps et mesures**
+- **Quelle heure est-il ?** (heures pile, et demie, et quart, de 5 en 5 minutes, l'après-midi, les
+  durées) et **règle l'horloge** (tourner les aiguilles au doigt ou avec les boutons, « dans 1 heure… »).
+- **Le calendrier** (hier, aujourd'hui, demain, lire un calendrier, dans quelques jours) et **le temps
+  qui passe** (les saisons, les moments de la journée, les jours, les mois).
+- **La monnaie** (compter des pièces et des billets, payer, rendre la monnaie), **mesurer** (la règle,
+  le plus lourd, choisir l'unité, convertir), **périmètres et longueurs** (CE2) et **les mesures du CM**
+  (conversions, durées, aires).
 
 **Le monde**
-- *Les animaux* : où ils vivent, leurs bébés, ce qu'ils mangent, qui pond des œufs.
-- *Le temps qui passe* : les saisons, les moments de la journée, les jours, les mois.
-- *Les pays du monde* : des pays d'Europe et du monde, les continents.
-- **Les drapeaux** : 46 drapeaux dessinés ; reconnaître un pays, trouver le drapeau, les
-  drapeaux qui se ressemblent, le continent, la couleur qui manque.
-- **La carte du monde** : toucher sur la carte les continents, les océans, la France et ses voisins,
-  les pays, le pays d'un drapeau ou d'un animal, les capitales, et voyager d'un pays à son voisin.
-- **Sécurité et vivre ensemble** : les émotions, la politesse, les règles de la classe, traverser la
-  rue, les dangers de la maison, les numéros d'urgence (15, 17, 18, 112).
-- **Les émotions** : reconnaître six émotions sur un visage (joie, tristesse, colère, peur, surprise, dégoût), les
-  nommer, les relier à une situation et à ce que l'on sent dans son corps, dire si elles sont petites ou grandes
-  (agacé, en colère, furieux), découvrir des émotions plus fines (fier, jaloux, déçu, timide, soulagé…), savoir se
-  calmer et aider un copain.
-- **Se repérer** : sur, sous, devant, derrière, gauche, droite, puis quadrillages, plans et flèches.
-- **Gauche ou droite ?** : l'image de gauche ou de droite, lire de gauche à droite, ma main gauche,
-  les flèches, le robot qui tourne, la voiture au carrefour, la gauche d'une personne de face.
+- *Animaux, pays et cartes* : **les animaux** (où ils vivent, leurs bébés, ce qu'ils mangent, qui pond des
+  œufs), **les pays du monde** (des pays d'Europe et du monde, les continents), **les drapeaux** (46 drapeaux
+  dessinés ; reconnaître un pays, trouver le drapeau, les drapeaux qui se ressemblent, le continent, la
+  couleur qui manque) et **la carte du monde** (toucher sur la carte les continents, les océans, la France
+  et ses voisins, les pays, le pays d'un drapeau ou d'un animal, les capitales, et voyager d'un pays à son voisin).
+- *Vivre ensemble et se repérer* : **sécurité et vivre ensemble** (la politesse, les règles de la classe,
+  traverser la rue, les dangers de la maison, les numéros d'urgence 15, 17, 18, 112), **les émotions**
+  (reconnaître six émotions sur un visage, les nommer, les relier à une situation et à ce que l'on sent dans
+  son corps, petites ou grandes émotions, émotions plus fines comme fier, jaloux, déçu, savoir se calmer et
+  aider un copain), **se repérer** (sur, sous, devant, derrière, puis quadrillages, plans et flèches) et
+  **gauche ou droite ?** (ma main gauche, les flèches, le robot qui tourne, la gauche d'une personne de face).
 - *Pour le cours moyen* : **l'histoire de France** (du Moyen Âge à la construction européenne, et la
   frise du temps), **la géographie** (se nourrir, se déplacer, Internet, mieux habiter, les paysages et
-  les villes de France et d'Europe) et **vivre en République** (civisme, numéros d'urgence, démocratie,
-  égalité, fraternité, symboles, droits et devoirs, libertés, laïcité, l'Union européenne).
+  les villes de France et d'Europe) et **vivre en République** (civisme, démocratie, égalité, fraternité,
+  symboles, droits et devoirs, libertés, laïcité, l'Union européenne).
 
 **Sciences** (de la petite section au CM2 ; au cours moyen, **les sciences du CM** : mélanges, lumière
 et ombres, la Lune, classer le vivant, naître et grandir, écosystèmes, le cerveau, le système solaire,
@@ -219,6 +213,17 @@ l'énergie, volcans et séismes)
   planètes, les saisons) et **la météo** (les symboles, s'habiller, le thermomètre, le vent, l'orage).
 - *La planète* : **prendre soin de la planète** (trier ses déchets, économiser l'eau et l'énergie,
   protéger la nature).
+
+**Anglais** (10 thèmes : couleurs, nombres, animaux, nourriture, corps, vêtements, école,
+météo, émotions, famille)
+- *Écouter et lire* : écoute et touche, lis et touche, le mot anglais, relie en anglais, épelle.
+- *Nombres et couleurs* : compte en anglais, **les nombres jusqu'à 100** (écouter, lire, écrire),
+  **calcule en anglais** (« two plus three »), **mélange les couleurs** (« red and yellow make
+  orange »), **colorie en anglais** (lire « 1 red, 2 blue… »).
+- *Mots et phrases* : **le memory anglais** (image et mot), **l'intrus**, **les contraires**
+  (big / small, hot / cold…), « Where is the cat? », **les petites phrases** à remettre dans
+  l'ordre, parler anglais (saluer, comptines), et **l'anglais du CM** (l'alphabet, la date, l'heure,
+  la famille, I like / I don't like, se décrire, la ville, who/what/where/when, le présent simple).
 
 **Défi du jour** : chaque jour, 5 questions tirées des jeux de l'enfant, à son niveau. Une étoile
 bonus et un jour de plus dans la série 🔥.
@@ -257,8 +262,8 @@ Pour les développeurs : le catalogue et le contrat d'un outil sont dans `app/js
 - **Niveau adaptatif** pour viser environ 80 % de réussite : 5 bonnes réponses d'affilée font
   monter d'un niveau, 3 erreurs sur 5 font redescendre, dans la fourchette de la classe.
 - **Pas d'échec** : après une erreur, « Essaie encore ! » ; après deux, la bonne réponse brille.
-- **Corriger en expliquant** : après une première erreur (calcul, tables, doubles, comparer, dizaines,
-  monnaie, homophones, accords, conjugaison), une courte explication dessinée et dite aide à comprendre
+- **Corriger en expliquant** : après une première erreur (calcul, vite vu, faire 10, tables, doubles,
+  le plus grand, dizaines, monnaie, homophones, un/une/le/la, accords, conjugaison), une courte explication dessinée et dite aide à comprendre
   avant de réessayer, par exemple « 7 + 5 : 7 + 3 = 10, puis 10 + 2 = 12 » avec des boîtes de 10.
 - **Une main montre le geste** la première fois qu'un enfant ouvre un jeu qui ne s'explique pas tout
   seul (tracer, relier, entourer, glisser…) ; le bouton « ? » la remontre.
@@ -423,8 +428,10 @@ Options du test de bout en bout : `ONLY=memory,points` (mise en page de quelques
 `PLAY=memory,points` (une partie de quelques jeux), `PARTS=scenario` ou `PARTS=layout` (le
 parcours complet ou la mise en page seulement), `SHARD=2/4` (un quart de la mise en page),
 `PORT=8124` (plusieurs tests en même temps), `CHROMIUM_PATH=…` (un Chromium déjà installé).
-Sur GitHub, le test tourne en 5 morceaux en même temps : le parcours complet et 4 quarts de la
-mise en page.
+Aussi : `A11Y=1` (le profil d'accessibilité exigeant), `DEVICES=375x667,667x375` (quelques écrans),
+`SCREENSHOTS=dossier` (une capture de chaque écran fautif), `PARTS=a11y` (contrastes, axe-core, clavier).
+Sur GitHub, le test tourne en 6 morceaux en même temps : le parcours complet, 4 quarts de la mise en
+page et l'accessibilité.
 
 Ces tests utilisent Chromium à la taille de chaque appareil. Pour voir l'app dans le vrai Safari
 d'iOS, `npm run test:ios` (sur un Mac avec Xcode, après `sudo safaridriver --enable`) l'ouvre dans
@@ -447,6 +454,11 @@ sur la machine Xcode 27 de GitHub, Safari ne se laisse pas piloter dans le simul
 | `app/js/sauvegarde.js` | Sauvegarde de la progression dans un fichier, et sa restauration |
 | `app/js/verif-affichage.js` | « Vérifier l'affichage sur cet appareil » : écrans à faire défiler, mesures, rapport |
 | `app/js/config.js` | Version, journal des modifications, crédits |
+| `app/js/a11y.js`, `app/js/a11y-jeux.js` | Profil d'accessibilité de chaque enfant, consignes « touche… », sous-titres |
+| `app/js/explications.js` | Corriger en expliquant : l'explication après une première erreur |
+| `app/js/demo.js` | La main qui montre le geste la première fois |
+| `app/js/fiches.js`, `app/js/fiches-ecran.js` | Fiches à imprimer |
+| `app/js/outils.js`, `app/js/outils/` | La boîte à outils |
 | `app/sw.js` | Mode hors ligne : tout nouveau fichier doit être ajouté à `PRECACHE` |
 | `app/js/speech.js`, `app/js/voix-cles.js` | Voix naturelle (sons de `app/voix/`), sinon voix de l'appareil |
 | `scripts/voix/` | Fabrication des sons de la voix naturelle (voir ci-dessous) |
