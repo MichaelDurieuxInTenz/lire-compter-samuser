@@ -2018,6 +2018,35 @@ body[data-season="ete"] { background: #fffbea; }
 .home-bottom .domain-btn { min-height: 64px; font-size: 1.15rem; padding: 8px 10px; gap: 8px; }
 .home-bottom .domain-icon { font-size: 1.6rem; }
 .home-bottom .pill { padding: 2px 8px; font-size: 0.9rem; }
+/* 1.24.1 : les rubriques en cartes claires (texte foncé sur blanc), le dessin de la rubrique en
+   blanc dans une pastille de sa couleur ; la pastille suit la taille du dessin (em), quelle que soit
+   la mise en page (dessin au-dessus du nom, ou à côté) */
+.home-grid .domain-tile {
+  background: var(--card); color: var(--ink); box-shadow: 0 4px 0 var(--line); border: 2px solid var(--line); gap: 6px;
+}
+.home-grid .domain-tile:active { box-shadow: 0 1px 0 var(--line); }
+.home-grid .domain-tile .domain-icon {
+  flex: none; display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 0.5em;
+  background: var(--chip, var(--ink)); color: #fff;
+}
+.home-grid .domain-tile .domain-icon svg { width: 0.9em; height: 0.9em; }
+.domain-tile.domain-francais { --chip: var(--lecture-dark); }
+.domain-tile.domain-histoires { --chip: #9d1aab; }
+.domain-tile.domain-maths { --chip: var(--maths-dark); }
+.domain-tile.domain-jeux { --chip: #0a7068; }
+.domain-tile.domain-temps { --chip: #7c4a05; }
+.domain-tile.domain-monde { --chip: #3a5e0b; }
+.domain-tile.domain-sciences { --chip: #5b1690; }
+.domain-tile.domain-anglais { --chip: var(--anglais-dark); }
+.domain-tile.domain-outils { --chip: #334155; }
+/* dessin au-dessus du nom : les dessins d'une ligne alignés, que le nom tienne sur une ligne ou deux */
+.home-grid .domain-tile:not(:is(.home.has-featured *)) { justify-content: flex-start; }
+/* le personnage : carte claire, comme les rubriques ; l'album et le personnage écrits en entier
+   (sur deux lignes s'il le faut), plutôt que coupés (« Mon … ») */
+.home-bottom .domain-dress { background: var(--card); box-shadow: 0 4px 0 var(--line); border: 2px solid var(--line); }
+.home .home-bottom .domain-btn { gap: 6px; }
+.home .home-bottom .domain-btn span:nth-child(2) { white-space: normal; overflow: visible; overflow-wrap: normal; line-height: 1.1; }
+.home .home-bottom .domain-icon { font-size: 1.4rem; }
 @media (max-height: 760px) {
   .domain-tile { min-height: 74px; font-size: 1.1rem; }
   .domain-tile .domain-icon { font-size: 1.8rem; }
