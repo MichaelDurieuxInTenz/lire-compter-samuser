@@ -1602,6 +1602,8 @@ html:has(.parents .parent-tabs) { scroll-padding-top: calc(var(--safe-top) + 84p
   .scatter { width: min(100%, calc((100dvh - 80px) * 1.25)); }
   .maze, .sudoku { width: min(100%, calc(100dvh - 80px)); }
   .rmaze { width: min(100%, calc(100dvh - 68px)); }
+  /* texte agrandi ou grandes cibles : la barre du haut est plus haute (boutons de 64 px) */
+  :is(.a11y-text-large, .a11y-big-targets) .rmaze { width: min(100%, calc(100dvh - 92px)); }
   .lasso-field, .path-grid, .path-grid.spell { width: min(100%, calc((100dvh - 80px) * var(--cols) / var(--rows))); }
   .stage-clock { width: min(220px, calc(100dvh - 90px)); }
   .equation { font-size: 2.4rem; }
