@@ -3412,9 +3412,10 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   .a11y-text-large .home.has-featured .home-title { font-size: 1.15rem; margin: 0; }
 }
 
-/* très grand texte ou grandes cibles sur un téléphone peu haut (iPhone SE, Android 360 points) :
-   les marges et les dessins se resserrent pour que les réponses restent dans l'écran */
-@media (orientation: portrait) and (max-height: 760px) {
+/* très grand texte ou grandes cibles sur un téléphone (iPhone SE, Android 360 points, et jusqu'aux
+   téléphones de 860 points de haut, où le texte agrandi et espacé prend autant de place) : les marges
+   et les dessins se resserrent pour que les réponses restent dans l'écran */
+@media (orientation: portrait) and (max-height: 860px) {
   .a11y-text-large .screen.play, .a11y-big-targets .screen.play { padding-top: calc(var(--safe-top) + 4px); }
   .a11y-text-large .play .instruction, .a11y-big-targets .play .instruction { margin: 2px 0 2px; gap: 8px; }
   .a11y-text-large .play .instruction .avatar-sm { width: 44px; height: 44px; }
@@ -3503,7 +3504,7 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   .a11y-big-targets .screen.play.play-keypad:has(> .stage), .a11y-text-large .screen.play.play-keypad:has(> .stage) {
     grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "top top" "instr zone" "stage zone";
   }
-  .a11y-big-targets .play-keypad .keypad { gap: 8px 12px; }
+  .a11y-big-targets .play-keypad .keypad { gap: 6px 12px; }
   /* accueil avec des jeux conseillés : le défi du jour, l'album et le personnage sur une même ligne,
      le bonjour sur une ligne, et le nom des rubriques sur deux lignes au plus */
   :is(.a11y-text-large, .a11y-big-targets) .home.has-featured > .home-menu {
