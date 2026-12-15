@@ -363,8 +363,9 @@ function textStage({ title, text, lines, say }, actions) {
   // un texte du CM (plus de 280 signes, ou un poème de 6 vers et plus) : en plus petit, pour tenir
   // avec ses réponses sur un téléphone
   const long = (text || lines.join(' ')).length > 280 || (lines?.length ?? 0) >= 6;
-  // un long texte peut défiler dans sa boîte (petit téléphone, style.css) : il se fait aussi défiler au clavier
-  const scroll = long ? { tabindex: '0' } : {};
+  // un long texte peut défiler dans sa boîte (petit téléphone, ou tout texte avec le texte agrandi ou
+  // espacé : style.css) : il se fait aussi défiler au clavier
+  const scroll = { tabindex: '0' };
   return h('div', { class: long ? 'stage-text long' : 'stage-text' },
     title ? h('h2', { class: 'text-title' }, title) : null,
     // un poème, une scène de théâtre, une lettre : chaque ligne à la ligne

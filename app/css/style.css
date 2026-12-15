@@ -389,6 +389,12 @@ input { -webkit-user-select: text; user-select: text; }
   .stage-text.long { max-height: 100%; min-height: 0; }
   .stage-text.long .text-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   .screen.play:has(.stage-text.long) .feedback { min-height: 60px; }
+  /* texte agrandi ou espacé (a11y.js) : tout texte à lire peut ainsi défiler dans sa boîte */
+  :is(.a11y-text-large, .a11y-spacing) .screen.play:has(.stage-text) { height: calc(100vh / var(--zoom, 1)); height: calc(100dvh / var(--zoom, 1)); }
+  :is(.a11y-text-large, .a11y-spacing) .play > .stage:has(> .stage-text) { flex: 1 1 0; min-height: 170px; align-items: stretch; }
+  :is(.a11y-text-large, .a11y-spacing) .stage-text { max-height: 100%; min-height: 0; }
+  :is(.a11y-text-large, .a11y-spacing) .stage-text .text-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  :is(.a11y-text-large, .a11y-spacing) .screen.play:has(.stage-text) .feedback { min-height: 60px; }
 }
 /* écran peu haut une fois agrandi : téléphone en portrait jusqu'à 760 px, tablette en paysage
    jusqu'à 851 px (agrandie 1,12 fois, voir --zoom) */
