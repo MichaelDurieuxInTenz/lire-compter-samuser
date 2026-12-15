@@ -906,8 +906,9 @@ mark.hl { background: none; color: var(--accent-dark, var(--ink)); font-weight: 
   .play-keypad .keypad { gap: 6px 10px; }
   .play-keypad .key { min-height: 50px; }
 }
-/* iPad mini en paysage (744 px de haut) */
-@media (orientation: landscape) and (min-width: 1000px) and (min-height: 700px) and (max-height: 780px) {
+/* iPad mini en paysage (744 px de haut), et les tablettes en paysage jusqu'à 860 px de haut (Galaxy Tab,
+   iPad 10,2" et 11" : l'explication du calcul tient sous le pavé) */
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 700px) and (max-height: 860px) {
   /* texte agrandi ou grandes cibles (a11y.js) : déjà plus grand, sans l'agrandissement de l'iPad */
   body.a11y-text-large, body.a11y-big-targets { --zoom: 1; }
   /* accueil avec des jeux conseillés : l'icône au-dessus du nom (« Histoires » ne tient pas à côté) */
@@ -2981,6 +2982,17 @@ body:has(main.play) .voice-progress-text { display: none; }
       calc((50vw - 44px) / (var(--cols) + var(--rw) * var(--k))),
       calc((100dvh - 96px) / (var(--rows) + var(--ch) * var(--k))));
   }
+  /* texte agrandi ou grandes cibles : la barre du haut est plus haute (boutons de 64 px) */
+  :is(.a11y-text-large, .a11y-big-targets) .picross {
+    --cell: min(40px,
+      calc((50vw - 44px) / (var(--cols) + var(--rw) * var(--k))),
+      calc((100dvh - 84px) / (var(--rows) + var(--ch) * var(--k))));
+  }
+  :is(.a11y-text-large, .a11y-big-targets) .stage-picross:has(.pc-legend) .picross {
+    --cell: min(40px,
+      calc((50vw - 44px) / (var(--cols) + var(--rw) * var(--k))),
+      calc((100dvh - 116px) / (var(--rows) + var(--ch) * var(--k))));
+  }
   .pc-legend { font-size: 0.95rem; }
   /* le message ne cache pas la grille : en haut de la colonne de droite, sur la consigne */
   .play-picross > .feedback { left: auto; right: max(16px, env(safe-area-inset-right)); transform: none; max-width: calc(50vw - 28px); }
@@ -3668,8 +3680,8 @@ body.a11y-contrast { background: #fff !important; color: #000; }
   .a11y-big-targets .order-items { gap: 10px; }
   /* dictée de mots longs : 7 à 9 lettres sur deux lignes */
   .a11y-big-targets .order-items.n7, .a11y-big-targets .order-items.n8, .a11y-big-targets .order-items.n9 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-  .a11y-big-targets .fill.rows-5 .fill-rows { gap: 4px; }
-  .a11y-big-targets .fill.rows-5 .fill-row { padding: 1px 10px; }
+  .a11y-big-targets .fill.rows-5 .fill-rows { gap: 2px; }
+  .a11y-big-targets .fill.rows-5 .fill-row { padding: 0 10px; }
   .a11y-big-targets .fill.rows-5 .fill-box { height: 44px; }
 }
 .a11y-big-targets .setting input[type="checkbox"]::after { width: 34px; height: 34px; }
