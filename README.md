@@ -430,8 +430,8 @@ parcours complet ou la mise en page seulement), `SHARD=2/4` (un quart de la mise
 `PORT=8124` (plusieurs tests en même temps), `CHROMIUM_PATH=…` (un Chromium déjà installé).
 Aussi : `A11Y=1` (le profil d'accessibilité exigeant), `DEVICES=375x667,667x375` (quelques écrans),
 `SCREENSHOTS=dossier` (une capture de chaque écran fautif), `PARTS=a11y` (contrastes, axe-core, clavier).
-Sur GitHub, le test tourne en 6 morceaux en même temps : le parcours complet, 4 quarts de la mise en
-page et l'accessibilité.
+Sur GitHub, le test tourne en 9 morceaux en même temps : le parcours complet, 4 quarts de la mise en
+page, l'accessibilité et 3 tiers du profil d'accessibilité exigeant (`A11Y=1`, sur tous les appareils).
 
 Ces tests utilisent Chromium à la taille de chaque appareil. Pour voir l'app dans le vrai Safari
 d'iOS, `npm run test:ios` (sur un Mac avec Xcode, après `sudo safaridriver --enable`) l'ouvre dans

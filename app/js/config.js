@@ -4,13 +4,22 @@
 
 export const APP = {
   name: 'Lire, compter et s’amuser\u00a0!',
-  version: '1.24.0',
+  version: '1.24.1',
   author: 'Michaël Durieux',
   contact: 'Michael.Durieux@gmail.com', // remarques, bugs, idées d'évolution
 };
 
 /** Journal des modifications, de la plus récente à la plus ancienne. */
 export const CHANGELOG = [
+  {
+    version: '1.24.1',
+    date: '2026-12-15',
+    changes: [
+      'Nouvel accueil : les rubriques en cartes claires, trois par ligne, chacune avec son dessin dans une pastille de sa couleur ; « Mon album » et « Mon personnage » écrits en entier.',
+      'Texte très grand et grandes cibles (accessibilité) : tout tient dans l’écran sur chaque téléphone, tablette et grand écran, en portrait comme en paysage.',
+      'Voix d’Estelle : trois phrases de plus dites d’un seul trait (« des canaux », « tu bâilles », « je voyais »).',
+    ],
+  },
   {
     version: '1.24.0',
     date: '2026-12-12',
