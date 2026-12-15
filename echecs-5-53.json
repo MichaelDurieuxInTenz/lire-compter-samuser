@@ -1,0 +1,7 @@
+[
+ {
+  "key": "fr|1|voyais",
+  "text": "voyais",
+  "erreur": "meilleur essai : {'hauteur': 229, 'duree': 1.2, 'essai': 'Voyais !', 'entendu': 'voyez', 'ressemblance': 0.55, 'phonemes_attendus': 'vwajɛ', 'phonemes_entendus': 'vaje', 'fautes': [], 'ecart_phonemes': 0.2}"
+ }
+]
