@@ -144,6 +144,11 @@
   :is(.a11y-text-large, .a11y-big-targets, .a11y-spacing) .outil-zone { gap: 4px; padding: 0; }
   :is(.a11y-text-large, .a11y-big-targets, .a11y-spacing) .outil-commandes { gap: 6px; }
   :is(.a11y-text-large, .a11y-big-targets, .a11y-spacing) .outil-btn { font-size: 0.8rem; padding: 2px 10px; gap: 4px; min-height: 48px; letter-spacing: 0.02em; }
-  :is(.a11y-text-large, .a11y-big-targets, .a11y-spacing) .outil-barre { padding: 2px 0; gap: 8px; }
+  :is(.a11y-text-large, .a11y-big-targets, .a11y-spacing) .outil-barre { padding: 0; gap: 8px; }
   :is(.a11y-text-large, .a11y-big-targets, .a11y-spacing) .outil-barre .big-btn { font-size: 0.95rem; letter-spacing: 0.02em; }
+}
+/* iPhone SE dans Safari (547 points de haut), texte agrandi ou grandes cibles : le cadre de dix un peu plus petit */
+@media (orientation: portrait) and (max-height: 600px) {
+  :is(.a11y-text-large, .a11y-big-targets) .cadres { --case: min(56px, 14vw, 10vh); }
+  :is(.a11y-text-large, .a11y-big-targets) .outil.en-defi .cadres.n20 { --case: min(46px, 12vw, 6.8vh); }
 }
