@@ -72,7 +72,7 @@ const A11Y_SAMPLE = [
   'lettres', 'bon-mot', 'phrase', 'conjugaison', 'dictee', 'ecrire',
   'histoires', 'petits-textes', 'ordre-histoire',
   'compter', 'trous', 'relie-calculs', 'tables-chrono', 'problemes', 'schemas', 'droite-numerique',
-  'memory', 'sudoku', 'labyrinthe', 'intrus', 'picross',
+  'memory', 'sudoku', 'labyrinthe', 'intrus', 'picross', 'tableau-logique',
   'heure', 'regle-horloge', 'monnaie',
   'pays', 'drapeaux', 'vivre-ensemble',
   'vivant', 'matiere',

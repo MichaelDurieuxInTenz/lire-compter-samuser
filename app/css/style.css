@@ -2970,6 +2970,8 @@ body:has(main.play) .voice-progress-text { display: none; }
 
 @media (orientation: landscape) and (max-height: 520px) {
   .matrix, .play:has(.choices-figures.n4) .matrix { width: min(100%, calc(100dvh - 70px)); }
+  /* texte agrandi ou grandes cibles : la barre du haut est plus haute (boutons de 64 px) */
+  :is(.a11y-text-large, .a11y-big-targets) :is(.matrix, .play:has(.choices-figures.n4) .matrix) { width: min(100%, calc(100dvh - 84px)); }
   .figure-choice { width: 52px; }
   .scale svg { height: min(110px, calc((100dvh - 120px) / var(--n))); }
   .scales-ask { font-size: 1.3rem; }
