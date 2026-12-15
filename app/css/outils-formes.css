@@ -23,6 +23,8 @@
   .outil-blocs-formes { container-type: size; flex-direction: row; justify-content: center; }
   .bf-commandes { flex-direction: column; flex-wrap: nowrap; align-items: stretch; align-self: center; }
   .bf-zone { max-width: calc(100cqh * 8 / 4); }
+  /* texte agrandi ou grandes cibles : les commandes en colonne, moins espacées, tiennent dans la hauteur */
+  :is(.a11y-text-large, .a11y-big-targets) :is(.bf-commandes, .geo-commandes) { gap: 2px; }
 }
 
 /* ---------- le géoplan : des clous (boutons) sur une planche en bois, les élastiques dessous ---------- */
