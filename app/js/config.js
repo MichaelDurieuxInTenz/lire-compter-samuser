@@ -4,13 +4,21 @@
 
 export const APP = {
   name: 'Lire, compter et s’amuser\u00a0!',
-  version: '1.24.2',
+  version: '1.24.3',
   author: 'Michaël Durieux',
   contact: 'Michael.Durieux@gmail.com', // remarques, bugs, idées d'évolution
 };
 
 /** Journal des modifications, de la plus récente à la plus ancienne. */
 export const CHANGELOG = [
+  {
+    version: '1.24.3',
+    date: '2026-12-15',
+    changes: [
+      'Texte très grand ou grandes cibles : quinze jeux de plus tiennent dans l’écran, sur téléphone, tablette et ordinateur (coloriage en anglais, tableaux de données, lecture du CM, corps humain, calendrier, chemins…).',
+      'Lecture du CM sur téléphone en paysage : le texte à lire défile dans sa boîte, sous la consigne.',
+    ],
+  },
   {
     version: '1.24.2',
     date: '2026-12-15',

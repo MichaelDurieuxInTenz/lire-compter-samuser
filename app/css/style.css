@@ -3288,6 +3288,10 @@ button.share-give:active { transform: translateY(3px); }
 .chart-table tbody th { text-align: left; white-space: nowrap; }
 .chart-table td { text-align: center; font-weight: 700; font-size: 1.3rem; min-width: 2.4em; }
 .chart-table.double td { min-width: 2em; }
+/* texte agrandi ou espacé : le tableau garde sa place (carte plus large, cases plus serrées) */
+:is(.a11y-text-large, .a11y-spacing) .stage-chart:has(.chart-table) { width: min(100%, 560px); padding-inline: 6px; }
+:is(.a11y-text-large, .a11y-spacing) .chart-table th, :is(.a11y-text-large, .a11y-spacing) .chart-table td { padding: 2px 6px; }
+:is(.a11y-text-large, .a11y-spacing) .chart-table td { font-size: 1.1rem; min-width: 0; }
 
 /* problèmes en schémas : l'histoire, puis le schéma en barres */
 .stage:has(> .stage-schema) { min-height: 0; }
@@ -3414,6 +3418,11 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   .a11y-text-large .home .home-bottom .pill { font-size: 0.7rem; padding: 1px 6px; }
   /* jeux conseillés en plus : le bonjour sur une ligne */
   .a11y-text-large .home.has-featured .home-title { font-size: 1.15rem; margin: 0; }
+  /* un tableau de données à trois colonnes (« Dimanche », « Adultes », « Enfants ») dans la largeur */
+  .a11y-text-large .chart-table { font-size: 0.95rem; }
+  .a11y-text-large .chart-table thead th { font-size: 0.8rem; }
+  .a11y-text-large .chart-table td { font-size: 1rem; }
+  .a11y-text-large .chart-table th, .a11y-text-large .chart-table td { padding: 2px 4px; }
 }
 
 /* très grand texte ou grandes cibles sur un téléphone (iPhone SE, Android 360 points, et jusqu'aux
@@ -3502,6 +3511,29 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   :is(.a11y-text-large, .a11y-big-targets) .duo-go { margin-top: 8px; }
   :is(.a11y-text-large, .a11y-big-targets) .duo-pick .profile-list:is(.n3, .n4, .n5, .n6) .avatar-xl { width: min(84px, 11dvh); height: min(84px, 11dvh); }
   :is(.a11y-text-large, .a11y-big-targets) .duo-pick .profile-list:is(.n3, .n4, .n5, .n6) .profile-card { padding-block: 8px 6px; }
+  /* coloriage en anglais : la légende (jusqu'à trois mélanges « blue + yellow ») et la palette sous le
+     dessin ; le dessin se fait plus petit */
+  .a11y-text-large .magic-palette.with-legend .magic-legend { font-size: 1rem; gap: 2px 12px; }
+  .a11y-text-large .play:has(.magic-palette.with-legend) .magic-drawing { width: min(100%, 360px, calc(100dvh / var(--zoom, 1) - 470px)); }
+  /* le corps humain, les points à relier : le dessin un peu moins haut */
+  .a11y-text-large .body-svg { height: min(380px, calc(100dvh / var(--zoom, 1) - 400px)); }
+  .a11y-text-large .dots-drawing { width: min(100%, 400px, calc(100dvh / var(--zoom, 1) - 360px)); }
+  /* un mot en grand (« ? + ? = light brown ») et un grand nombre à lire */
+  .a11y-text-large .stage-word { font-size: 2rem; padding: 8px 14px; }
+  .a11y-text-large .equation { font-size: 2.4rem; }
+  /* le calendrier : des jours moins hauts */
+  .a11y-text-large .cal-grid { gap: 1px; }
+  .a11y-text-large .cal-day { padding: 0; font-size: 0.85rem; }
+  .a11y-text-large .cal-head { font-size: 0.75rem; }
+  /* réponses en phrases longues (un nombre écrit en lettres) */
+  .a11y-text-large .choices-sentences .choice.long-text { font-size: 0.95rem; }
+}
+/* très grand texte sur un petit téléphone (iPhone SE, Android de 740 points) : une phrase et quatre
+   réponses en phrases (« la même phrase à la forme négative ») tiennent dans l'écran */
+@media (orientation: portrait) and (max-height: 760px) {
+  .a11y-text-large .stage-sentence { font-size: 1.05rem; padding: 6px 12px; }
+  .a11y-text-large .choices-sentences .choice { font-size: 0.95rem; padding: 4px 10px; }
+  .a11y-text-large .choices-sentences { gap: 6px; }
 }
 
 /* téléphone en paysage avec grandes cibles : le pavé numérique occupe toute la hauteur de droite,
@@ -3511,6 +3543,39 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
     grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "top top" "instr zone" "stage zone";
   }
   .a11y-big-targets .play-keypad .keypad { gap: 6px 12px; }
+  /* réponses un peu plus serrées (trois rangées de 64 px sous la consigne) */
+  :is(.a11y-text-large, .a11y-big-targets) .play .choices { gap: 6px; }
+  :is(.a11y-text-large, .a11y-big-targets) .screen.play { row-gap: 4px; }
+  /* un texte à lire (lecture du CM) : sous la consigne, il prend la hauteur qui reste et défile dedans */
+  :is(.a11y-text-large, .a11y-spacing) .screen.play:has(> .stage > .stage-text) { height: calc(100vh / var(--zoom, 1)); height: calc(100dvh / var(--zoom, 1)); }
+  :is(.a11y-text-large, .a11y-spacing) .play > .stage:has(> .stage-text) { display: flex; align-items: stretch; }
+  :is(.a11y-text-large, .a11y-spacing) .stage-text { max-height: 100%; }
+  /* coloriage en anglais : la légende sur deux colonnes */
+  .a11y-text-large .magic-palette.with-legend .magic-legend { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; font-size: 0.95rem; gap: 2px 14px; }
+  /* chemins, graphiques, calendrier : la barre du haut est plus haute (boutons de 64 px) */
+  :is(.a11y-text-large, .a11y-big-targets) .screen.play:has(> .stage) .path-grid { width: min(100%, calc((100dvh - 190px) * var(--cols) / var(--rows))); }
+  .a11y-text-large .path-grid:not(.spell) .path-cell { font-size: 1.2rem; }
+  :is(.a11y-text-large, .a11y-big-targets) .chart-svg { max-height: calc(100dvh - 124px); }
+  .a11y-text-large .cal-day { padding: 0; font-size: 0.8rem; }
+  .a11y-text-large .cal-grid { gap: 1px; }
+  .a11y-text-large .chart-table { font-size: 0.95rem; }
+  .a11y-text-large .chart-table thead th { font-size: 0.8rem; }
+  .a11y-text-large .chart-table td { font-size: 1rem; }
+  .a11y-text-large .chart-table th, .a11y-text-large .chart-table td { padding: 2px 4px; }
+  .a11y-text-large .chart-table tbody th { font-size: 0.85rem; }
+  .a11y-text-large .screen.play:has(> .stage .chart-table) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  /* l'heure à lire sous une longue consigne (réponses en phrases à droite) : l'horloge plus petite */
+  .a11y-text-large .screen.play:has(> .choices-sentences) .stage-clock { width: min(220px, calc(100dvh - 230px)); }
+  /* un mot en grand (« ? + ? = light brown ») */
+  .a11y-text-large .stage-word { font-size: 1.8rem; padding: 6px 14px; }
+  /* épeler en suivant les lettres : la consigne passe à gauche, les lettres ont toute la hauteur de droite */
+  :is(.a11y-text-large, .a11y-big-targets) .screen.play:has(> .stage):has(> .choices .path-grid.spell),
+  :is(.a11y-text-large, .a11y-big-targets) .screen.play:has(> .stage):has(.path-grid.spell) {
+    grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "top top" "instr zone" "stage zone";
+  }
+  :is(.a11y-text-large, .a11y-big-targets) .screen.play:has(> .stage) .path-grid.spell { width: min(100%, calc((100dvh - 100px) * var(--cols) / var(--rows))); }
+  /* frapper les syllabes : les trois réponses sur une ligne */
+  :is(.a11y-text-large, .a11y-big-targets) .play[data-game="syllabes-rythme"] .choices.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* accueil avec des jeux conseillés : le défi du jour, l'album et le personnage sur une même ligne,
      le bonjour sur une ligne, et le nom des rubriques sur deux lignes au plus */
   :is(.a11y-text-large, .a11y-big-targets) .home.has-featured > .home-menu {
