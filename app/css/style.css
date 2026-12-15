@@ -3562,6 +3562,10 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   .a11y-text-large .chart-table thead th { font-size: 0.8rem; }
   .a11y-text-large .chart-table td { font-size: 1rem; }
   .a11y-text-large .chart-table th, .a11y-text-large .chart-table td { padding: 2px 4px; }
+  .a11y-text-large .chart-table tbody th { font-size: 0.85rem; }
+  .a11y-text-large .screen.play:has(> .stage .chart-table) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  /* l'heure à lire sous une longue consigne (réponses en phrases à droite) : l'horloge plus petite */
+  .a11y-text-large .screen.play:has(> .choices-sentences) .stage-clock { width: min(220px, calc(100dvh - 230px)); }
   /* un mot en grand (« ? + ? = light brown ») */
   .a11y-text-large .stage-word { font-size: 1.8rem; padding: 6px 14px; }
   /* épeler en suivant les lettres : la consigne passe à gauche, les lettres ont toute la hauteur de droite */
