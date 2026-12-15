@@ -3418,6 +3418,11 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   .a11y-text-large .home .home-bottom .pill { font-size: 0.7rem; padding: 1px 6px; }
   /* jeux conseillés en plus : le bonjour sur une ligne */
   .a11y-text-large .home.has-featured .home-title { font-size: 1.15rem; margin: 0; }
+  /* un tableau de données à trois colonnes (« Dimanche », « Adultes », « Enfants ») dans la largeur */
+  .a11y-text-large .chart-table { font-size: 0.95rem; }
+  .a11y-text-large .chart-table thead th { font-size: 0.8rem; }
+  .a11y-text-large .chart-table td { font-size: 1rem; }
+  .a11y-text-large .chart-table th, .a11y-text-large .chart-table td { padding: 2px 4px; }
 }
 
 /* très grand texte ou grandes cibles sur un téléphone (iPhone SE, Android 360 points, et jusqu'aux
@@ -3511,7 +3516,7 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   .a11y-text-large .magic-palette.with-legend .magic-legend { font-size: 1rem; gap: 2px 12px; }
   .a11y-text-large .play:has(.magic-palette.with-legend) .magic-drawing { width: min(100%, 360px, calc(100dvh / var(--zoom, 1) - 470px)); }
   /* le corps humain, les points à relier : le dessin un peu moins haut */
-  .a11y-text-large .body-svg { height: min(380px, calc(100dvh / var(--zoom, 1) - 360px)); }
+  .a11y-text-large .body-svg { height: min(380px, calc(100dvh / var(--zoom, 1) - 400px)); }
   .a11y-text-large .dots-drawing { width: min(100%, 400px, calc(100dvh / var(--zoom, 1) - 360px)); }
   /* un mot en grand (« ? + ? = light brown ») et un grand nombre à lire */
   .a11y-text-large .stage-word { font-size: 2rem; padding: 8px 14px; }
@@ -3553,6 +3558,18 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   :is(.a11y-text-large, .a11y-big-targets) .chart-svg { max-height: calc(100dvh - 124px); }
   .a11y-text-large .cal-day { padding: 0; font-size: 0.8rem; }
   .a11y-text-large .cal-grid { gap: 1px; }
+  .a11y-text-large .chart-table { font-size: 0.95rem; }
+  .a11y-text-large .chart-table thead th { font-size: 0.8rem; }
+  .a11y-text-large .chart-table td { font-size: 1rem; }
+  .a11y-text-large .chart-table th, .a11y-text-large .chart-table td { padding: 2px 4px; }
+  /* un mot en grand (« ? + ? = light brown ») */
+  .a11y-text-large .stage-word { font-size: 1.8rem; padding: 6px 14px; }
+  /* épeler en suivant les lettres : la consigne passe à gauche, les lettres ont toute la hauteur de droite */
+  :is(.a11y-text-large, .a11y-big-targets) .screen.play:has(> .stage):has(> .choices .path-grid.spell),
+  :is(.a11y-text-large, .a11y-big-targets) .screen.play:has(> .stage):has(.path-grid.spell) {
+    grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "top top" "instr zone" "stage zone";
+  }
+  :is(.a11y-text-large, .a11y-big-targets) .screen.play:has(> .stage) .path-grid.spell { width: min(100%, calc((100dvh - 100px) * var(--cols) / var(--rows))); }
   /* frapper les syllabes : les trois réponses sur une ligne */
   :is(.a11y-text-large, .a11y-big-targets) .play[data-game="syllabes-rythme"] .choices.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* accueil avec des jeux conseillés : le défi du jour, l'album et le personnage sur une même ligne,
