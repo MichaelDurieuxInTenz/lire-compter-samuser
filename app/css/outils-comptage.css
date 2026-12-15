@@ -154,4 +154,5 @@
 @container des (min-aspect-ratio: 3/2) and (min-width: 480px) {
   :is(.a11y-text-large, .a11y-big-targets) .des-commandes { gap: 2px; }
   :is(.a11y-text-large, .a11y-big-targets) .des-commandes .outil-commandes { gap: 4px; }
+  :is(.a11y-text-large, .a11y-big-targets) .des-commandes .outil-btn { min-height: 44px; }
 }

@@ -3510,7 +3510,10 @@ async function checkDevice(device, repeat, deviceIndex) {
   // jouer à deux : le choix des deux joueurs
   await pickDuo(page, ['eva-rose', 'matteo']);
   await checkLayout(page, tag('choix du duo'));
-  // jouer à six : le choix des joueurs (« C'est parti ! » dans l'écran), puis la première question
+  // jouer à six : le choix des joueurs (« C'est parti ! » dans l'écran), puis la première question.
+  // A11Y : cette question est tirée au hasard parmi les jeux d'Eva-Rose ; elle l'est dans l'échantillon
+  // vérifié avec ce profil (A11Y_SAMPLE), pour que le test ne dépende pas du tirage
+  if (A11Y) await setStore(page, `store.profiles['eva-rose'].hiddenGames = ${JSON.stringify(GAMES.filter((g) => !A11Y_SAMPLE.includes(g.id)).map((g) => g.id))};`);
   await addKids(page, MORE_KIDS);
   await pickDuo(page, ['eva-rose', 'matteo', ...MORE_IDS]);
   await checkLayout(page, tag('choix à six'));
@@ -3520,6 +3523,7 @@ async function checkDevice(device, repeat, deviceIndex) {
   await page.click('.top-bar .icon-btn');
   await page.waitForSelector('.profiles');
   await removeKids(page, MORE_IDS);
+  if (A11Y) await setStore(page, "store.profiles['eva-rose'].hiddenGames = [];");
   checked += 2;
   await goProfile(page);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/devices/${device.width}x${device.height}-accueil.png` });
