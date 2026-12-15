@@ -24,7 +24,7 @@ jobs:
 
   # test de bout en bout découpé en morceaux qui tournent en même temps :
   # le parcours complet (tous les jeux joués, mode avion), la mise en page de chaque
-  # niveau de chaque jeu sur les 33 appareils répartie en 4 quarts, et l'accessibilité
+  # niveau de chaque jeu sur les 37 appareils répartie en 4 quarts, et l'accessibilité
   e2e:
     name: e2e (${{ matrix.name }})
     runs-on: ubuntu-latest

@@ -419,7 +419,7 @@ Chaque pull request reçoit aussi une adresse d'aperçu `….lire-compter-samuse
 npm install          # Playwright, pour le test de bout en bout et les icônes
 npm start            # http://localhost:8080
 npm test             # tests unitaires (node --test)
-npm run test:e2e     # parcours complet + mise en page sur 14 iPhone (dont 3 en paysage), 12 iPad et 8 Android
+npm run test:e2e     # parcours complet + mise en page sur 14 iPhone (dont 3 en paysage), 12 iPad, 8 Android + 3 grands écrans
 npm run icons        # régénère les icônes
 ```
 

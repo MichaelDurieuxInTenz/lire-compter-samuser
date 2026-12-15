@@ -3286,7 +3286,8 @@ if ((!ONLY && !PLAY && PARTS.includes('scenario')) || ONLY?.includes('demo')) aw
 // ---------------------------------------------------------------- Mise en page : tous les iPhone
 
 // Tailles d'écran (points CSS) de l'iPhone 6 à l'iPhone 17 Pro Max (portrait et paysage),
-// des iPad, et des principaux Android (le plus étroit : 360 points).
+// des iPad, des principaux Android (le plus étroit : 360 points) et de 3 grands écrans en paysage :
+// 14 iPhone (dont 3 en paysage), 12 iPad, 8 Android et 3 grands écrans.
 const DEVICES = [
   { name: 'iPhone 6-7-8-SE', width: 375, height: 667 },
   // l'app dans Safari, pas installée : les barres du navigateur ne laissent que 547 points de haut
@@ -3327,6 +3328,10 @@ const DEVICES = [
   { name: 'iPad Pro 12,9", iPad Air 13" paysage', width: 1366, height: 1024 },
   { name: 'iPad Pro 13" (M4)', width: 1032, height: 1376 },
   { name: 'iPad Pro 13" (M4) paysage', width: 1376, height: 1032 },
+  // grands écrans en paysage (style.css, fin : accueil sur toute la largeur, jeux en deux colonnes)
+  { name: 'Écran de voiture (Tesla)', width: 1600, height: 900 },
+  { name: 'Ordinateur 1080p', width: 1920, height: 1080 },
+  { name: 'Portable', width: 1366, height: 768 },
 ];
 
 // Jeux dont la hauteur dépend du tirage (nombre de plaques, d'objets, de paquets) :
