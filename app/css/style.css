@@ -785,7 +785,7 @@ mark.hl { background: none; color: var(--accent-dark, var(--ink)); font-weight: 
 .pattern-item.gap { font-family: 'Andika', sans-serif; font-weight: 700; color: var(--accent); border: 3px dashed var(--accent); box-shadow: none; }
 /* 4 images au plus (« quel mot les regroupe ? », une rangée d'animaux) : la scène a toute la place */
 .pattern.few { gap: 12px; }
-.pattern.few .pattern-item { width: min(92px, 20vw); height: min(92px, 20vw); font-size: min(3.6rem, 12vw); border-radius: 20px; }
+.pattern.few .pattern-item { width: min(92px, 20vw); height: min(92px, 20vw); font-size: min(58px, 12vw); border-radius: 20px; } /* en px : le texte agrandi (a11y.js) grandit les rem, pas la case */
 .shape { display: block; width: 72%; max-width: 90px; aspect-ratio: 1; }
 .shape svg { width: 100%; height: 100%; display: block; }
 .swatch { display: block; width: 64px; height: 64px; border-radius: 50%; box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.1); }
@@ -3044,7 +3044,7 @@ body:has(main.play) .voice-progress-text { display: none; }
   .drawing-choice svg { height: min(84px, calc((100dvh - 150px) / 2)); }
   .choices-arrows .choice { min-height: 44px; padding: 4px; }
   .choices-arrows .drawing-choice svg { height: 32px; }
-  .pattern.few .pattern-item { width: min(72px, 17dvh); height: min(72px, 17dvh); font-size: min(2.8rem, 11dvh); }
+  .pattern.few .pattern-item { width: min(72px, 17dvh); height: min(72px, 17dvh); font-size: min(45px, 11dvh); }
   .choices-drawings.center .drawing-choice svg { height: min(96px, calc((100dvh - 150px) / 2)); }
   .choices-drawings.n2 .drawing-choice svg { height: min(110px, calc(100dvh - 170px)); }
 }
@@ -3384,6 +3384,16 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   line-height: 1.6;
 }
 
+/* très grand texte sur un téléphone en portrait (360 à 440 points de large) : « Mon personnage »
+   tient dans sa moitié de ligne */
+@media (orientation: portrait) and (max-width: 480px) {
+  .a11y-text-large .home .home-bottom .domain-btn { font-size: 0.85rem; padding: 4px 6px; gap: 4px; letter-spacing: 0.02em; }
+  .a11y-text-large .home .home-bottom .domain-icon { font-size: 1.3rem; }
+  .a11y-text-large .home .home-bottom .pill { font-size: 0.7rem; padding: 1px 6px; }
+  /* jeux conseillés en plus : le bonjour sur une ligne */
+  .a11y-text-large .home.has-featured .home-title { font-size: 1.15rem; margin: 0; }
+}
+
 /* très grand texte ou grandes cibles sur un téléphone peu haut (iPhone SE, Android 360 points) :
    les marges et les dessins se resserrent pour que les réponses restent dans l'écran */
 @media (orientation: portrait) and (max-height: 760px) {
@@ -3463,7 +3473,7 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
      (iPhone SE dans Safari : 547 points de haut) */
   :is(.a11y-text-large, .a11y-big-targets) .duo-hint { margin: 0 0 6px; font-size: 1.1rem; line-height: 1.2; }
   :is(.a11y-text-large, .a11y-big-targets) .duo-pick .avatar-xl { width: min(130px, 17dvh); height: min(130px, 17dvh); }
-  .a11y-text-large .duo-pick .profile-name { font-size: 1.4rem; overflow-wrap: normal; }
+  .a11y-text-large .duo-pick .profile-list.n2 .profile-name { font-size: 1.4rem; overflow-wrap: normal; }
   :is(.a11y-text-large, .a11y-big-targets) .duo-go { margin-top: 8px; }
   :is(.a11y-text-large, .a11y-big-targets) .duo-pick .profile-list:is(.n3, .n4, .n5, .n6) .avatar-xl { width: min(84px, 11dvh); height: min(84px, 11dvh); }
   :is(.a11y-text-large, .a11y-big-targets) .duo-pick .profile-list:is(.n3, .n4, .n5, .n6) .profile-card { padding-block: 8px 6px; }
@@ -3515,14 +3525,10 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   .a11y-text-large .home-title, .a11y-big-targets .home-title { font-size: 1.2rem; margin: 0; }
   .a11y-text-large .home-hero, .a11y-big-targets .home-hero { margin-bottom: 2px; }
   .a11y-text-large .domain-tile, .a11y-big-targets .domain-tile { font-size: 0.85rem; padding: 4px 6px; gap: 4px; }
-  /* accueil : le dessin à côté du nom de la rubrique, des tuiles de 64 px de haut ; l'album et le
-     personnage restent dans l'écran */
-  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) .domain-tile {
-    flex-direction: row; justify-content: flex-start; min-height: 64px; text-align: left; line-height: 1.1;
-  }
-  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) .domain-tile .domain-icon { font-size: 1.4rem; }
-  .a11y-text-large .home:not(.has-featured) .domain-tile > span:last-child { min-width: 0; overflow-wrap: normal; hyphens: manual; }
-  /* … et le défi du jour sur la même ligne que l'album et le personnage */
+  /* accueil : des cartes de rubrique basses (64 px), le défi du jour sur la même ligne que l'album
+     et le personnage, pour que les rubriques tiennent dans l'écran */
+  :is(.a11y-text-large, .a11y-big-targets) .home .home-grid .domain-tile { min-height: 64px; padding: 4px; gap: 2px; }
+  :is(.a11y-text-large, .a11y-big-targets) .home .home-grid[class] .domain-tile .domain-icon { font-size: 1.1rem; }
   :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) > .home-menu {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 6px;
   }
