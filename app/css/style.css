@@ -3488,7 +3488,9 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   .a11y-text-large .match-item { font-size: 1.2rem; overflow-wrap: normal; hyphens: manual; }
   .a11y-text-large .match-item.right { font-size: 1.3rem; }
   /* épeler un mot sous une image (consigne longue au premier mot) : l'image et les cases un peu moins hautes */
-  .a11y-text-large .play-order .stage-picture { font-size: min(110px, 15dvh); }
+  .a11y-text-large .play-order .stage-picture { font-size: min(110px, 12dvh); }
+  /* une couleur à épeler (« black ») : la pastille aussi haute que les images */
+  :is(.a11y-text-large, .a11y-big-targets) .play-order .stage-swatch { width: min(150px, 15dvh); height: min(150px, 15dvh); }
   .a11y-text-large .play-order .order-slot, .a11y-big-targets .play-order .order-slot { height: 64px; }
   /* choix des joueurs : portraits moins hauts, prénom sur une ligne, « C'est parti ! » dans l'écran
      (iPhone SE dans Safari : 547 points de haut) */
