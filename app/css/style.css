@@ -3430,6 +3430,14 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   /* épeler un mot sous une image (consigne longue au premier mot) : l'image et les cases un peu moins hautes */
   .a11y-text-large .play-order .stage-picture { font-size: min(110px, 15dvh); }
   .a11y-text-large .play-order .order-slot, .a11y-big-targets .play-order .order-slot { height: 64px; }
+  /* choix des joueurs : portraits moins hauts, prénom sur une ligne, « C'est parti ! » dans l'écran
+     (iPhone SE dans Safari : 547 points de haut) */
+  :is(.a11y-text-large, .a11y-big-targets) .duo-hint { margin: 0 0 6px; font-size: 1.1rem; line-height: 1.2; }
+  :is(.a11y-text-large, .a11y-big-targets) .duo-pick .avatar-xl { width: min(130px, 17dvh); height: min(130px, 17dvh); }
+  .a11y-text-large .duo-pick .profile-name { font-size: 1.4rem; overflow-wrap: normal; }
+  :is(.a11y-text-large, .a11y-big-targets) .duo-go { margin-top: 8px; }
+  :is(.a11y-text-large, .a11y-big-targets) .duo-pick .profile-list:is(.n3, .n4, .n5, .n6) .avatar-xl { width: min(84px, 11dvh); height: min(84px, 11dvh); }
+  :is(.a11y-text-large, .a11y-big-targets) .duo-pick .profile-list:is(.n3, .n4, .n5, .n6) .profile-card { padding-block: 8px 6px; }
 }
 
 /* téléphone en paysage avec grandes cibles : le pavé numérique occupe toute la hauteur de droite,
@@ -3478,12 +3486,33 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   .a11y-text-large .home-title, .a11y-big-targets .home-title { font-size: 1.2rem; margin: 0; }
   .a11y-text-large .home-hero, .a11y-big-targets .home-hero { margin-bottom: 2px; }
   .a11y-text-large .domain-tile, .a11y-big-targets .domain-tile { font-size: 0.85rem; padding: 4px 6px; gap: 4px; }
+  /* accueil : le dessin à côté du nom de la rubrique, des tuiles de 64 px de haut ; l'album et le
+     personnage restent dans l'écran */
+  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) .domain-tile {
+    flex-direction: row; justify-content: flex-start; min-height: 64px; text-align: left; line-height: 1.1;
+  }
+  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) .domain-tile .domain-icon { font-size: 1.4rem; }
+  .a11y-text-large .home:not(.has-featured) .domain-tile > span:last-child { min-width: 0; overflow-wrap: normal; hyphens: manual; }
+  /* … et le défi du jour sur la même ligne que l'album et le personnage */
+  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) > .home-menu {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 6px;
+  }
+  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) .home-top { grid-row: 1; grid-column: 1; }
+  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) .home-bottom { grid-row: 1; grid-column: 2; }
+  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) .home-grid { grid-row: 2; grid-column: 1 / -1; }
+  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) .home-bottom .domain-btn { font-size: 0.8rem; padding: 4px 6px; gap: 4px; }
+  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) .home-bottom .domain-btn span:nth-child(2) { white-space: normal; overflow-wrap: normal; line-height: 1.1; }
+  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) .home-top .domain-btn { padding: 4px 10px; gap: 6px; }
+  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) .home-bottom .pill { font-size: 0.7rem; padding: 1px 6px; }
   .a11y-text-large .home-menu, .a11y-text-large .home-grid, .a11y-big-targets .home-menu, .a11y-big-targets .home-grid { gap: 6px; }
   .a11y-big-targets .home-top .domain-btn, .a11y-big-targets .home-bottom .domain-btn { min-height: 64px; padding: 4px 10px; }
   .a11y-text-large .home-top .domain-btn, .a11y-text-large .home-bottom .domain-btn { font-size: 1rem; }
   .a11y-text-large .home-top .domain-icon, .a11y-text-large .home-bottom .domain-icon { font-size: 1.4rem; }
   .a11y-big-targets .duo-pick .avatar-xl { width: min(64px, 17dvh); height: min(64px, 17dvh); }
   .a11y-big-targets .duo-go { margin-top: 4px; }
+  :is(.a11y-text-large, .a11y-big-targets) .duo-pick .avatar-xl { width: min(64px, 15dvh); height: min(64px, 15dvh); }
+  :is(.a11y-text-large, .a11y-big-targets) .duo-hint { margin: 0 0 4px; font-size: 1rem; }
+  .a11y-text-large .duo-pick .profile-name { font-size: 1.2rem; }
   .a11y-text-large .stage-karaoke { padding: 6px 12px; gap: 2px; }
   .a11y-text-large .karaoke-head { font-size: 0.85rem; }
   .a11y-text-large .karaoke-emoji { font-size: 1.5rem; }
