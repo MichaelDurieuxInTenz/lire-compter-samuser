@@ -125,6 +125,9 @@ const TOUJOURS = ['Bravo ! Tu as trouvé la bonne réponse.', 'Essaie encore !',
   'À cette époque, je voyais mes grands-parents chaque dimanche.', 'Demain, tu iras chez le dentiste.',
   'Nous pûmes enfin dormir.', 'Nous eûmes très froid cette nuit-là.', 'Le chat put enfin attraper la souris.',
   'Les marins eurent de la chance.',
+  // « canaux » (accords), « bâilles » (le corps) et « voyais » (imparfait), seuls, sont refusés par les
+  // contrôles : les phrases qui les contiennent sont enregistrées entières
+  'Comment écrit-on : des canaux ?', 'Tu bâilles et tes yeux se ferment tout seuls.', 'De ma fenêtre, je voyais la mer.',
   // correction expliquée (explications.js) : la phrase dite avec l'encart, après une première erreur
   ...EXPLAIN_SENTENCES,
   // toucher plutôt que glisser (main.js) : écris au doigt, points à relier
