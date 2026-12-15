@@ -23445,6 +23445,15 @@
   "file": "fr/0bac5e0d8e0b9d80.mp3"
  },
  {
+  "key": "fr|1|Comment écrit-on : des canaux ?",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Comment écrit-on : des canaux ?",
+  "voice": "estelle",
+  "file": "fr/3be5ea78122ffdcb.mp3"
+ },
+ {
   "key": "fr|1|L'enfant n'arrive pas à dormir.",
   "lang": "fr",
   "rate": 1,
@@ -24046,6 +24055,15 @@
   "text": "Le photographe dit : « Souriez !",
   "voice": "estelle",
   "file": "fr/909fd682d64b31b6.mp3"
+ },
+ {
+  "key": "fr|1|De ma fenêtre, je voyais la mer.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "De ma fenêtre, je voyais la mer.",
+  "voice": "estelle",
+  "file": "fr/044e7b4ab13060ae.mp3"
  },
  {
   "key": "en|0.9|Does Lucy watch TV after school?",
@@ -36421,6 +36439,15 @@
   "text": "Dans le texte, que veut dire « lointaines » ?",
   "voice": "estelle",
   "file": "fr/9365d90d621b20a0.mp3"
+ },
+ {
+  "key": "fr|1|Tu bâilles et tes yeux se ferment tout seuls.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Tu bâilles et tes yeux se ferment tout seuls.",
+  "voice": "estelle",
+  "file": "fr/c543343e91536c00.mp3"
  },
  {
   "key": "fr|0.9|Mercredi, Jade va à la piscine avec son père.",
@@ -114759,15 +114786,6 @@
   "file": "fr/027b2e73dfc2ab01.mp3"
  },
  {
-  "key": "fr|1|De ma fenêtre, je voyais la mer.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "phrase",
-  "text": "De ma fenêtre, je voyais la mer.",
-  "voice": "estelle",
-  "file": "fr/044e7b4ab13060ae.mp3"
- },
- {
   "key": "fr|1|Écris le e en lettres attachées.",
   "lang": "fr",
   "rate": 1,
@@ -131733,24 +131751,6 @@
   "file": "fr/2bc5397396579e7d.mp3"
  },
  {
-  "key": "fr|1|Pour fabriquer des yaourts, on utilise…",
-  "lang": "fr",
-  "rate": 1,
-  "type": "phrase",
-  "text": "Pour fabriquer des yaourts, on utilise…",
-  "voice": "estelle",
-  "file": "fr/0c6a0ae636d26e55.mp3"
- },
- {
-  "key": "fr|1|Combien de fois 2 font 14 ?",
-  "lang": "fr",
-  "rate": 1,
-  "type": "phrase",
-  "text": "Combien de fois 2 font 14 ?",
-  "voice": "estelle",
-  "file": "fr/2fd49214cec47159.mp3"
- },
- {
   "key": "fr|1|À toi,",
   "lang": "fr",
   "rate": 1,
@@ -132129,15 +132129,6 @@
   "file": "fr/3a0f724c0dd58e2e.mp3"
  },
  {
-  "key": "fr|1|Comment écrit-on :",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "Comment écrit-on :",
-  "voice": "estelle",
-  "file": "fr/d9845065c1454f2c.mp3"
- },
- {
   "key": "fr|1|melon,",
   "lang": "fr",
   "rate": 1,
@@ -132172,6 +132163,15 @@
   "text": "égale 100",
   "voice": "estelle",
   "file": "fr/a7e0e0f1af63c1c0.mp3"
+ },
+ {
+  "key": "fr|1|Comment écrit-on :",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "Comment écrit-on :",
+  "voice": "estelle",
+  "file": "fr/d9845065c1454f2c.mp3"
  },
  {
   "key": "fr|1|bébé,",
@@ -133002,6 +133002,15 @@
   "file": "fr/c27f41d30bc957e8.mp3"
  },
  {
+  "key": "fr|1|on utilise…",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "on utilise…",
+  "voice": "estelle",
+  "file": "fr/8aa126d280b2f5fb.mp3"
+ },
+ {
   "key": "fr|1|Dans 3 jours,",
   "lang": "fr",
   "rate": 1,
@@ -133270,15 +133279,6 @@
   "text": "Ce matin,",
   "voice": "estelle",
   "file": "fr/7501ec6c0b078356.mp3"
- },
- {
-  "key": "fr|1|on utilise…",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "on utilise…",
-  "voice": "estelle",
-  "file": "fr/8aa126d280b2f5fb.mp3"
  },
  {
   "key": "fr|1|le soir",
@@ -161379,15 +161379,6 @@
   "file": "fr/4b0bbe4a0e81e3b9.mp3"
  },
  {
-  "key": "fr|1|Tu bâilles",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "Tu bâilles",
-  "voice": "estelle",
-  "file": "fr/86122c56fa07acdf.mp3"
- },
- {
   "key": "fr|1|Le miroir,",
   "lang": "fr",
   "rate": 1,
@@ -164932,6 +164923,15 @@
   "text": "mais la sortie est annulée.",
   "voice": "estelle",
   "file": "fr/027ba71b13d36523.mp3"
+ },
+ {
+  "key": "fr|1|Pour fabriquer des yaourts,",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "Pour fabriquer des yaourts,",
+  "voice": "estelle",
+  "file": "fr/e885f25ff033a90c.mp3"
  },
  {
   "key": "fr|1|6 plus 14,",
@@ -173410,15 +173410,6 @@
   "text": "on bat les œufs,",
   "voice": "estelle",
   "file": "fr/6c95b08b9ddd3e19.mp3"
- },
- {
-  "key": "fr|1|comme le Soleil.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "comme le Soleil.",
-  "voice": "estelle",
-  "file": "fr/78373c1f15a55d42.mp3"
  },
  {
   "key": "fr|1|Bravo",
@@ -183186,6 +183177,15 @@
   "file": "fr/fdb95b667aa4f6be.mp3"
  },
  {
+  "key": "fr|1|font",
+  "lang": "fr",
+  "rate": 1,
+  "type": "morceau",
+  "text": "font",
+  "voice": "estelle",
+  "file": "fr/947bdcbb15e62f07.mp3"
+ },
+ {
   "key": "fr|1|mille plus",
   "lang": "fr",
   "rate": 1,
@@ -183202,15 +183202,6 @@
   "text": "est entre",
   "voice": "estelle",
   "file": "fr/76f8d6341622b587.mp3"
- },
- {
-  "key": "fr|1|font",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "font",
-  "voice": "estelle",
-  "file": "fr/947bdcbb15e62f07.mp3"
  },
  {
   "key": "fr|1|Écris le nombre",
@@ -183384,15 +183375,6 @@
   "file": "fr/986b343c67e778fa.mp3"
  },
  {
-  "key": "fr|1|il lui reste",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "il lui reste",
-  "voice": "estelle",
-  "file": "fr/d0f26f253b3284ed.mp3"
- },
- {
   "key": "fr|1|Combien de fois",
   "lang": "fr",
   "rate": 1,
@@ -183400,6 +183382,15 @@
   "text": "Combien de fois",
   "voice": "estelle",
   "file": "fr/1da2817d6ea07ea7.mp3"
+ },
+ {
+  "key": "fr|1|il lui reste",
+  "lang": "fr",
+  "rate": 1,
+  "type": "morceau",
+  "text": "il lui reste",
+  "voice": "estelle",
+  "file": "fr/d0f26f253b3284ed.mp3"
  },
  {
   "key": "fr|1|Chaque enfant a",
@@ -188352,15 +188343,6 @@
   "file": "fr/522e32ea92d60789.mp3"
  },
  {
-  "key": "fr|1|des canaux ?",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "des canaux ?",
-  "voice": "estelle",
-  "file": "fr/7d15ad24d25b0004.mp3"
- },
- {
   "key": "fr|1|Le tiers de",
   "lang": "fr",
   "rate": 1,
@@ -189988,6 +189970,15 @@
   "text": "fois plus cher :",
   "voice": "estelle",
   "file": "fr/98d6e60300705c70.mp3"
+ },
+ {
+  "key": "fr|1|comme le Soleil.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "morceau",
+  "text": "comme le Soleil.",
+  "voice": "estelle",
+  "file": "fr/78373c1f15a55d42.mp3"
  },
  {
   "key": "fr|1|je mets un pull.",
@@ -191662,6 +191653,15 @@
   "text": "Il a un chien.",
   "voice": "estelle",
   "file": "fr/dfdd220e646e000e.mp3"
+ },
+ {
+  "key": "fr|1|des canaux ?",
+  "lang": "fr",
+  "rate": 1,
+  "type": "morceau",
+  "text": "des canaux ?",
+  "voice": "estelle",
+  "file": "fr/7d15ad24d25b0004.mp3"
  },
  {
   "key": "fr|1|puis celui de gauche à droite.",
@@ -194128,24 +194128,6 @@
   "text": "eighteen minus two?",
   "voice": "estelle",
   "file": "en/44443cf73771a706.mp3"
- },
- {
-  "key": "en|0.8|eighteen minus six?",
-  "lang": "en",
-  "rate": 0.8,
-  "type": "morceau",
-  "text": "eighteen minus six?",
-  "voice": "estelle",
-  "file": "en/b5ef7bc79a90bfbc.mp3"
- },
- {
-  "key": "en|0.8|fifteen minus five?",
-  "lang": "en",
-  "rate": 0.8,
-  "type": "morceau",
-  "text": "fifteen minus five?",
-  "voice": "estelle",
-  "file": "en/ef0ce802aa0c859a.mp3"
  },
  {
   "key": "fr|1|frappe",
@@ -268209,6 +268191,24 @@
   "file": "fr/d74d3e908a4944f5.mp3"
  },
  {
+  "key": "en|0.8|eighteen minus six?",
+  "lang": "en",
+  "rate": 0.8,
+  "type": "proposition",
+  "text": "eighteen minus six?",
+  "voice": "estelle",
+  "file": "en/b5ef7bc79a90bfbc.mp3"
+ },
+ {
+  "key": "en|0.8|fifteen minus five?",
+  "lang": "en",
+  "rate": 0.8,
+  "type": "proposition",
+  "text": "fifteen minus five?",
+  "voice": "estelle",
+  "file": "en/ef0ce802aa0c859a.mp3"
+ },
+ {
   "key": "fr|1|il y a une petite boule de poils",
   "lang": "fr",
   "rate": 1,
@@ -278692,15 +278692,6 @@
   "text": "tu n'as pas pris de petit-déjeuner",
   "voice": "estelle",
   "file": "fr/5036c284474d4214.mp3"
- },
- {
-  "key": "fr|1|et tes yeux se ferment tout seuls.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "et tes yeux se ferment tout seuls.",
-  "voice": "estelle",
-  "file": "fr/62ffe24c92d4bc59.mp3"
  },
  {
   "key": "fr|1|il laisse l'ancienne dans l'herbe.",
@@ -293490,6 +293481,15 @@
   "file": "fr/d7d1da40d9ad3dd4.mp3"
  },
  {
+  "key": "fr|1|Combien de fois 2 font 14 ?",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Combien de fois 2 font 14 ?",
+  "voice": "estelle",
+  "file": "fr/2fd49214cec47159.mp3"
+ },
+ {
   "key": "fr|1|9 fois combien font 27 ?",
   "lang": "fr",
   "rate": 1,
@@ -306358,6 +306358,15 @@
   "text": "Oui : on mélange avec un fouet.",
   "voice": "estelle",
   "file": "fr/d20d6b60b5707f36.mp3"
+ },
+ {
+  "key": "fr|1|Pour fabriquer des yaourts, on utilise…",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Pour fabriquer des yaourts, on utilise…",
+  "voice": "estelle",
+  "file": "fr/0c6a0ae636d26e55.mp3"
  },
  {
   "key": "fr|1|Oui : les yaourts sont faits avec du lait.",

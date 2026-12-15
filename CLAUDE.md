@@ -16,8 +16,8 @@ Interface et commentaires en français.
   et `VERSION` doit être incrémentée à chaque mise en production.
 - Nouvelle version : mettre à jour `version` dans `package.json` et `APP.version` dans `app/js/config.js`,
   et ajouter une entrée en tête de `CHANGELOG` dans ce même fichier (les tests vérifient la cohérence).
-- Vérifier avant de pousser : `npm test` puis `npm run test:e2e` (mise en page sur 14 iPhone (dont 3 en paysage), 12 iPad et 8 Android,
-  portrait et paysage).
+- Vérifier avant de pousser : `npm test` puis `npm run test:e2e` (mise en page sur 14 iPhone (dont 3 en paysage), 12 iPad, 8 Android
+  et 3 grands écrans (voiture, ordinateur 1080p, portable), portrait et paysage).
 - Couleurs : texte courant ≥ 4,5:1, gros texte (24 px, ou 18,66 px en gras) ≥ 3:1, bords des champs et
   contour de focus ≥ 3:1 ; texte blanc sur une couleur de rubrique ≥ 4,5:1. Jamais d'information portée par
   la couleur seule. Contrôlé par `PARTS=a11y npm run test:e2e` (contrastes, axe-core, clavier).

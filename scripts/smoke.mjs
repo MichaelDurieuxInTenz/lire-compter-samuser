@@ -11,8 +11,8 @@
 //         PLAY=compter,verif npm run test:e2e   (… puis « Vérifier l'affichage » de l'espace parents, sur iPhone)
 //         PARTS=scenario | PARTS=layout SHARD=1/4 | PARTS=a11y   (une partie du test, comme dans la CI)
 //         A11Y=1 PARTS=layout npm run test:e2e   (mise en page avec un profil d'accessibilité : texte très grand,
-//                  grandes cibles, texte espacé ; sur iPhone SE, Android 360 points et iPhone SE en paysage,
-//                  pour un échantillon de jeux de chaque rubrique ; A11Y=contrast,calm… ajoute d'autres réglages)
+//                  grandes cibles, texte espacé ; sur tous les appareils (SHARD=1/3 : un tiers), pour un
+//                  échantillon de jeux de chaque rubrique ; A11Y=contrast,calm… ajoute d'autres réglages)
 //         ONLY=a11y   (seulement toucher sans glisser, clavier, sous-titres ; PARTS=a11y y ajoute contrastes et axe-core)
 //         ONLY=demo   (seulement la main qui montre le geste au premier lancement)
 //         ONLY=fiches   (seulement les fiches à imprimer : aperçu, plusieurs jeux, impression A4 en PDF)
@@ -3286,7 +3286,8 @@ if ((!ONLY && !PLAY && PARTS.includes('scenario')) || ONLY?.includes('demo')) aw
 // ---------------------------------------------------------------- Mise en page : tous les iPhone
 
 // Tailles d'écran (points CSS) de l'iPhone 6 à l'iPhone 17 Pro Max (portrait et paysage),
-// des iPad, et des principaux Android (le plus étroit : 360 points).
+// des iPad, des principaux Android (le plus étroit : 360 points) et de 3 grands écrans en paysage :
+// 14 iPhone (dont 3 en paysage), 12 iPad, 8 Android et 3 grands écrans.
 const DEVICES = [
   { name: 'iPhone 6-7-8-SE', width: 375, height: 667 },
   // l'app dans Safari, pas installée : les barres du navigateur ne laissent que 547 points de haut
@@ -3327,6 +3328,10 @@ const DEVICES = [
   { name: 'iPad Pro 12,9", iPad Air 13" paysage', width: 1366, height: 1024 },
   { name: 'iPad Pro 13" (M4)', width: 1032, height: 1376 },
   { name: 'iPad Pro 13" (M4) paysage', width: 1376, height: 1032 },
+  // grands écrans en paysage (style.css, fin : accueil sur toute la largeur, jeux en deux colonnes)
+  { name: 'Écran de voiture (Tesla)', width: 1600, height: 900 },
+  { name: 'Ordinateur 1080p', width: 1920, height: 1080 },
+  { name: 'Portable', width: 1366, height: 768 },
 ];
 
 // Jeux dont la hauteur dépend du tirage (nombre de plaques, d'objets, de paquets) :
@@ -3505,7 +3510,10 @@ async function checkDevice(device, repeat, deviceIndex) {
   // jouer à deux : le choix des deux joueurs
   await pickDuo(page, ['eva-rose', 'matteo']);
   await checkLayout(page, tag('choix du duo'));
-  // jouer à six : le choix des joueurs (« C'est parti ! » dans l'écran), puis la première question
+  // jouer à six : le choix des joueurs (« C'est parti ! » dans l'écran), puis la première question.
+  // A11Y : cette question est tirée au hasard parmi les jeux d'Eva-Rose ; elle l'est dans l'échantillon
+  // vérifié avec ce profil (A11Y_SAMPLE), pour que le test ne dépende pas du tirage
+  if (A11Y) await setStore(page, `store.profiles['eva-rose'].hiddenGames = ${JSON.stringify(GAMES.filter((g) => !A11Y_SAMPLE.includes(g.id)).map((g) => g.id))};`);
   await addKids(page, MORE_KIDS);
   await pickDuo(page, ['eva-rose', 'matteo', ...MORE_IDS]);
   await checkLayout(page, tag('choix à six'));
@@ -3515,6 +3523,7 @@ async function checkDevice(device, repeat, deviceIndex) {
   await page.click('.top-bar .icon-btn');
   await page.waitForSelector('.profiles');
   await removeKids(page, MORE_IDS);
+  if (A11Y) await setStore(page, "store.profiles['eva-rose'].hiddenGames = [];");
   checked += 2;
   await goProfile(page);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/devices/${device.width}x${device.height}-accueil.png` });
@@ -3659,9 +3668,8 @@ async function checkDevice(device, repeat, deviceIndex) {
 
 if (SHOTS) mkdirSync(`${SHOTS}/devices`, { recursive: true });
 // 6 appareils à la fois, pour ne pas saturer la machine de test
-// A11Y : les écrans les plus petits seulement (iPhone SE en portrait et en paysage, Android 360 points)
-const A11Y_DEVICES = (d) => (d.width === 375 && d.height === 667) || (d.width === 360 && d.height === 740) || (d.width === 667 && d.height === 375);
-const devices = PLAY || !PARTS.includes('layout') ? [] : DEVICES.filter((d) => (ONLY_DEVICES ? ONLY_DEVICES.includes(`${d.width}x${d.height}`) : !A11Y || A11Y_DEVICES(d)));
+// A11Y : tous les appareils aussi (un échantillon de jeux sur chacun)
+const devices = PLAY || !PARTS.includes('layout') ? [] : DEVICES.filter((d) => !ONLY_DEVICES || ONLY_DEVICES.includes(`${d.width}x${d.height}`));
 // plus de tirages sur les deux écrans les plus petits (iPhone SE, Android 360 points)
 const smallest = (d) => (d.width === 375 && d.height === 667) || (d.width === 360 && d.height === 740);
 const counts = [];

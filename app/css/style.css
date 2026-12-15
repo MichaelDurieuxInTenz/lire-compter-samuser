@@ -389,6 +389,12 @@ input { -webkit-user-select: text; user-select: text; }
   .stage-text.long { max-height: 100%; min-height: 0; }
   .stage-text.long .text-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   .screen.play:has(.stage-text.long) .feedback { min-height: 60px; }
+  /* texte agrandi ou espacé (a11y.js) : tout texte à lire peut ainsi défiler dans sa boîte */
+  :is(.a11y-text-large, .a11y-spacing) .screen.play:has(.stage-text) { height: calc(100vh / var(--zoom, 1)); height: calc(100dvh / var(--zoom, 1)); }
+  :is(.a11y-text-large, .a11y-spacing) .play > .stage:has(> .stage-text) { flex: 1 1 0; min-height: 170px; align-items: stretch; }
+  :is(.a11y-text-large, .a11y-spacing) .stage-text { max-height: 100%; min-height: 0; }
+  :is(.a11y-text-large, .a11y-spacing) .stage-text .text-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  :is(.a11y-text-large, .a11y-spacing) .screen.play:has(.stage-text) .feedback { min-height: 60px; }
 }
 /* écran peu haut une fois agrandi : téléphone en portrait jusqu'à 760 px, tablette en paysage
    jusqu'à 851 px (agrandie 1,12 fois, voir --zoom) */
@@ -779,13 +785,13 @@ mark.hl { background: none; color: var(--accent-dark, var(--ink)); font-weight: 
 /* suites de motifs, formes, couleurs, phrases */
 .pattern { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .pattern-item {
-  width: 52px; height: 52px; display: grid; place-items: center; font-size: 2rem;
+  width: 52px; height: 52px; display: grid; place-items: center; font-size: 32px; /* en px, comme la case (texte agrandi) */
   background: var(--card); border-radius: 14px; box-shadow: 0 3px 0 var(--line);
 }
 .pattern-item.gap { font-family: 'Andika', sans-serif; font-weight: 700; color: var(--accent); border: 3px dashed var(--accent); box-shadow: none; }
 /* 4 images au plus (« quel mot les regroupe ? », une rangée d'animaux) : la scène a toute la place */
 .pattern.few { gap: 12px; }
-.pattern.few .pattern-item { width: min(92px, 20vw); height: min(92px, 20vw); font-size: min(3.6rem, 12vw); border-radius: 20px; }
+.pattern.few .pattern-item { width: min(92px, 20vw); height: min(92px, 20vw); font-size: min(58px, 12vw); border-radius: 20px; } /* en px : le texte agrandi (a11y.js) grandit les rem, pas la case */
 .shape { display: block; width: 72%; max-width: 90px; aspect-ratio: 1; }
 .shape svg { width: 100%; height: 100%; display: block; }
 .swatch { display: block; width: 64px; height: 64px; border-radius: 50%; box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.1); }
@@ -900,8 +906,9 @@ mark.hl { background: none; color: var(--accent-dark, var(--ink)); font-weight: 
   .play-keypad .keypad { gap: 6px 10px; }
   .play-keypad .key { min-height: 50px; }
 }
-/* iPad mini en paysage (744 px de haut) */
-@media (orientation: landscape) and (min-width: 1000px) and (min-height: 700px) and (max-height: 780px) {
+/* iPad mini en paysage (744 px de haut), et les tablettes en paysage jusqu'à 860 px de haut (Galaxy Tab,
+   iPad 10,2" et 11" : l'explication du calcul tient sous le pavé) */
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 700px) and (max-height: 860px) {
   /* texte agrandi ou grandes cibles (a11y.js) : déjà plus grand, sans l'agrandissement de l'iPad */
   body.a11y-text-large, body.a11y-big-targets { --zoom: 1; }
   /* accueil avec des jeux conseillés : l'icône au-dessus du nom (« Histoires » ne tient pas à côté) */
@@ -1595,6 +1602,8 @@ html:has(.parents .parent-tabs) { scroll-padding-top: calc(var(--safe-top) + 84p
   .scatter { width: min(100%, calc((100dvh - 80px) * 1.25)); }
   .maze, .sudoku { width: min(100%, calc(100dvh - 80px)); }
   .rmaze { width: min(100%, calc(100dvh - 68px)); }
+  /* texte agrandi ou grandes cibles : la barre du haut est plus haute (boutons de 64 px) */
+  :is(.a11y-text-large, .a11y-big-targets) .rmaze { width: min(100%, calc(100dvh - 92px)); }
   .lasso-field, .path-grid, .path-grid.spell { width: min(100%, calc((100dvh - 80px) * var(--cols) / var(--rows))); }
   .stage-clock { width: min(220px, calc(100dvh - 90px)); }
   .equation { font-size: 2.4rem; }
@@ -2018,6 +2027,35 @@ body[data-season="ete"] { background: #fffbea; }
 .home-bottom .domain-btn { min-height: 64px; font-size: 1.15rem; padding: 8px 10px; gap: 8px; }
 .home-bottom .domain-icon { font-size: 1.6rem; }
 .home-bottom .pill { padding: 2px 8px; font-size: 0.9rem; }
+/* 1.24.1 : les rubriques en cartes claires (texte foncé sur blanc), le dessin de la rubrique en
+   blanc dans une pastille de sa couleur ; la pastille suit la taille du dessin (em), quelle que soit
+   la mise en page (dessin au-dessus du nom, ou à côté) */
+.home-grid .domain-tile {
+  background: var(--card); color: var(--ink); box-shadow: 0 4px 0 var(--line); border: 2px solid var(--line); gap: 6px;
+}
+.home-grid .domain-tile:active { box-shadow: 0 1px 0 var(--line); }
+.home-grid .domain-tile .domain-icon {
+  flex: none; display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 0.5em;
+  background: var(--chip, var(--ink)); color: #fff;
+}
+.home-grid .domain-tile .domain-icon svg { width: 0.9em; height: 0.9em; }
+.domain-tile.domain-francais { --chip: var(--lecture-dark); }
+.domain-tile.domain-histoires { --chip: #9d1aab; }
+.domain-tile.domain-maths { --chip: var(--maths-dark); }
+.domain-tile.domain-jeux { --chip: #0a7068; }
+.domain-tile.domain-temps { --chip: #7c4a05; }
+.domain-tile.domain-monde { --chip: #3a5e0b; }
+.domain-tile.domain-sciences { --chip: #5b1690; }
+.domain-tile.domain-anglais { --chip: var(--anglais-dark); }
+.domain-tile.domain-outils { --chip: #334155; }
+/* dessin au-dessus du nom : les dessins d'une ligne alignés, que le nom tienne sur une ligne ou deux */
+.home-grid .domain-tile:not(:is(.home.has-featured *)) { justify-content: flex-start; }
+/* le personnage : carte claire, comme les rubriques ; l'album et le personnage écrits en entier
+   (sur deux lignes s'il le faut), plutôt que coupés (« Mon … ») */
+.home-bottom .domain-dress { background: var(--card); box-shadow: 0 4px 0 var(--line); border: 2px solid var(--line); }
+.home .home-bottom .domain-btn { gap: 6px; }
+.home .home-bottom .domain-btn span:nth-child(2) { white-space: normal; overflow: visible; overflow-wrap: normal; line-height: 1.1; }
+.home .home-bottom .domain-icon { font-size: 1.4rem; }
 @media (max-height: 760px) {
   .domain-tile { min-height: 74px; font-size: 1.1rem; }
   .domain-tile .domain-icon { font-size: 1.8rem; }
@@ -2946,6 +2984,17 @@ body:has(main.play) .voice-progress-text { display: none; }
       calc((50vw - 44px) / (var(--cols) + var(--rw) * var(--k))),
       calc((100dvh - 96px) / (var(--rows) + var(--ch) * var(--k))));
   }
+  /* texte agrandi ou grandes cibles : la barre du haut est plus haute (boutons de 64 px) */
+  :is(.a11y-text-large, .a11y-big-targets) .picross {
+    --cell: min(40px,
+      calc((50vw - 44px) / (var(--cols) + var(--rw) * var(--k))),
+      calc((100dvh - 84px) / (var(--rows) + var(--ch) * var(--k))));
+  }
+  :is(.a11y-text-large, .a11y-big-targets) .stage-picross:has(.pc-legend) .picross {
+    --cell: min(40px,
+      calc((50vw - 44px) / (var(--cols) + var(--rw) * var(--k))),
+      calc((100dvh - 116px) / (var(--rows) + var(--ch) * var(--k))));
+  }
   .pc-legend { font-size: 0.95rem; }
   /* le message ne cache pas la grille : en haut de la colonne de droite, sur la consigne */
   .play-picross > .feedback { left: auto; right: max(16px, env(safe-area-inset-right)); transform: none; max-width: calc(50vw - 28px); }
@@ -3015,7 +3064,7 @@ body:has(main.play) .voice-progress-text { display: none; }
   .drawing-choice svg { height: min(84px, calc((100dvh - 150px) / 2)); }
   .choices-arrows .choice { min-height: 44px; padding: 4px; }
   .choices-arrows .drawing-choice svg { height: 32px; }
-  .pattern.few .pattern-item { width: min(72px, 17dvh); height: min(72px, 17dvh); font-size: min(2.8rem, 11dvh); }
+  .pattern.few .pattern-item { width: min(72px, 17dvh); height: min(72px, 17dvh); font-size: min(45px, 11dvh); }
   .choices-drawings.center .drawing-choice svg { height: min(96px, calc((100dvh - 150px) / 2)); }
   .choices-drawings.n2 .drawing-choice svg { height: min(110px, calc(100dvh - 170px)); }
 }
@@ -3355,9 +3404,20 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   line-height: 1.6;
 }
 
-/* très grand texte ou grandes cibles sur un téléphone peu haut (iPhone SE, Android 360 points) :
-   les marges et les dessins se resserrent pour que les réponses restent dans l'écran */
-@media (orientation: portrait) and (max-height: 760px) {
+/* très grand texte sur un téléphone en portrait (360 à 440 points de large) : « Mon personnage »
+   tient dans sa moitié de ligne */
+@media (orientation: portrait) and (max-width: 480px) {
+  .a11y-text-large .home .home-bottom .domain-btn { font-size: 0.85rem; padding: 4px 6px; gap: 4px; letter-spacing: 0.02em; }
+  .a11y-text-large .home .home-bottom .domain-icon { font-size: 1.3rem; }
+  .a11y-text-large .home .home-bottom .pill { font-size: 0.7rem; padding: 1px 6px; }
+  /* jeux conseillés en plus : le bonjour sur une ligne */
+  .a11y-text-large .home.has-featured .home-title { font-size: 1.15rem; margin: 0; }
+}
+
+/* très grand texte ou grandes cibles sur un téléphone (iPhone SE, Android 360 points, et jusqu'aux
+   téléphones de 860 points de haut, où le texte agrandi et espacé prend autant de place) : les marges
+   et les dessins se resserrent pour que les réponses restent dans l'écran */
+@media (orientation: portrait) and (max-height: 860px) {
   .a11y-text-large .screen.play, .a11y-big-targets .screen.play { padding-top: calc(var(--safe-top) + 4px); }
   .a11y-text-large .play .instruction, .a11y-big-targets .play .instruction { margin: 2px 0 2px; gap: 8px; }
   .a11y-text-large .play .instruction .avatar-sm { width: 44px; height: 44px; }
@@ -3428,8 +3488,18 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   .a11y-text-large .match-item { font-size: 1.2rem; overflow-wrap: normal; hyphens: manual; }
   .a11y-text-large .match-item.right { font-size: 1.3rem; }
   /* épeler un mot sous une image (consigne longue au premier mot) : l'image et les cases un peu moins hautes */
-  .a11y-text-large .play-order .stage-picture { font-size: min(110px, 15dvh); }
+  .a11y-text-large .play-order .stage-picture { font-size: min(110px, 12dvh); }
+  /* une couleur à épeler (« black ») : la pastille aussi haute que les images */
+  :is(.a11y-text-large, .a11y-big-targets) .play-order .stage-swatch { width: min(150px, 15dvh); height: min(150px, 15dvh); }
   .a11y-text-large .play-order .order-slot, .a11y-big-targets .play-order .order-slot { height: 64px; }
+  /* choix des joueurs : portraits moins hauts, prénom sur une ligne, « C'est parti ! » dans l'écran
+     (iPhone SE dans Safari : 547 points de haut) */
+  :is(.a11y-text-large, .a11y-big-targets) .duo-hint { margin: 0 0 6px; font-size: 1.1rem; line-height: 1.2; }
+  :is(.a11y-text-large, .a11y-big-targets) .duo-pick .avatar-xl { width: min(130px, 17dvh); height: min(130px, 17dvh); }
+  .a11y-text-large .duo-pick .profile-list.n2 .profile-name { font-size: 1.4rem; overflow-wrap: normal; }
+  :is(.a11y-text-large, .a11y-big-targets) .duo-go { margin-top: 8px; }
+  :is(.a11y-text-large, .a11y-big-targets) .duo-pick .profile-list:is(.n3, .n4, .n5, .n6) .avatar-xl { width: min(84px, 11dvh); height: min(84px, 11dvh); }
+  :is(.a11y-text-large, .a11y-big-targets) .duo-pick .profile-list:is(.n3, .n4, .n5, .n6) .profile-card { padding-block: 8px 6px; }
 }
 
 /* téléphone en paysage avec grandes cibles : le pavé numérique occupe toute la hauteur de droite,
@@ -3438,7 +3508,7 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   .a11y-big-targets .screen.play.play-keypad:has(> .stage), .a11y-text-large .screen.play.play-keypad:has(> .stage) {
     grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "top top" "instr zone" "stage zone";
   }
-  .a11y-big-targets .play-keypad .keypad { gap: 8px 12px; }
+  .a11y-big-targets .play-keypad .keypad { gap: 6px 12px; }
   /* accueil avec des jeux conseillés : le défi du jour, l'album et le personnage sur une même ligne,
      le bonjour sur une ligne, et le nom des rubriques sur deux lignes au plus */
   :is(.a11y-text-large, .a11y-big-targets) .home.has-featured > .home-menu {
@@ -3448,6 +3518,7 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   :is(.a11y-text-large, .a11y-big-targets) .home.has-featured .home-top { grid-row: 2; grid-column: 1; }
   :is(.a11y-text-large, .a11y-big-targets) .home.has-featured .home-bottom { grid-row: 2; grid-column: 2; }
   :is(.a11y-text-large, .a11y-big-targets) .home.has-featured .home-grid { grid-row: 3; grid-column: 1 / -1; }
+  :is(.a11y-text-large, .a11y-big-targets) .home.has-featured > .home-menu { gap: 4px; }
   :is(.a11y-text-large, .a11y-big-targets) .home.has-featured .home-title { font-size: 1.05rem; line-height: 1.15; }
   :is(.a11y-text-large, .a11y-big-targets) .home.has-featured > .home-hero { min-width: 0; }
   /* « Conseillé pour toi » : seulement l'étoile à l'écran (le titre reste lu par les lecteurs d'écran) */
@@ -3478,12 +3549,29 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   .a11y-text-large .home-title, .a11y-big-targets .home-title { font-size: 1.2rem; margin: 0; }
   .a11y-text-large .home-hero, .a11y-big-targets .home-hero { margin-bottom: 2px; }
   .a11y-text-large .domain-tile, .a11y-big-targets .domain-tile { font-size: 0.85rem; padding: 4px 6px; gap: 4px; }
+  /* accueil : des cartes de rubrique basses (64 px), le défi du jour sur la même ligne que l'album
+     et le personnage, pour que les rubriques tiennent dans l'écran */
+  :is(.a11y-text-large, .a11y-big-targets) .home .home-grid .domain-tile { min-height: 64px; padding: 4px; gap: 2px; }
+  :is(.a11y-text-large, .a11y-big-targets) .home .home-grid[class] .domain-tile .domain-icon { font-size: 1.1rem; }
+  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) > .home-menu {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 6px;
+  }
+  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) .home-top { grid-row: 1; grid-column: 1; }
+  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) .home-bottom { grid-row: 1; grid-column: 2; }
+  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) .home-grid { grid-row: 2; grid-column: 1 / -1; }
+  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) .home-bottom .domain-btn { font-size: 0.8rem; padding: 4px 6px; gap: 4px; }
+  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) .home-bottom .domain-btn span:nth-child(2) { white-space: normal; overflow-wrap: normal; line-height: 1.1; }
+  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) .home-top .domain-btn { padding: 4px 10px; gap: 6px; }
+  :is(.a11y-text-large, .a11y-big-targets) .home:not(.has-featured) .home-bottom .pill { font-size: 0.7rem; padding: 1px 6px; }
   .a11y-text-large .home-menu, .a11y-text-large .home-grid, .a11y-big-targets .home-menu, .a11y-big-targets .home-grid { gap: 6px; }
   .a11y-big-targets .home-top .domain-btn, .a11y-big-targets .home-bottom .domain-btn { min-height: 64px; padding: 4px 10px; }
   .a11y-text-large .home-top .domain-btn, .a11y-text-large .home-bottom .domain-btn { font-size: 1rem; }
   .a11y-text-large .home-top .domain-icon, .a11y-text-large .home-bottom .domain-icon { font-size: 1.4rem; }
   .a11y-big-targets .duo-pick .avatar-xl { width: min(64px, 17dvh); height: min(64px, 17dvh); }
   .a11y-big-targets .duo-go { margin-top: 4px; }
+  :is(.a11y-text-large, .a11y-big-targets) .duo-pick .avatar-xl { width: min(64px, 15dvh); height: min(64px, 15dvh); }
+  :is(.a11y-text-large, .a11y-big-targets) .duo-hint { margin: 0 0 4px; font-size: 1rem; }
+  .a11y-text-large .duo-pick .profile-name { font-size: 1.2rem; }
   .a11y-text-large .stage-karaoke { padding: 6px 12px; gap: 2px; }
   .a11y-text-large .karaoke-head { font-size: 0.85rem; }
   .a11y-text-large .karaoke-emoji { font-size: 1.5rem; }
@@ -3598,8 +3686,8 @@ body.a11y-contrast { background: #fff !important; color: #000; }
   .a11y-big-targets .order-items { gap: 10px; }
   /* dictée de mots longs : 7 à 9 lettres sur deux lignes */
   .a11y-big-targets .order-items.n7, .a11y-big-targets .order-items.n8, .a11y-big-targets .order-items.n9 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-  .a11y-big-targets .fill.rows-5 .fill-rows { gap: 4px; }
-  .a11y-big-targets .fill.rows-5 .fill-row { padding: 1px 10px; }
+  .a11y-big-targets .fill.rows-5 .fill-rows { gap: 2px; }
+  .a11y-big-targets .fill.rows-5 .fill-row { padding: 0 10px; }
   .a11y-big-targets .fill.rows-5 .fill-box { height: 44px; }
 }
 .a11y-big-targets .setting input[type="checkbox"]::after { width: 34px; height: 34px; }

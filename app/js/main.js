@@ -494,6 +494,30 @@ const ICONS = {
   restaurer: '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>',
 };
 
+// Accueil : le dessin au trait de chaque rubrique, blanc dans une pastille de sa couleur (l'emoji
+// de la rubrique reste dans sa liste de jeux)
+const RUBRIQUE_ICONS = {
+  francais: '<path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 6l3 3"/>',
+  histoires: '<path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/>',
+  maths: '<path d="M5 8h6M8 5v6M14 8h5M5 17h6M14 15h5M14 19h5"/>',
+  jeux: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01M12 12h.01" stroke-width="3"/>',
+  temps: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  monde: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  sciences: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7 15h10"/>',
+  anglais: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h4M8 12h7"/>',
+  outils: '<path d="M3 9h18v10H3zM9 9V6h6v3M3 13h18"/>',
+};
+
+function rubriqueIcon(id, emoji) {
+  const el = h('span', { class: 'domain-icon', 'aria-hidden': 'true' });
+  if (RUBRIQUE_ICONS[id]) {
+    el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${RUBRIQUE_ICONS[id]}</svg>`;
+  } else {
+    el.textContent = emoji;
+  }
+  return el;
+}
+
 function icon(name) {
   const el = h('span', { class: `icon icon-${name}`, 'aria-hidden': 'true' });
   el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
@@ -938,7 +962,7 @@ function homeScreen() {
   // la boîte à outils (outils.js) : une rubrique de plus, après les autres
   const outils = outilsDeLEnfant(child()).length
     ? h('button', { class: `domain-tile domain-${RUBRIQUE_OUTILS.id}`, 'data-domain': RUBRIQUE_OUTILS.id, onclick: () => outilsScreen(outilsDeps()) },
-      h('span', { class: 'domain-icon', 'aria-hidden': 'true' }, RUBRIQUE_OUTILS.icon), h('span', { class: 'domain-name' }, RUBRIQUE_OUTILS.title))
+      rubriqueIcon(RUBRIQUE_OUTILS.id, RUBRIQUE_OUTILS.icon), h('span', { class: 'domain-name' }, RUBRIQUE_OUTILS.title))
     : null;
   const tiles = domains.length + (outils ? 1 : 0);
   show(h('main', { class: `screen home${featured ? ' has-featured' : ''}` },
@@ -953,7 +977,7 @@ function homeScreen() {
       tiles
         ? h('div', { class: `home-grid n${tiles}` },
           domains.map((d) => h('button', { class: `domain-tile domain-${d.id}`, 'data-domain': d.id, onclick: () => domainScreen(d.id) },
-            h('span', { class: 'domain-icon', 'aria-hidden': 'true' }, d.icon), h('span', { class: 'domain-name' }, d.title))),
+            rubriqueIcon(d.id, d.icon), h('span', { class: 'domain-name' }, d.title))),
           outils)
         : h('p', { class: 'muted home-empty' }, 'Pas de jeux pour le moment : demande à un parent.'),
       h('div', { class: 'home-bottom' },

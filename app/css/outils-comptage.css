@@ -149,3 +149,10 @@
   .roue-resultat { font-size: 1rem; }
   .roue-avant { font-size: 0.85rem; }
 }
+/* texte agrandi ou grandes cibles, téléphone en paysage : la colonne des commandes (« Dés ou roue »,
+   le réglage, « Lancer ») se resserre pour tenir dans la hauteur de la zone */
+@container des (min-aspect-ratio: 3/2) and (min-width: 480px) {
+  :is(.a11y-text-large, .a11y-big-targets) .des-commandes { gap: 2px; }
+  :is(.a11y-text-large, .a11y-big-targets) .des-commandes .outil-commandes { gap: 4px; }
+  :is(.a11y-text-large, .a11y-big-targets) .des-commandes .outil-btn { min-height: 44px; }
+}

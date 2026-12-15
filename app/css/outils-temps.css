@@ -162,3 +162,10 @@
 @container outil-temps (min-aspect-ratio: 7 / 5) and (max-width: 520px) {
   .horloge-boutons { grid-template-rows: none; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; }
 }
+/* texte agrandi, grandes cibles ou texte espacé, zone large (téléphone en paysage) : « ↺ Recommencer »
+   tient dans son bouton (sans l'espacement des lettres) */
+@container outil-temps (min-aspect-ratio: 7 / 5) {
+  :is(.a11y-text-large, .a11y-big-targets, .a11y-spacing) .minuteur-actions .outil-btn {
+    font-size: min(0.85rem, 2.3cqw); letter-spacing: 0; word-spacing: 0; padding: 4px;
+  }
+}
