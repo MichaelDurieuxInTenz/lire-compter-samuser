@@ -3602,6 +3602,13 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   .a11y-text-large .screen.play:has(> .stage > .stage-drawing):has(> .instruction .bubble.long) .stage-drawing { height: 100%; }
   .a11y-text-large .screen.play:has(> .stage > .stage-drawing) .instruction .bubble.long { font-size: 0.85rem; line-height: 1.25; padding: 6px 10px; }
   .a11y-text-large .screen.play:has(> .stage > .stage-drawing):has(> .instruction .bubble.long) .stage-drawing svg { height: 100%; max-height: 260px; }
+  /* un nombre à lire et trois réponses écrites en lettres (« trois cent quatre-vingt-dix-neuf mille… ») :
+     de même, la consigne passe à gauche, au-dessus du nombre */
+  .a11y-text-large .screen.play:has(> .stage .equation):has(> .choices-sentences) {
+    grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "top top" "instr zone" "stage zone";
+  }
+  .a11y-text-large .screen.play:has(> .stage .equation):has(> .choices-sentences) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .a11y-text-large .screen.play:has(> .stage .equation) .choices-sentences .choice { font-size: 0.9rem; line-height: 1.25; padding: 4px 10px; }
   /* frapper les syllabes : les trois réponses sur une ligne */
   :is(.a11y-text-large, .a11y-big-targets) .play[data-game="syllabes-rythme"] .choices.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* accueil avec des jeux conseillés : le défi du jour, l'album et le personnage sur une même ligne,
