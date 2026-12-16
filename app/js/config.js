@@ -4,13 +4,21 @@
 
 export const APP = {
   name: 'Lire, compter et s’amuser\u00a0!',
-  version: '1.24.3',
+  version: '1.24.4',
   author: 'Michaël Durieux',
   contact: 'Michael.Durieux@gmail.com', // remarques, bugs, idées d'évolution
 };
 
 /** Journal des modifications, de la plus récente à la plus ancienne. */
 export const CHANGELOG = [
+  {
+    version: '1.24.4',
+    date: '2026-12-16',
+    changes: [
+      'Texte très grand sur téléphone : un long calcul (« 2 h 30 min = ? min ») reste sur une ligne, et le pavé numérique dans l’écran.',
+      'Tests : tous les jeux sont maintenant vérifiés avec le profil d’accessibilité exigeant, sur chaque écran.',
+    ],
+  },
   {
     version: '1.24.3',
     date: '2026-12-15',

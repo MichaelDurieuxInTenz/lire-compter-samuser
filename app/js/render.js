@@ -890,7 +890,8 @@ function markedSpans(text, mark, lang) {
 function karaokeStage({ title, emoji, sentences }, actions) {
   return h('div', { class: 'stage-karaoke' },
     h('div', { class: 'karaoke-head' }, h('span', { class: 'karaoke-emoji', 'aria-hidden': 'true' }, emoji), h('h2', { class: 'text-title' }, title)),
-    h('p', { class: 'karaoke-text' }, sentences.flatMap((sentence, i) => {
+    // tabindex : quand le texte agrandi défile dans sa boîte, on peut le faire défiler au clavier
+    h('p', { class: 'karaoke-text', tabindex: '0' }, sentences.flatMap((sentence, i) => {
       const el = h('span', { class: 'k-sentence', 'data-s': i }, wordSpans(sentence));
       return i ? [' ', el] : [el];
     })),
