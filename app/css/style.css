@@ -3425,6 +3425,8 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   .a11y-text-large .home .home-bottom .pill { font-size: 0.7rem; padding: 1px 6px; }
   /* jeux conseillés en plus : le bonjour sur une ligne */
   .a11y-text-large .home.has-featured .home-title { font-size: 1.15rem; margin: 0; }
+  /* un nombre à lire et trois réponses écrites en lettres (« trois cent quatre-vingt-dix-neuf mille… ») */
+  .a11y-text-large .choices-sentences .choice.long-text { font-size: 0.95rem; }
   /* un tableau de données à trois colonnes (« Dimanche », « Adultes », « Enfants ») dans la largeur */
   .a11y-text-large .chart-table { font-size: 0.95rem; }
   .a11y-text-large .chart-table thead th { font-size: 0.8rem; }
@@ -3433,9 +3435,9 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
 }
 
 /* très grand texte ou grandes cibles sur un téléphone (iPhone SE, Android 360 points, et jusqu'aux
-   téléphones de 860 points de haut, où le texte agrandi et espacé prend autant de place) : les marges
+   téléphones de 960 points de haut (tous, en portrait), où le texte agrandi et espacé prend autant de place) : les marges
    et les dessins se resserrent pour que les réponses restent dans l'écran */
-@media (orientation: portrait) and (max-height: 860px) {
+@media (orientation: portrait) and (max-height: 960px) {
   .a11y-text-large .screen.play, .a11y-big-targets .screen.play { padding-top: calc(var(--safe-top) + 4px); }
   .a11y-text-large .play .instruction, .a11y-big-targets .play .instruction { margin: 2px 0 2px; gap: 8px; }
   .a11y-text-large .play .instruction .avatar-sm { width: 44px; height: 44px; }
