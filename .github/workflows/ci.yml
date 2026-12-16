@@ -40,10 +40,12 @@ jobs:
           # contrastes, axe-core (WCAG 2.1 A et AA), titres, clavier et zoom sur les écrans principaux
           - { name: accessibilité, script: 'test:e2e', parts: a11y, shard: '' }
           # profil d'accessibilité exigeant (texte très grand, grandes cibles de 64 px, texte espacé) :
-          # écrans fixes et un échantillon de jeux sur les 37 appareils, en 3 tiers
-          - { name: profil exigeant 1/3, script: 'test:e2e', parts: layout, shard: 1/3, a11y: '1' }
-          - { name: profil exigeant 2/3, script: 'test:e2e', parts: layout, shard: 2/3, a11y: '1' }
-          - { name: profil exigeant 3/3, script: 'test:e2e', parts: layout, shard: 3/3, a11y: '1' }
+          # écrans fixes et tous les jeux (premier niveau, celui du milieu et le dernier) sur les 37 appareils,
+          # en 4 quarts
+          - { name: profil exigeant 1/4, script: 'test:e2e', parts: layout, shard: 1/4, a11y: '1' }
+          - { name: profil exigeant 2/4, script: 'test:e2e', parts: layout, shard: 2/4, a11y: '1' }
+          - { name: profil exigeant 3/4, script: 'test:e2e', parts: layout, shard: 3/4, a11y: '1' }
+          - { name: profil exigeant 4/4, script: 'test:e2e', parts: layout, shard: 4/4, a11y: '1' }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
