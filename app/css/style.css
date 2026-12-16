@@ -3594,6 +3594,14 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
     grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "top top" "instr zone" "stage zone";
   }
   :is(.a11y-text-large, .a11y-big-targets) .screen.play:has(> .stage) .path-grid.spell { width: min(100%, calc((100dvh - 100px) * var(--cols) / var(--rows))); }
+  /* une longue consigne sur un dessin (géométrie : « Regarde les codes… ») : la consigne passe à gauche,
+     au-dessus du dessin qui rétrécit, et les réponses ont toute la hauteur de droite */
+  .a11y-text-large .screen.play:has(> .stage > .stage-drawing):has(> .instruction .bubble.long) {
+    grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "top top" "instr zone" "stage zone";
+  }
+  .a11y-text-large .screen.play:has(> .stage > .stage-drawing):has(> .instruction .bubble.long) .stage-drawing { height: 100%; }
+  .a11y-text-large .screen.play:has(> .stage > .stage-drawing) .instruction .bubble.long { font-size: 0.85rem; line-height: 1.25; padding: 6px 10px; }
+  .a11y-text-large .screen.play:has(> .stage > .stage-drawing):has(> .instruction .bubble.long) .stage-drawing svg { height: 100%; max-height: 260px; }
   /* frapper les syllabes : les trois réponses sur une ligne */
   :is(.a11y-text-large, .a11y-big-targets) .play[data-game="syllabes-rythme"] .choices.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* accueil avec des jeux conseillés : le défi du jour, l'album et le personnage sur une même ligne,
