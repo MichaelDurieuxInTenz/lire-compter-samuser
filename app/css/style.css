@@ -3544,6 +3544,8 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   /* quatre réponses en phrases sous l'horloge ou la phrase à transformer (anglais du CM) */
   .a11y-text-large .play:has(> .choices-sentences.n4) .stage-sentence { font-size: 1.05rem; padding: 6px 12px; }
   .a11y-text-large .play:has(> .choices-sentences.n4) .stage-clock { width: min(240px, 55vw, calc(100dvh / var(--zoom, 1) - 460px)); }
+  /* « Quelle phrase est bien accordée ? » : la phrase modèle un peu moins grande, au-dessus de trois phrases */
+  .a11y-text-large .play:has(> .choices-sentences) .accord-line { font-size: 1.1rem; padding: 6px 12px; }
   /* et la consigne au-dessus, sur deux lignes plutôt que trois */
   .a11y-text-large .play:has(> .choices-sentences:is(.n3, .n4)) .instruction .bubble { font-size: 1rem; line-height: 1.3; }
 }
