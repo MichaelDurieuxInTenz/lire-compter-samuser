@@ -1538,6 +1538,11 @@ html:has(.parents .parent-tabs) { scroll-padding-top: calc(var(--safe-top) + 84p
     width: min(240px, 62vw, calc(100vh / var(--zoom, 1) - 450px));
     width: min(240px, 62vw, calc(100dvh / var(--zoom, 1) - 450px));
   }
+  /* texte agrandi ou grandes cibles : la barre du haut et les réponses sont plus hautes */
+  :is(.a11y-text-large, .a11y-big-targets) .play:has(> .choices-sentences.n4) .stage-clock {
+    width: min(240px, 62vw, calc(100vh / var(--zoom, 1) - 480px));
+    width: min(240px, 62vw, calc(100dvh / var(--zoom, 1) - 480px));
+  }
 }
 /* téléphone peu haut (iPhone SE, Android 740 px) : une erreur expliquée sous le pavé, avec son
    propre dessin ; celui de la question se fait petit pour lui laisser la place */
@@ -3555,7 +3560,8 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   /* chemins, graphiques, calendrier : la barre du haut est plus haute (boutons de 64 px) */
   :is(.a11y-text-large, .a11y-big-targets) .screen.play:has(> .stage) .path-grid { width: min(100%, calc((100dvh - 190px) * var(--cols) / var(--rows))); }
   .a11y-text-large .path-grid:not(.spell) .path-cell { font-size: 1.2rem; }
-  :is(.a11y-text-large, .a11y-big-targets) .chart-svg { max-height: calc(100dvh - 124px); }
+  :is(.a11y-text-large, .a11y-big-targets) .chart-svg { max-height: calc(100dvh - 150px); }
+  .a11y-text-large .chart-title { font-size: 0.9rem; line-height: 1.15; }
   .a11y-text-large .cal-day { padding: 0; font-size: 0.8rem; }
   .a11y-text-large .cal-grid { gap: 1px; }
   .a11y-text-large .chart-table { font-size: 0.95rem; }
