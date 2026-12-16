@@ -3459,7 +3459,7 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   :is(.a11y-text-large, .a11y-big-targets) .play-keypad .feedback p { margin: 2px 0; }
   :is(.a11y-text-large, .a11y-big-targets) .play-keypad .feedback .praise { font-size: 1.4rem; line-height: 1.15; }
   /* schéma et pavé numérique ensemble : le pavé sur quatre colonnes (trois rangées au lieu de quatre) */
-  .a11y-big-targets .play[data-game="schemas"] .keypad, .a11y-text-large .play[data-game="schemas"] .keypad { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  :is(.a11y-big-targets, .a11y-text-large) .play:is([data-game="schemas"], :has(.stage-schema)) .keypad { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   /* problèmes en schémas : l'histoire et les trois schémas, un peu moins agrandis */
   .a11y-text-large .stage-schema .schema-text { font-size: 0.95rem; padding: 6px 12px; }
   .a11y-text-large .choices-schemas .choice { font-size: 0.75rem; padding: 4px 10px; }
@@ -3539,6 +3539,9 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   .a11y-text-large .stage-sentence { font-size: 1.05rem; padding: 6px 12px; }
   .a11y-text-large .choices-sentences .choice { font-size: 0.95rem; padding: 4px 10px; }
   .a11y-text-large .choices-sentences { gap: 6px; }
+  /* quatre réponses en phrases sous l'horloge ou la phrase à transformer (anglais du CM) */
+  .a11y-text-large .play:has(> .choices-sentences.n4) .stage-sentence { font-size: 1.05rem; padding: 6px 12px; }
+  .a11y-text-large .play:has(> .choices-sentences.n4) .stage-clock { width: min(240px, 55vw, calc(100dvh / var(--zoom, 1) - 460px)); }
 }
 
 /* téléphone en paysage avec grandes cibles : le pavé numérique occupe toute la hauteur de droite,
