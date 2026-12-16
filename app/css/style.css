@@ -3520,7 +3520,7 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   .a11y-text-large .dots-drawing { width: min(100%, 400px, calc(100dvh / var(--zoom, 1) - 360px)); }
   /* un mot en grand (« ? + ? = light brown ») et un grand nombre à lire */
   .a11y-text-large .stage-word { font-size: 2rem; padding: 8px 14px; }
-  .a11y-text-large .equation { font-size: 2.4rem; }
+  .a11y-text-large .equation:not(.fit) { font-size: 2.4rem; }
   /* le calendrier : des jours moins hauts */
   .a11y-text-large .cal-grid { gap: 1px; }
   .a11y-text-large .cal-day { padding: 0; font-size: 0.85rem; }
