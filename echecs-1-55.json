@@ -1,0 +1,7 @@
+[
+ {
+  "key": "fr|1|bâilles",
+  "text": "bâilles",
+  "erreur": "meilleur essai : {'hauteur': 222, 'duree': 1.04, 'essai': 'bâilles…', 'entendu': 'bye', 'ressemblance': 0.4, 'phonemes_attendus': 'baj', 'phonemes_entendus': 'ba', 'fautes': [], 'ecart_phonemes': 0.33}"
+ }
+]
