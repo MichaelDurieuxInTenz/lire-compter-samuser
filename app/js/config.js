@@ -4,13 +4,24 @@
 
 export const APP = {
   name: 'Lire, compter et s’amuser\u00a0!',
-  version: '1.24.3',
+  version: '1.25.0',
   author: 'Michaël Durieux',
   contact: 'Michael.Durieux@gmail.com', // remarques, bugs, idées d'évolution
 };
 
 /** Journal des modifications, de la plus récente à la plus ancienne. */
 export const CHANGELOG = [
+  {
+    version: '1.25.0',
+    date: '2026-12-19',
+    changes: [
+      'Pendant un jeu, la barre du haut (quitter, questions, son, voix, niveau) reste en haut de l’écran quand on fait défiler.',
+      'Le niveau (« Niv. 2 ») se touche pour en changer sans quitter le jeu.',
+      'Fin de partie : un bouton « Niveau suivant » ; au dernier niveau, l’écran l’indique.',
+      'Jeux bonus : six nouveaux jeux (les paires, les taupes, le taquin, la musique à répéter, le morpion et Aligne 4 contre l’ordinateur), et trois difficultés pour chacun (facile, moyen, difficile), choisies en haut du menu.',
+      'Jeux bonus : les bulles et le puzzle (2 × 2, 3 × 3 ou 4 × 4) suivent la difficulté ; deux dessins plus détaillés à colorier ; après une victoire, « Plus difficile » propose le niveau au-dessus.',
+    ],
+  },
   {
     version: '1.24.3',
     date: '2026-12-15',

@@ -21,6 +21,7 @@ import { voiciPartie } from '../../app/js/games/corps.js';
 import { tapText } from '../../app/js/a11y-jeux.js';
 import { EXPLAIN_SENTENCES } from '../../app/js/explications.js';
 import { consignesOutils, phrasesFixesOutils } from '../../app/js/outils.js';
+import { phrasesBonus } from '../../app/js/bonus.js';
 import { createRng } from '../../app/js/random.js';
 import {
   autourDesPrenoms, cle, enMots, langue, morceaux, mots, normaliser, phrases, planLecture, propositions, qualitePlan, utile,
@@ -158,6 +159,8 @@ export function allUtterances() {
   // celles de TOUJOURS ; les consignes des défis pèsent comme les questions d'un jeu (chaque outil
   // autant, quelle que soit sa classe), et sont dites autour de leurs nombres quand elles sont rares
   for (const text of phrasesFixesOutils()) list.push({ text, poids: 1, names: [], game: 'outils' });
+  // les jeux bonus (1.25.0) : leurs consignes et leurs fins, enregistrées entières
+  for (const text of phrasesBonus()) list.push({ text, poids: 1, names: [], game: 'bonus' });
   list.push(...outilsUtterances());
   return list;
 }

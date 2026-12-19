@@ -27,6 +27,7 @@ import {
 } from './storage.js';
 import { demoSeen, markDemoSeen } from './storage.js';
 import { hasDemo, playDemo, stillDemo, stopDemo } from './demo.js';
+import { menuBonus } from './bonus-ecran.js';
 import {
   isNaturalVoiceOn, listFrenchVoices, loadNaturalVoice, naturalVoiceFiles, naturalVoicePacks, setNaturalVoice, setSpeechEnabled, setSpeechNames,
   onCaption, setVoicePreferences, speak, stopSpeaking, unlockNaturalVoice,
@@ -1417,13 +1418,15 @@ function nextQuestion(session) {
   const badge = clock
     ? h('span', { class: 'level-badge chrono-badge' }, h('span', { class: 'chrono-level' }, levelText), clock)
     : h('span', { class: 'level-badge' }, levelText);
+  // le niveau se touche pour en changer (pas pendant une partie à deux, un défi du jour ni une révision)
+  const levelBadge = levelChangeable(session) ? levelButton(session, badge) : badge;
   show(h('main', {
     class: `screen play domain-theme-${game.domain} play-${q.interaction || 'choice'}${session.duo ? ' duo-play' : ''}`, 'data-game': game.id, 'data-title': game.title,
   },
     h('h1', { class: 'visually-hidden' }, game.title),
     session.duo
       ? topBar({ onBack: session.back, backLabel: 'Quitter', title: duoScoreboard(session, progress) })
-      : topBar({ onBack: session.back, backLabel: 'Quitter', title: progress, right: badge }),
+      : topBar({ onBack: session.back, backLabel: 'Quitter', title: progress, right: levelBadge }),
     h('div', { class: 'instruction' },
       withDemoButton(h('button', { class: 'guide-btn', onclick: replay, 'aria-label': `Réécouter ${guide.name}` },
         avatar(guide.id, 'avatar-sm'), h('span', { class: 'speak-badge', 'aria-hidden': 'true' }, '🔊')), demoBtn),
@@ -1448,6 +1451,57 @@ function nextQuestion(session) {
   const turn = session.duo ? [`À toi, ${guide.spoken} !`] : []; // à deux : « À toi, Matteo ! »
   if (q.karaoke) readAlong(turn);
   else say(guide, [...turn, ...[brief ? (q.short.speak ?? q.short.text) : q.instruction].flat()]);
+}
+
+// ---- Changer de niveau pendant la partie
+
+/** Le niveau se change pendant une partie d'un jeu à plusieurs niveaux (pas un défi du jour, une révision, ni à deux). */
+function levelChangeable(session) {
+  return !session.verif && !session.duo && !session.game.range && session.levels.length > 1;
+}
+
+/** Le badge « Niv. 2 » devient un bouton qui ouvre le choix du niveau (les paliers : la carte des paliers). */
+function levelButton(session, badge) {
+  const label = `${badge.querySelector('.chrono-level')?.textContent || badge.textContent} : changer de niveau`;
+  const btn = h('button', { class: `${badge.className} level-change`, type: 'button', 'data-level-menu': '', 'aria-label': label, 'aria-haspopup': session.game.paliers ? null : 'dialog' },
+    ...badge.childNodes);
+  btn.addEventListener('click', () => (session.game.paliers ? palierMap(session.min, session.max) : levelMenu(session)));
+  return btn;
+}
+
+/** Choisir un autre niveau sans quitter le jeu : la liste des niveaux de la classe, par-dessus la partie. */
+function levelMenu(session) {
+  const { game } = session;
+  stopDemo();
+  const current = session.levelState.level;
+  const dialog = h('dialog', { class: `level-menu domain-theme-${game.domain}`, 'aria-labelledby': 'level-menu-title' });
+  const close = () => dialog.close();
+  const rows = session.levels.map((level, i) => {
+    const state = level < current ? 'passed' : level === current ? 'current' : 'next';
+    return h('button', {
+      class: `level-row ${state}`,
+      'data-level': level,
+      onclick: () => {
+        close();
+        startSession(game, { level, back: session.back });
+      },
+    },
+    h('span', { class: 'level-num', 'aria-hidden': 'true' }, i + 1),
+    h('span', { class: 'level-label' }, h('b', {}, `Niveau ${i + 1}`), h('span', {}, game.levels[level - 1])),
+    h('span', { class: 'level-state' }, state === 'current' ? '▶ Ici' : ''));
+  });
+  dialog.append(
+    h('div', { class: 'level-menu-head' },
+      h('h2', { id: 'level-menu-title' }, 'Choisis ton niveau :'),
+      h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Fermer', 'data-level-close': '', onclick: close }, barIcon('close'))),
+    h('div', { class: 'level-list' }, rows));
+  // toucher à côté de la fenêtre la ferme
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) close(); });
+  dialog.addEventListener('close', () => dialog.remove());
+  app.querySelector('.screen.play').append(dialog);
+  dialog.showModal();
+  dialog.querySelector('.level-row.current')?.scrollIntoView({ block: 'nearest' });
+  say(me(), 'Choisis ton niveau !');
 }
 
 // ---- Défi chrono : le temps court de l'affichage de la 1re question à la dernière bonne réponse
@@ -4836,6 +4890,21 @@ function finishSession(session) {
   save();
   const unlocked = newStickers(before, kid.stars);
   const title = stars === 3 ? `Bravo ${me().name} !` : stars === 2 ? `Très bien ${me().name} !` : `Bien joué ${me().name} !`;
+  // le niveau suivant (celui d'après le niveau où la partie s'est finie), ou « c'est le dernier niveau »
+  const levelPos = session.levels.indexOf(session.levelState.level);
+  const hasLevels = levelChangeable(session) && levelPos >= 0;
+  const nextLevel = hasLevels ? session.levels[levelPos + 1] : undefined;
+  const lastLevelLine = hasLevels && nextLevel === undefined
+    ? h('p', { class: 'last-level' }, frenchSpacing(game.paliers ? '🏁 C’est le dernier palier !' : '🏁 C’est le dernier niveau !'))
+    : null;
+  const nextFirst = nextLevel !== undefined && stars >= 2; // bien réussi : le niveau suivant est proposé en premier
+  const nextButton = nextLevel !== undefined
+    ? h('button', {
+      class: `big-btn${nextFirst ? ' primary' : ''}`,
+      'data-next-level': nextLevel,
+      onclick: () => startSession(game, { level: nextLevel, back: session.back }),
+    }, game.paliers ? '➡️ Palier suivant' : '➡️ Niveau suivant')
+    : null;
 
   show(h('main', { class: `screen results domain-theme-${game.domain}` },
     cornerActions(),
@@ -4851,9 +4920,12 @@ function finishSession(session) {
     unlocked.length
       ? h('div', { class: 'new-sticker' }, h('span', { class: 'sticker-big' }, unlocked.at(-1).emoji), h('p', {}, 'Nouvel autocollant !'))
       : null,
+    lastLevelLine,
     h('div', { class: 'result-actions' },
+      nextFirst ? nextButton : null,
       // Rejouer : le même palier, ou le même niveau du défi chrono (pour battre son record)
-      h('button', { class: 'big-btn primary', onclick: () => startSession(game, { level: game.paliers || game.timed ? session.levelState.level : undefined, back: session.back, total: game.id === 'defi' ? session.total : undefined }) }, '🔁 Rejouer'),
+      h('button', { class: nextFirst ? 'big-btn' : 'big-btn primary', 'data-replay': '', onclick: () => startSession(game, { level: game.paliers || game.timed ? session.levelState.level : undefined, back: session.back, total: game.id === 'defi' ? session.total : undefined }) }, '🔁 Rejouer'),
+      nextFirst ? null : nextButton,
       stars >= 2 ? h('button', { class: 'big-btn bonus-btn', 'data-bonus-open': '', onclick: () => bonusMenu(session.back) }, '🎁 Jeu bonus') : null,
       h('button', { class: 'big-btn', onclick: session.back }, game.paliers ? '🗺️ Les paliers' : '🎲 Autres jeux'))));
   playSound(newRecord ? 'record' : 'fanfare'); // une fanfare plus longue pour un record battu
@@ -4955,141 +5027,15 @@ function characterScreen() {
 // ---------------------------------------------------------------- Jeux bonus (récompenses)
 
 function bonusMenu(back) {
-  show(h('main', { class: 'screen bonus' },
-    topBar({ onBack: back, title: '🎁 Jeu bonus', right: starCounter() }),
-    h('p', { class: 'album-info' }, 'Choisis ton jeu bonus !'),
-    h('div', { class: 'bonus-grid' },
-      [['bulles', '🫧', 'Les bulles', bubblesGame], ['puzzle', '🧩', 'Le puzzle', puzzleGame], ['coloriage', '🎨', 'Le coloriage', coloringGame]]
-        .map(([id, icon, label, run]) => h('button', { class: 'game-card bonus-card', 'data-bonus': id, onclick: () => run(back) },
-          h('span', { class: 'game-icon', 'aria-hidden': 'true' }, icon), h('span', { class: 'game-title' }, label))))));
-  speak('Choisis ton jeu bonus !');
-}
-
-/** Éclate les bulles qui montent, pendant 20 secondes. */
-function bubblesGame(back) {
-  let popped = 0;
-  let left = 20;
-  const field = h('div', { class: 'bubble-field' });
-  const score = h('span', { class: 'bubble-score', 'aria-live': 'polite' }, '0');
-  const clock = h('span', { class: 'bubble-clock' }, '20 s');
-  const spawn = () => {
-    const b = h('button', {
-      class: 'pop-bubble',
-      'aria-label': 'Bulle',
-      style: { left: `${5 + Math.random() * 80}%`, animationDuration: `${4 + Math.random() * 3}s`, '--hue': Math.floor(Math.random() * 360) },
-    }, pick(rng, ['⭐', '🐟', '🍎', '🌸', '🦋', '']));
-    const pop = () => {
-      if (b.classList.contains('popped')) return;
-      b.classList.add('popped');
-      popped++;
-      score.textContent = String(popped);
-      playSound('tap');
-      setTimeout(() => b.remove(), 250);
-    };
-    b.addEventListener('pointerdown', pop);
-    b.addEventListener('click', (e) => { if (e.detail === 0) pop(); }); // clavier
-    b.addEventListener('animationend', () => b.remove());
-    field.append(b);
-  };
-  const timer = setInterval(() => {
-    if (!app.contains(field)) return clearInterval(timer);
-    left--;
-    clock.textContent = `${left} s`;
-    if (left <= 0) {
-      clearInterval(timer);
-      clearInterval(spawner);
-      field.replaceChildren(h('div', { class: 'bonus-end' },
-        h('p', {}, `🫧 ${popped} bulle${popped > 1 ? 's' : ''} éclatée${popped > 1 ? 's' : ''} !`),
-        h('button', { class: 'big-btn primary', onclick: back }, 'Continuer')));
-      say(me(), `Bravo, tu as éclaté ${popped} bulles !`);
-    }
-  }, 1000);
-  const spawner = setInterval(() => { if (app.contains(field)) spawn(); else clearInterval(spawner); }, 650);
-  show(h('main', { class: 'screen bonus-play' },
-    topBar({ onBack: () => { clearInterval(timer); clearInterval(spawner); back(); }, backLabel: 'Quitter', title: h('div', { class: 'bubble-hud' }, '🫧 ', score, ' · ⏱ ', clock) }),
-    field));
-  speak('Éclate les bulles !');
-}
-
-/** Remets le portrait dans l'ordre : toucher deux pièces pour les échanger. */
-function puzzleGame(back) {
-  const n = ['PS', 'MS', 'GS'].includes(child().grade) ? 2 : 3;
-  const order = shuffle(rng, Array.from({ length: n * n }, (_, i) => i));
-  if (order.every((v, i) => v === i)) order.reverse();
-  let selected = null;
-  const board = h('div', { class: 'puzzle-board', style: { '--n': n } });
-  const draw = () => {
-    board.replaceChildren(...order.map((piece, pos) => {
-      const tile = h('button', { class: `puzzle-tile${selected === pos ? ' selected' : ''}`, 'data-pos': pos, 'aria-label': `Pièce ${pos + 1}` });
-      const img = avatar(store.active, 'puzzle-img');
-      img.style.setProperty('--x', piece % n);
-      img.style.setProperty('--y', Math.floor(piece / n));
-      tile.append(img);
-      tile.addEventListener('click', () => {
-        if (selected === null) selected = pos;
-        else {
-          [order[selected], order[pos]] = [order[pos], order[selected]];
-          selected = null;
-          playSound('tap');
-        }
-        draw();
-        if (order.every((v, i) => v === i)) {
-          board.classList.add('solved');
-          playSound('fanfare');
-          say(me(), 'Bravo, le puzzle est terminé !');
-          board.after(h('button', { class: 'big-btn primary bonus-done', onclick: back }, 'Continuer'));
-        }
-      });
-      return tile;
-    }));
-  };
-  draw();
-  show(h('main', { class: 'screen bonus-play' },
-    topBar({ onBack: back, backLabel: 'Quitter', title: '🧩 Le puzzle' }),
-    h('p', { class: 'album-info' }, 'Touche deux pièces pour les échanger.'),
-    board));
-  speak('Remets ton portrait dans l’ordre ! Touche deux pièces pour les échanger.');
-}
-
-// Dessins à colorier : chaque zone est un chemin SVG.
-const COLORING = {
-  maison: `<path data-zone d="M20 70 L60 35 L100 70 Z"/><rect data-zone x="28" y="70" width="64" height="44"/>
-    <rect data-zone x="52" y="86" width="16" height="28"/><rect data-zone x="34" y="78" width="13" height="13"/>
-    <rect data-zone x="73" y="78" width="13" height="13"/><circle data-zone cx="100" cy="22" r="11"/>
-    <path data-zone d="M0 114 H120 V120 H0 Z"/>`,
-  poisson: `<path data-zone d="M18 60 Q50 25 86 60 Q50 95 18 60 Z"/><path data-zone d="M86 60 L110 42 L110 78 Z"/>
-    <circle data-zone cx="34" cy="55" r="5"/><path data-zone d="M48 40 Q55 60 48 80"/><path data-zone d="M62 38 Q70 60 62 82"/>
-    <circle data-zone cx="20" cy="20" r="6"/><circle data-zone cx="30" cy="32" r="4"/>`,
-  fleur: `<circle data-zone cx="60" cy="44" r="10"/><circle data-zone cx="60" cy="24" r="12"/><circle data-zone cx="80" cy="44" r="12"/>
-    <circle data-zone cx="60" cy="64" r="12"/><circle data-zone cx="40" cy="44" r="12"/><path data-zone d="M57 76 H63 V116 H57 Z"/>
-    <path data-zone d="M60 96 Q80 80 92 92 Q78 104 60 98 Z"/><path data-zone d="M0 116 H120 V120 H0 Z"/>`,
-};
-const PALETTE = ['#ff5c5c', '#ffb020', '#ffe14d', '#2fbf5b', '#3d7dff', '#9b5cff', '#ff6fa8', '#8b5a2b'];
-
-function coloringGame(back) {
-  const name = pick(rng, Object.keys(COLORING));
-  let color = PALETTE[0];
-  const drawing = h('div', { class: 'coloring' });
-  drawing.innerHTML = `<svg viewBox="0 0 120 120">${COLORING[name]}</svg>`;
-  drawing.querySelectorAll('[data-zone]').forEach((zone, i) => {
-    zone.setAttribute('fill', '#ffffff');
-    zone.addEventListener('click', () => { zone.setAttribute('fill', color); playSound('tap'); });
-    keyButton(zone, `Zone ${i + 1}`); // au clavier : Tab jusqu'à la zone, puis Entrée
+  menuBonus({
+    show, topBar, child, save, keyButton, rng, back, starCounter,
+    say: (parts) => say(me(), parts),
+    avatar: () => avatar(store.active, 'puzzle-img'),
+    shuffle: (list) => shuffle(rng, list),
+    // mode calme ou sans chrono : les jeux de rapidité (bulles, taupes, musique) vont plus lentement
+    calme: () => Boolean(a11y(child()).calm || a11y(child()).noTimer),
+    quitter: (stop) => { leaveScreen = stop; }, // les minuteurs s'arrêtent quand on quitte le jeu
   });
-  const palette = h('div', { class: 'palette' }, PALETTE.map((c, i) => {
-    const btn = h('button', { class: i === 0 ? 'paint on' : 'paint', style: { background: c }, 'aria-label': `Couleur ${i + 1}`, 'data-color': c });
-    btn.addEventListener('click', () => {
-      color = c;
-      palette.querySelectorAll('.paint').forEach((p) => p.classList.toggle('on', p === btn));
-    });
-    return btn;
-  }));
-  show(h('main', { class: 'screen bonus-play' },
-    topBar({ onBack: back, backLabel: 'Quitter', title: '🎨 Le coloriage' }),
-    drawing,
-    palette,
-    h('button', { class: 'big-btn primary bonus-done', onclick: () => { playSound('fanfare'); say(me(), 'Quel joli dessin !'); setTimeout(back, 900); } }, '✔ J’ai fini')));
-  speak('Choisis une couleur, puis touche le dessin pour colorier.');
 }
 
 // ---------------------------------------------------------------- Espace parents
