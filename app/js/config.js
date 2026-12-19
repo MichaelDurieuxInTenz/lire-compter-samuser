@@ -17,7 +17,7 @@ export const CHANGELOG = [
     changes: [
       'Pendant un jeu, la barre du haut (quitter, questions, son, voix, niveau) reste en haut de l’écran quand on fait défiler.',
       'Le niveau (« Niv. 2 ») se touche pour en changer sans quitter le jeu.',
-      'Fin de partie : un bouton « Niveau suivant » ; au dernier niveau, l’écran l’indique.',
+      'Fin de partie : un bouton « Niveau suivant » ; au dernier niveau, l’écran l’indique et Estelle le dit.',
       'Jeux bonus : six nouveaux jeux (les paires, les taupes, le taquin, la musique à répéter, le morpion et Aligne 4 contre l’ordinateur), et trois difficultés pour chacun (facile, moyen, difficile), choisies en haut du menu.',
       'Jeux bonus : les bulles et le puzzle (2 × 2, 3 × 3 ou 4 × 4) suivent la difficulté ; deux dessins plus détaillés à colorier ; après une victoire, « Plus difficile » propose le niveau au-dessus.',
     ],

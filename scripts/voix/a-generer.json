@@ -17595,6 +17595,24 @@
   "file": "fr/c400daa60bdf8b23.mp3"
  },
  {
+  "key": "fr|1|C'est le dernier niveau !",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "C'est le dernier niveau !",
+  "voice": "estelle",
+  "file": "fr/6177b0ffb6d569c4.mp3"
+ },
+ {
+  "key": "fr|1|C'est le dernier palier !",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "C'est le dernier palier !",
+  "voice": "estelle",
+  "file": "fr/8bf01b8f2cb44992.mp3"
+ },
+ {
   "key": "fr|1|Le cadre doit être plein.",
   "lang": "fr",
   "rate": 1,
@@ -131769,15 +131787,6 @@
   "file": "fr/a039d500c59b041a.mp3"
  },
  {
-  "key": "fr|1|Avant, tu voulais être astronaute.",
-  "lang": "fr",
-  "rate": 1,
-  "type": "phrase",
-  "text": "Avant, tu voulais être astronaute.",
-  "voice": "estelle",
-  "file": "fr/73a0dd4611ece703.mp3"
- },
- {
   "key": "fr|1|À toi,",
   "lang": "fr",
   "rate": 1,
@@ -133776,6 +133785,15 @@
   "file": "fr/9c852655365510ba.mp3"
  },
  {
+  "key": "fr|1|Avant,",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "Avant,",
+  "voice": "estelle",
+  "file": "fr/cd947840a80f9b3f.mp3"
+ },
+ {
   "key": "fr|1|ou crayon",
   "lang": "fr",
   "rate": 1,
@@ -134305,15 +134323,6 @@
   "text": "il y a l'océan…",
   "voice": "estelle",
   "file": "fr/82791b8005008e45.mp3"
- },
- {
-  "key": "fr|1|Avant,",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "Avant,",
-  "voice": "estelle",
-  "file": "fr/cd947840a80f9b3f.mp3"
  },
  {
   "key": "fr|1|Au printemps,",
@@ -168489,6 +168498,15 @@
   "file": "fr/1e808e14020902fe.mp3"
  },
  {
+  "key": "fr|1|tu voulais être astronaute.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "proposition",
+  "text": "tu voulais être astronaute.",
+  "voice": "estelle",
+  "file": "fr/173c6263b6b418f8.mp3"
+ },
+ {
   "key": "fr|1|Pour le poids d'une fraise,",
   "lang": "fr",
   "rate": 1,
@@ -173401,15 +173419,6 @@
   "text": "Fais des paquets de 2 voitures :",
   "voice": "estelle",
   "file": "fr/7045218f894bb917.mp3"
- },
- {
-  "key": "fr|1|L'horloge Big Ben est à Londres,",
-  "lang": "fr",
-  "rate": 1,
-  "type": "proposition",
-  "text": "L'horloge Big Ben est à Londres,",
-  "voice": "estelle",
-  "file": "fr/ed9e20005e005c5d.mp3"
  },
  {
   "key": "fr|1|Bravo",
@@ -189954,6 +189963,15 @@
   "file": "fr/672ebe19a5ff1d5b.mp3"
  },
  {
+  "key": "fr|1|L'horloge Big Ben est à Londres,",
+  "lang": "fr",
+  "rate": 1,
+  "type": "morceau",
+  "text": "L'horloge Big Ben est à Londres,",
+  "voice": "estelle",
+  "file": "fr/ed9e20005e005c5d.mp3"
+ },
+ {
   "key": "fr|1|fois plus cher :",
   "lang": "fr",
   "rate": 1,
@@ -194047,60 +194065,6 @@
   "text": "Comment dit-on cartable en anglais ?",
   "voice": "estelle",
   "file": "fr/93f91ef7c7be3906.mp3"
- },
- {
-  "key": "fr|1|méchant",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "méchant",
-  "voice": "estelle",
-  "file": "fr/36a19595731f3ca2.mp3"
- },
- {
-  "key": "fr|1|oublier",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "oublier",
-  "voice": "estelle",
-  "file": "fr/5f0ffe86f41ac36c.mp3"
- },
- {
-  "key": "fr|1|patient",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "patient",
-  "voice": "estelle",
-  "file": "fr/b9d5b4db17bde16d.mp3"
- },
- {
-  "key": "fr|1|inconnu",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "inconnu",
-  "voice": "estelle",
-  "file": "fr/0c0ad5f75c7d1ef3.mp3"
- },
- {
-  "key": "fr|1|arriver",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "arriver",
-  "voice": "estelle",
-  "file": "fr/d18d5699af1d3afb.mp3"
- },
- {
-  "key": "fr|1|amusant",
-  "lang": "fr",
-  "rate": 1,
-  "type": "morceau",
-  "text": "amusant",
-  "voice": "estelle",
-  "file": "fr/59a2dd67167f36e7.mp3"
  },
  {
   "key": "fr|1|frappe",
@@ -200007,6 +199971,15 @@
   "file": "fr/56b7f6e45c6a8070.mp3"
  },
  {
+  "key": "fr|1|méchant",
+  "lang": "fr",
+  "rate": 1,
+  "type": "mot",
+  "text": "méchant",
+  "voice": "estelle",
+  "file": "fr/36a19595731f3ca2.mp3"
+ },
+ {
   "key": "fr|1|vrai",
   "lang": "fr",
   "rate": 1,
@@ -200142,6 +200115,15 @@
   "file": "fr/dd948bc7a5063f4a.mp3"
  },
  {
+  "key": "fr|1|oublier",
+  "lang": "fr",
+  "rate": 1,
+  "type": "mot",
+  "text": "oublier",
+  "voice": "estelle",
+  "file": "fr/5f0ffe86f41ac36c.mp3"
+ },
+ {
   "key": "fr|1|souvenir",
   "lang": "fr",
   "rate": 1,
@@ -200158,6 +200140,15 @@
   "text": "réveillé",
   "voice": "estelle",
   "file": "fr/08d66f5c9dbdd171.mp3"
+ },
+ {
+  "key": "fr|1|patient",
+  "lang": "fr",
+  "rate": 1,
+  "type": "mot",
+  "text": "patient",
+  "voice": "estelle",
+  "file": "fr/b9d5b4db17bde16d.mp3"
  },
  {
   "key": "fr|1|impatient",
@@ -200232,6 +200223,15 @@
   "file": "fr/fb8f878293d3933e.mp3"
  },
  {
+  "key": "fr|1|inconnu",
+  "lang": "fr",
+  "rate": 1,
+  "type": "mot",
+  "text": "inconnu",
+  "voice": "estelle",
+  "file": "fr/0c0ad5f75c7d1ef3.mp3"
+ },
+ {
   "key": "fr|1|lever",
   "lang": "fr",
   "rate": 1,
@@ -200266,6 +200266,15 @@
   "text": "déshabiller",
   "voice": "estelle",
   "file": "fr/4af54d8c51b05892.mp3"
+ },
+ {
+  "key": "fr|1|arriver",
+  "lang": "fr",
+  "rate": 1,
+  "type": "mot",
+  "text": "arriver",
+  "voice": "estelle",
+  "file": "fr/d18d5699af1d3afb.mp3"
  },
  {
   "key": "fr|1|facile",
@@ -200671,6 +200680,15 @@
   "text": "frayeur",
   "voice": "estelle",
   "file": "fr/a1503f2c1e7a0ae1.mp3"
+ },
+ {
+  "key": "fr|1|amusant",
+  "lang": "fr",
+  "rate": 1,
+  "type": "mot",
+  "text": "amusant",
+  "voice": "estelle",
+  "file": "fr/59a2dd67167f36e7.mp3"
  },
  {
   "key": "fr|1|terminer",
@@ -288268,6 +288286,15 @@
   "text": "Avant, nous pouvions jouer dans la rue.",
   "voice": "estelle",
   "file": "fr/d93b585920b68487.mp3"
+ },
+ {
+  "key": "fr|1|Avant, tu voulais être astronaute.",
+  "lang": "fr",
+  "rate": 1,
+  "type": "phrase",
+  "text": "Avant, tu voulais être astronaute.",
+  "voice": "estelle",
+  "file": "fr/73a0dd4611ece703.mp3"
  },
  {
   "key": "fr|1|Ma cousine vient dîner ce soir.",

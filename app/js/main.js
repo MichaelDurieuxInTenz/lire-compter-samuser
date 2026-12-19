@@ -4894,9 +4894,8 @@ function finishSession(session) {
   const levelPos = session.levels.indexOf(session.levelState.level);
   const hasLevels = levelChangeable(session) && levelPos >= 0;
   const nextLevel = hasLevels ? session.levels[levelPos + 1] : undefined;
-  const lastLevelLine = hasLevels && nextLevel === undefined
-    ? h('p', { class: 'last-level' }, frenchSpacing(game.paliers ? '🏁 C’est le dernier palier !' : '🏁 C’est le dernier niveau !'))
-    : null;
+  const lastLevelText = hasLevels && nextLevel === undefined ? (game.paliers ? 'C’est le dernier palier !' : 'C’est le dernier niveau !') : null;
+  const lastLevelLine = lastLevelText ? h('p', { class: 'last-level' }, frenchSpacing(`🏁 ${lastLevelText}`)) : null;
   const nextFirst = nextLevel !== undefined && stars >= 2; // bien réussi : le niveau suivant est proposé en premier
   const nextButton = nextLevel !== undefined
     ? h('button', {
@@ -4932,6 +4931,7 @@ function finishSession(session) {
   say(me(), [
     `${title} ${stars} étoile${stars > 1 ? 's' : ''} !`,
     ...chronoSpeech,
+    ...(lastLevelText ? [lastLevelText] : []),
     ...(unlocked.length ? [`Nouvel autocollant : ${unlocked.at(-1).name} !`] : []),
   ]);
 }
