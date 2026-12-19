@@ -61,6 +61,16 @@ export function playSound(name) {
   }
 }
 
+/** Une note seule (jeu bonus « La musique ») : plus douce en mode calme. */
+export function playNote(freq, duration = 0.35) {
+  if (!enabled || !ctx) return;
+  try {
+    tone(freq, 0, duration, { type: 'triangle', volume: soft ? 0.06 : 0.2 });
+  } catch {
+    // le son est un bonus : on ignore toute erreur audio
+  }
+}
+
 // Musique douce (désactivée par défaut) : une petite mélodie en boucle, très bas.
 const MELODY = [523, 659, 784, 659, 587, 698, 880, 698, 523, 659, 784, 1047, 880, 784, 659, 587];
 let musicTimer = null;
