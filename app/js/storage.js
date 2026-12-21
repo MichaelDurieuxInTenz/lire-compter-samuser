@@ -29,11 +29,13 @@ export const MAX_CHILDREN = 6;
 // sur iPhone, la correction automatique peut ajouter des caractères pendant la frappe
 export const NAME_MAX = 30;
 
-// Profils créés avant la version 1.3 (sans prénom enregistré) : on les retrouve tels quels.
-const LEGACY = {
-  'eva-rose': { name: 'Eva-Rose', spoken: 'Éva-Rose', look: 'fille', grade: 'CP' },
-  matteo: { name: 'Matteo', spoken: 'Mattéo', look: 'garcon', grade: 'MS' },
-};
+/**
+ * Profils créés avant la version 1.3 : enregistrés sans prénom, mais leur identifiant en vient
+ * (« zoe-lou » → « Zoe-Lou »). On les garde, avec ce prénom, que les parents peuvent corriger.
+ */
+function nameFromId(id) {
+  return cleanName(String(id).split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join('-'));
+}
 
 // Numérotation des niveaux des jeux (voir remapLevels).
 export const LEVELS_VERSION = 2;
@@ -56,7 +58,7 @@ export function cleanName(name) {
   return String(name ?? '').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
 }
 
-/** Identifiant stable tiré du prénom : « Éva-Rose » → « eva-rose ». */
+/** Identifiant stable tiré du prénom : « Zoé-Lou » → « zoe-lou ». */
 export function slugify(name) {
   const slug = cleanName(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -133,17 +135,14 @@ export function cleanFluence(list) {
 
 function mergeChild(id, saved) {
   if (!saved || typeof saved !== 'object') return null;
-  const legacy = LEGACY[id] || {};
-  const name = cleanName(saved.name) || legacy.name;
-  if (!name) return null; // profil sans prénom : inutilisable
-  const base = defaultChild(legacy.grade || 'CP');
+  const name = cleanName(saved.name) || (GRADES[saved.grade] || saved.games ? nameFromId(id) : '');
+  if (!name) return null; // ni prénom, ni classe, ni jeux : inutilisable
+  const base = defaultChild('CP');
   return {
     ...base,
     ...saved,
     name,
-    look: saved.look === 'garcon' || saved.look === 'fille' ? saved.look : legacy.look || 'fille',
-    // la prononciation d'origine ne vaut que tant que le prénom n'a pas changé
-    ...(saved.name ? {} : legacy.spoken ? { spoken: legacy.spoken } : {}),
+    look: saved.look === 'garcon' || saved.look === 'fille' ? saved.look : 'fille',
     grade: GRADES[saved.grade] ? saved.grade : base.grade,
     games: saved.games && typeof saved.games === 'object' ? saved.games : {},
     paliers: saved.paliers && typeof saved.paliers === 'object' ? saved.paliers : {},

@@ -347,7 +347,7 @@ export function schemaMarkup({ text, model, gap }) {
   return `<p class="story-text schema-text">${esc(fr(text))}</p>${model ? barModelMarkup(model, { gap }) : ''}`;
 }
 
-/** « qu’Eva-Rose », « que Lou » */
+/** « qu’Alice », « que Lou » */
 const queName = (name) => (/^[aeiouyhàâäéèêëîïôöûü]/i.test(name) ? `qu’${name}` : `que ${name}`);
 
 // Le tout et les parties : quatre petites histoires, avec 2 ou 3 parties.

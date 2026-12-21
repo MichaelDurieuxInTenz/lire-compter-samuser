@@ -33,11 +33,11 @@ test('voix naturelle : phrases, propositions, prénoms, morceaux et mots', () =>
     ['texte:Combien de pommes a', 'prenom:Zélie', 'texte:maintenant ?']);
   const texts = (t, names = [], lang) => morceaux(t, names, lang).map((m) => `${m.type}:${m.text}`);
   assert.deepEqual(texts('Combien font 7 + 5 ?'), ['texte:Combien font', 'nombre:7', 'texte:plus', 'nombre:5']);
-  assert.deepEqual(texts('Bravo Eva-Rose !', ['Eva-Rose']), ['texte:Bravo', 'prenom:Eva-Rose']);
+  assert.deepEqual(texts('Bravo Alice !', ['Alice']), ['texte:Bravo', 'prenom:Alice']);
   assert.deepEqual(texts('Le 1er mai'), ['texte:Le', 'nombre:1er', 'texte:mai']);
   assert.deepEqual(texts('Il est 8 h 15.'), ['texte:Il est', 'nombre:8', 'texte:heures', 'nombre:15']);
-  // un prénom n'est découpé qu'entier (« Eva-Roselyne » n'est pas « Eva-Rose »)
-  assert.deepEqual(texts('Eva-Roselyne a 3 billes', ['Eva-Rose']), ['texte:Eva-Roselyne a', 'nombre:3', 'texte:billes']);
+  // un prénom n'est découpé qu'entier (« Alicette » n'est pas « Alice »)
+  assert.deepEqual(texts('Alicette a 3 billes', ['Alice']), ['texte:Alicette a', 'nombre:3', 'texte:billes']);
   assert.equal(enMots('12 − 4 = ?', 'en'), '12 minus 4 equals ?');
 });
 

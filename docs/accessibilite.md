@@ -149,7 +149,7 @@ ou en paysage : 16 à 17,6 px, ce qui n’est plus du « gros texte »).
   `aria-label` n’était pas permis sur un simple bloc).
 - **Points de niveau** des cartes de jeu : rôle d’image avec « Niveau 2 sur 5 ».
 - **Le nom lu contient le texte affiché** (critère « étiquette dans le nom », WCAG 2.5.3) : bouton
-  du joueur (« Eva-Rose : changer de joueur »), « Niveaux » des cartes de jeu (avec le nom du
+  du joueur (« Alice : changer de joueur »), « Niveaux » des cartes de jeu (avec le nom du
   jeu), boutons de l’horloge (« +1 h : avancer d’une heure »), boutons « +1 » du panier,
   boutons « Affiché » / « Conseillé » de la fiche d’un enfant.
 

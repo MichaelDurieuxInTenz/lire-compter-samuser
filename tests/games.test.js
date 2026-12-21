@@ -540,8 +540,8 @@ test('petits problèmes : le prénom de l’enfant, des nombres justes', () => {
   for (let level = 1; level <= 7; level++) {
     const rng = createRng(level);
     for (let i = 0; i < 100; i++) {
-      const q = game.generate(level, rng, i, { name: 'Matteo' });
-      assert.ok(q.instruction.includes('Matteo'), q.instruction);
+      const q = game.generate(level, rng, i, { name: 'Lucas' });
+      assert.ok(q.instruction.includes('Lucas'), q.instruction);
       assert.ok(Number.isInteger(q.answer) && q.answer >= 1, q.instruction);
       const numbers = q.stage.text.match(/\d+/g)?.map(Number) || [];
       const one = /\b(un|une) /.test(q.stage.text.split('.')[0]) ? 1 : null;
@@ -794,8 +794,8 @@ test('écriture : la cursive part de la ligne d’écriture, avec un trait d’a
 });
 
 test('écriture : les lettres du prénom, en capitales et sans accent', () => {
-  assert.equal(nameLetters('Éva-Rose'), 'EVAROSE');
-  assert.equal(capitalName('Éva-Rose'), 'EVA-ROSE');
+  assert.equal(nameLetters('Zoé-Lou'), 'ZOELOU');
+  assert.equal(capitalName('Zoé-Lou'), 'ZOE-LOU');
   assert.equal(nameLetters('Zoë'), 'ZOE');
   assert.equal(nameLetters('Maël Noël'), 'MAELNOEL');
   assert.equal(nameLetters('Françoise'), 'FRANCOISE');
@@ -804,18 +804,18 @@ test('écriture : les lettres du prénom, en capitales et sans accent', () => {
   const game = findGame('ecrire');
   assert.ok(game.levels.every((label) => label.length <= 26));
   const rng = createRng(7);
-  const letters = Array.from({ length: 9 }, (_, i) => game.generate(5, rng, i, { name: 'Éva-Rose' }));
-  assert.deepEqual(letters.map((q) => q.answer).join(''), 'EVAROSEEV');
-  assert.equal(letters[0].text, 'Écris le E de EVA-ROSE.');
-  assert.equal(letters[3].text, 'Écris le R de EVA-ROSE.');
-  // la lettre à écrire est repérée dans le prénom (le R est après le tiret)
-  assert.equal(letters[3].stage.word, 'EVA-ROSE');
+  const letters = Array.from({ length: 9 }, (_, i) => game.generate(5, rng, i, { name: 'Zoé-Lou' }));
+  assert.deepEqual(letters.map((q) => q.answer).join(''), 'ZOELOUZOE');
+  assert.equal(letters[0].text, 'Écris le Z de ZOE-LOU.');
+  assert.equal(letters[3].text, 'Écris le L de ZOE-LOU.');
+  // la lettre à écrire est repérée dans le prénom (le L est après le tiret)
+  assert.equal(letters[3].stage.word, 'ZOE-LOU');
   assert.equal(letters[3].stage.position, 4);
   for (const q of letters) {
     assert.deepEqual(q.stage.strokes, CAPITALES[q.answer]);
     assert.equal(q.stage.word[q.stage.position], q.answer);
   }
-  assert.equal(new Set(letters.map((q) => q.key)).size, 7, 'les deux E du prénom sont deux questions différentes');
+  assert.equal(new Set(letters.map((q) => q.key)).size, 6, 'les deux O du prénom sont deux questions différentes');
   // pas de lettre dans le prénom : des capitales au hasard
   for (const name of ['', '123', undefined]) {
     const q = game.generate(5, createRng(3), 0, { name });

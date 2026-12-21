@@ -527,13 +527,13 @@ export const GLYPHS = {
 
 /**
  * Les lettres d'un prénom, telles qu'on les écrit en capitales : sans accent (É → E),
- * seulement les lettres (« Eva-Rose » → EVAROSE).
+ * seulement les lettres (« Zoé-Lou » → ZOELOU).
  */
 export function nameLetters(name) {
   return capitalName(name).replace(/[^A-Z]/g, '');
 }
 
-/** Le prénom en capitales, sans accent, en gardant tirets et espaces (« Éva-Rose » → EVA-ROSE). */
+/** Le prénom en capitales, sans accent, en gardant tirets et espaces (« Zoé-Lou » → ZOE-LOU). */
 export function capitalName(name) {
   return String(name ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '')
     .replace(/œ/gi, 'oe').replace(/æ/gi, 'ae').toUpperCase().trim();

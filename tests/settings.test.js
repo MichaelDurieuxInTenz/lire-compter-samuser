@@ -55,18 +55,18 @@ function memoryStorage() {
 test('photo de profil : enregistrée, conservée après « effacer la progression », refusée si invalide', () => {
   const storage = memoryStorage();
   const store = defaultStore();
-  addChild(store, { name: 'Eva-Rose', look: 'fille' });
-  addChild(store, { name: 'Matteo', look: 'garcon' });
-  store.profiles.matteo.photo = 'data:image/jpeg;base64,AAAA';
-  store.profiles.matteo.stars = 8;
-  store.profiles['eva-rose'].photo = 'javascript:alert(1)';
+  addChild(store, { name: 'Alice', look: 'fille' });
+  addChild(store, { name: 'Lucas', look: 'garcon' });
+  store.profiles.lucas.photo = 'data:image/jpeg;base64,AAAA';
+  store.profiles.lucas.stars = 8;
+  store.profiles['alice'].photo = 'javascript:alert(1)';
   saveStore(store, storage);
   const loaded = loadStore(storage);
-  assert.equal(loaded.profiles.matteo.photo, 'data:image/jpeg;base64,AAAA');
-  assert.equal(loaded.profiles['eva-rose'].photo, null);
-  resetChild(loaded, 'matteo');
-  assert.equal(loaded.profiles.matteo.stars, 0);
-  assert.equal(loaded.profiles.matteo.photo, 'data:image/jpeg;base64,AAAA');
+  assert.equal(loaded.profiles.lucas.photo, 'data:image/jpeg;base64,AAAA');
+  assert.equal(loaded.profiles['alice'].photo, null);
+  resetChild(loaded, 'lucas');
+  assert.equal(loaded.profiles.lucas.stars, 0);
+  assert.equal(loaded.profiles.lucas.photo, 'data:image/jpeg;base64,AAAA');
 });
 
 test('réglages : les préférences de voix existent par défaut', () => {

@@ -166,8 +166,8 @@ async function setStore(page, code) {
   await page.evaluate(([key, body, a11y]) => {
     const store = JSON.parse(localStorage.getItem(key) || '{}');
     store.profiles = store.profiles || {};
-    store.profiles['eva-rose'] = store.profiles['eva-rose'] || {};
-    store.profiles['eva-rose'].games = store.profiles['eva-rose'].games || {};
+    store.profiles['alice'] = store.profiles['alice'] || {};
+    store.profiles['alice'].games = store.profiles['alice'].games || {};
     // eslint-disable-next-line no-new-func
     new Function('store', body)(store);
     // A11Y : le profil d'accessibilité est posé sur chaque enfant avant chaque vérification
@@ -185,7 +185,7 @@ async function goProfiles(page, url = BASE) {
 }
 
 /** Ouvre l'app puis choisit un profil. */
-async function goProfile(page, id = 'eva-rose', url = BASE) {
+async function goProfile(page, id = 'alice', url = BASE) {
   await goProfiles(page, url);
   await page.click(`[data-profile="${id}"]`);
   await page.waitForSelector('.home');
@@ -498,7 +498,7 @@ async function openVoices(page) {
 }
 
 async function openGame(page, game, { palier, format = 0 } = {}) {
-  await goProfile(page, 'eva-rose', format ? `${BASE}?format=${format}` : BASE);
+  await goProfile(page, 'alice', format ? `${BASE}?format=${format}` : BASE);
   await page.click(`[data-domain="${game.domain}"]`);
   await page.click(`[data-game="${game.id}"]`);
   // la tuile conseillée est animée en continu : clic forcé
@@ -1181,7 +1181,7 @@ async function answer(page, q, wrongFirst) {
 
 /** Le record enregistré sur le profil pour ce jeu : { niveau: secondes }. */
 async function savedRecords(page, gameId) {
-  return page.evaluate(([key, id]) => JSON.parse(localStorage.getItem(key)).profiles['eva-rose'].records?.[id] || {}, [STORAGE_KEY, gameId]);
+  return page.evaluate(([key, id]) => JSON.parse(localStorage.getItem(key)).profiles['alice'].records?.[id] || {}, [STORAGE_KEY, gameId]);
 }
 
 /** Pendant la partie : 10 points de progression, le chronomètre (mm:ss) dans le badge en haut à droite. */
@@ -1283,7 +1283,7 @@ async function checkRecordings(page) {
       }
     }).observe(document, { subtree: true, attributes: true, attributeFilter: ['class'] });
   });
-  await setStore(page, `store.profiles['eva-rose'].grade = '${gradeFor('histoires', story.level)}'; store.profiles['eva-rose'].games.histoires = { level: ${story.level} };`);
+  await setStore(page, `store.profiles['alice'].grade = '${gradeFor('histoires', story.level)}'; store.profiles['alice'].games.histoires = { level: ${story.level} };`);
   let q = null;
   for (let tries = 0; tries < 40 && q?.stage.storyId !== story.id; tries++) {
     await openGame(page, findGame('histoires'));
@@ -1333,9 +1333,9 @@ async function checkFluence(context, game) {
   await page.clock.install();
   const said = () => page.evaluate(() => globalThis.__spoken || []);
   const plain = (t) => t.replace(/[  ]/g, ' ').replace(/‑/g, '-').replace(/\s+/g, ' ').trim();
-  const saved = () => page.evaluate((key) => JSON.parse(localStorage.getItem(key)).profiles['eva-rose'], STORAGE_KEY);
+  const saved = () => page.evaluate((key) => JSON.parse(localStorage.getItem(key)).profiles['alice'], STORAGE_KEY);
   await page.goto(BASE);
-  await setStore(page, `store.profiles['eva-rose'].games['${game.id}'] = { level: 3 };`);
+  await setStore(page, `store.profiles['alice'].games['${game.id}'] = { level: 3 };`);
   await openGame(page, game);
   await page.waitForSelector('.fluence-zone[data-phase="brief"] .fl-start');
   const q = await page.evaluate(() => globalThis.__lc.question);
@@ -1349,7 +1349,7 @@ async function checkFluence(context, game) {
     .catch(() => fail(`${game.id} : la consigne n'est pas dite`));
   await page.click('.fl-start');
   await page.waitForSelector('.fluence-zone[data-phase="read"] .fl-clock');
-  if (!(await said()).includes('À toi, Eva-Rose !')) fail(`${game.id} : « À toi, Eva-Rose ! » n'est pas dit au départ`);
+  if (!(await said()).includes('À toi, Alice !')) fail(`${game.id} : « À toi, Alice ! » n'est pas dit au départ`);
   const clockAt = async () => (await page.textContent('.fl-clock')).trim();
   if (await clockAt() !== '⏱ 01:00') fail(`${game.id} : chronomètre « ${await clockAt()} » au départ`);
   await page.clock.fastForward(20000);
@@ -1392,7 +1392,7 @@ async function checkFluence(context, game) {
   console.log(`  ✔ ${game.id} : consigne pour l'adulte, minute chronométrée, mots ratés barrés en rouge, dernier mot lu → 8 mots bien lus, gardé sur le profil`);
 
   // sans chrono (accessibilité) : lecture libre, le temps est donné à la fin ; tout lu sans erreur
-  await setStore(page, "store.profiles['eva-rose'].a11y = { noTimer: true };");
+  await setStore(page, "store.profiles['alice'].a11y = { noTimer: true };");
   await openGame(page, game);
   await page.waitForSelector('.fl-start');
   if (!plain(await page.textContent('.fl-brief')).includes('à son rythme')) fail(`${game.id} sans chrono : consigne pour l'adulte`);
@@ -1411,7 +1411,7 @@ async function checkFluence(context, game) {
   if (kid.fluence.length !== 2 || kid.fluence[1].timed !== false || kid.games[game.id].level !== 4) {
     fail(`${game.id} sans chrono : ${JSON.stringify(kid.fluence)}, niveau ${kid.games[game.id].level}`);
   }
-  await setStore(page, "delete store.profiles['eva-rose'].a11y;");
+  await setStore(page, "delete store.profiles['alice'].a11y;");
   console.log(`  ✔ ${game.id} sans chrono : pas de chronomètre, tout lu en 30 s → ${total * 2} mots par minute, niveau suivant`);
 
   // suivi des parents : dernier et meilleur score, la semaine avec sa valeur écrite
@@ -1448,20 +1448,20 @@ await page.waitForSelector('.welcome');
 await shot('00-bienvenue');
 await page.click('.child-submit');
 await page.waitForSelector('.form-error:not(:empty)'); // prénom obligatoire
-await page.fill('[data-field="name"]', 'Eva-Rose');
+await page.fill('[data-field="name"]', 'Alice');
 await page.click('[data-look="fille"]');
 await page.click('[data-grade="CP"]');
-if ((await page.textContent('.look-option.on svg text')) !== 'Eva-Rose') fail('le prénom n’est pas écrit sur le tee-shirt');
+if ((await page.textContent('.look-option.on svg text')) !== 'Alice') fail('le prénom n’est pas écrit sur le tee-shirt');
 await page.click('.child-submit');
 await page.click('.add-another');
-await page.fill('[data-field="name"]', 'Matteo');
+await page.fill('[data-field="name"]', 'Lucas');
 await page.click('[data-look="garcon"]');
 await page.click('[data-grade="MS"]');
 await page.click('.child-submit');
 await page.click('.start-btn');
 await page.waitForSelector('.profiles');
 if ((await page.locator('.profile-card').count()) !== 2) fail('il faut deux profils après la création');
-if (!(await page.locator('[data-profile="eva-rose"]').count()) || !(await page.locator('[data-profile="matteo"]').count())) fail('identifiants de profil inattendus');
+if (!(await page.locator('[data-profile="alice"]').count()) || !(await page.locator('[data-profile="lucas"]').count())) fail('identifiants de profil inattendus');
 if ((await page.locator('.parent-btn').count()) !== 1) fail('un seul bouton pour les parents');
 console.log('✔ premier lancement : profils créés (prénom, dessin, classe)');
 await setStore(page, 'store.settings = { sessionLength: 5 };');
@@ -1475,9 +1475,9 @@ await page.reload();
 await page.waitForSelector('.profiles');
 if (await page.locator('[data-install-hint]').count()) fail('installer l’icône : « Plus tard » n’est pas retenu');
 console.log('✔ invitation à installer l’icône (masquée avec « Plus tard »)');
-await page.click('[data-profile="eva-rose"]');
+await page.click('[data-profile="alice"]');
 await page.waitForSelector('.home');
-if (!(await page.textContent('.home-title')).replace('\u2011', '-').includes('Eva-Rose')) fail('prénom absent de l’accueil');
+if (!(await page.textContent('.home-title')).replace('\u2011', '-').includes('Alice')) fail('prénom absent de l’accueil');
 await shot('02-accueil');
 
 const bubbleText = (t) => t.replace(/[\u00a0\u202f]/g, ' ').replace(/\u2011/g, '-').replace(/\s+/g, ' ').trim();
@@ -1543,7 +1543,7 @@ const shotsWanted = {
 let extraStars = 0; // étoiles gagnées en plus des 2 étoiles par jeu (deuxième défi chrono)
 for (const game of GAMES.filter((g) => !PLAY || PLAY.includes(g.id))) {
   const grade = gradeFor(game.id);
-  await setStore(page, `store.profiles['eva-rose'].grade = '${grade}';`);
+  await setStore(page, `store.profiles['alice'].grade = '${grade}';`);
   if (game.adult) {
     // lire à voix haute : un adulte écoute et touche les mots ratés (onglet à part, horloge factice)
     extraStars += await checkFluence(context, game);
@@ -1580,7 +1580,7 @@ for (const game of GAMES.filter((g) => !PLAY || PLAY.includes(g.id))) {
     if (game.id === 'calcul' && i === 0) await shot('14-calcul');
     if (game.id === 'calcul' && i === 1) await shot('15-relie');
     if (game.id === 'calcul' && i === 3) await shot('16-complete');
-    if (!(await page.locator('.guide-btn .avatar-eva-rose').count())) fail(`${game.id} : la question n’est pas posée par Eva-Rose`);
+    if (!(await page.locator('.guide-btn .avatar-alice').count())) fail(`${game.id} : la question n’est pas posée par Alice`);
     if (game.timed && (i === 0 || i === count - 1)) await checkChronoBadge(page, game, i);
     await answer(page, q, wrongAt.includes(i));
     await assertNoJunk(page, `${game.id} question ${i + 1}`);
@@ -1595,7 +1595,7 @@ for (const game of GAMES.filter((g) => !PLAY || PLAY.includes(g.id))) {
     const level = await checkChronoResults(page, game);
     await shot('51-chrono');
     // deuxième défi avec un record imbattable (1 seconde) : il n'est pas battu, il est conservé
-    await setStore(page, `const kid = store.profiles['eva-rose']; kid.records = { '${game.id}': { ${level}: 1 } };
+    await setStore(page, `const kid = store.profiles['alice']; kid.records = { '${game.id}': { ${level}: 1 } };
       kid.games['${game.id}'] = { ...kid.games['${game.id}'], level: ${level} };`);
     await openGame(page, game);
     for (let i = 0; i < count; i++) {
@@ -1617,7 +1617,7 @@ for (const game of GAMES.filter((g) => !PLAY || PLAY.includes(g.id))) {
 // le panier à plusieurs fruits (liste de courses) : un fruit pas encore posé n'écrit rien (« null »
 // s'affichait à sa place, 1.22.3)
 if (!PLAY || PLAY.includes('panier')) {
-  await setStore(page, "store.profiles['eva-rose'].grade = 'CP'; store.profiles['eva-rose'].games.panier = { level: 4 };");
+  await setStore(page, "store.profiles['alice'].grade = 'CP'; store.profiles['alice'].games.panier = { level: 4 };");
   await openGame(page, findGame('panier'));
   await page.waitForSelector('.build-buttons');
   await assertNoJunk(page, 'panier à 3 fruits, vide');
@@ -1637,7 +1637,7 @@ if (PLAY) {
 }
 
 // choisir directement son niveau
-await setStore(page, "store.profiles['eva-rose'].grade = 'CP';");
+await setStore(page, "store.profiles['alice'].grade = 'CP';");
 await goProfile(page);
 await page.click('[data-domain="maths"]');
 await page.click('[data-levels="compter"]');
@@ -1694,7 +1694,7 @@ for (let i = 0; i < 5; i++) {
 }
 await page.waitForSelector('.results');
 const reviewSteps = await page.evaluate(([key, ids]) => {
-  const kid = JSON.parse(localStorage.getItem(key)).profiles['eva-rose'];
+  const kid = JSON.parse(localStorage.getItem(key)).profiles['alice'];
   return ids.map((id) => kid.review[id]?.step ?? 'fini');
 }, [STORAGE_KEY, [...revised]]);
 if (reviewSteps.some((st) => st === 0)) fail(`révisions : pas espacées après une bonne réponse (${reviewSteps})`);
@@ -1721,7 +1721,7 @@ await shot('42-personnage');
 console.log('✔ personnage habillé (tee-shirt vert, couronne)');
 
 // objectif du jour et temps maximum (réglés par les parents)
-await setStore(page, "store.profiles['eva-rose'].goals = { parts: 2, limit: 1 };");
+await setStore(page, "store.profiles['alice'].goals = { parts: 2, limit: 1 };");
 await goProfile(page);
 if (!(await page.textContent('.goal-bar')).includes('atteint')) fail('objectif du jour : non atteint malgré les parties jouées');
 await page.click('[data-domain="maths"]');
@@ -1733,15 +1733,15 @@ await page.click('.pause-more');
 await page.waitForSelector('.gate');
 await page.click('.top-bar .icon-btn');
 await page.waitForSelector('.pause-card, .home');
-await setStore(page, "store.profiles['eva-rose'].goals = {};");
+await setStore(page, "store.profiles['alice'].goals = {};");
 console.log('✔ objectif du jour et pause quand le temps est écoulé');
 
 // lecture facilitée et décors de saison
-await setStore(page, "store.profiles['eva-rose'].easyRead = true;");
+await setStore(page, "store.profiles['alice'].easyRead = true;");
 await goProfile(page);
 if (!(await page.evaluate(() => document.body.classList.contains('easy-read')))) fail('lecture facilitée non appliquée');
 if (!(await page.evaluate(() => document.body.dataset.season))) fail('décor de saison absent');
-await setStore(page, "store.profiles['eva-rose'].easyRead = false;");
+await setStore(page, "store.profiles['alice'].easyRead = false;");
 console.log('✔ lecture facilitée et décor de saison');
 
 // le son et la voix : deux boutons sur chaque écran (les mêmes réglages que dans l'espace parents)
@@ -1816,30 +1816,30 @@ await page.waitForFunction(() => (window.__spoken || []).some((t) => t.includes(
 if (!(await soundState()).voice) fail('voix : le bouton ne la remet pas');
 console.log('✔ son et voix : boutons sur chaque écran ; version, contact et journal en bas de « Qui joue ? »');
 
-// profils séparés : Matteo n'a pas les étoiles d'Eva-Rose
+// profils séparés : Lucas n'a pas les étoiles d'Alice
 await goProfiles(page);
-const matteoStars = await page.textContent('[data-profile="matteo"] .profile-stars');
-if (matteoStars.replace(/\D/g, '') !== '0') fail(`Matteo a des étoiles qui ne sont pas à lui : ${matteoStars}`);
-await page.click('[data-profile="matteo"]');
+const lucasStars = await page.textContent('[data-profile="lucas"] .profile-stars');
+if (lucasStars.replace(/\D/g, '') !== '0') fail(`Lucas a des étoiles qui ne sont pas à lui : ${lucasStars}`);
+await page.click('[data-profile="lucas"]');
 await page.waitForSelector('.home');
-await shot('05-accueil-matteo');
+await shot('05-accueil-lucas');
 console.log('✔ profils séparés');
 
-// jouer à deux : Eva-Rose et Matteo, chacun son tour, 10 questions
+// jouer à deux : Alice et Lucas, chacun son tour, 10 questions
 const beforeDuo = await savedState(page);
 await pickDuo(page, []);
 if (!(await page.locator('.duo-go').isDisabled())) fail('duo : « C’est parti ! » possible sans avoir choisi deux enfants');
-await page.click('[data-pick="eva-rose"]');
-await page.click('[data-pick="matteo"]');
+await page.click('[data-pick="alice"]');
+await page.click('[data-pick="lucas"]');
 if (await page.locator('.duo-go').isDisabled()) fail('duo : « C’est parti ! » impossible avec deux enfants choisis');
 await shot('51-duo-choix');
 await page.click('.duo-go');
 const programOf = (grade) => new Set(Object.values(PROGRAMS[grade]).flat().map(([id]) => id));
-const duoPrograms = { 'eva-rose': programOf('CP'), matteo: programOf('MS') };
+const duoPrograms = { 'alice': programOf('CP'), lucas: programOf('MS') };
 for (let i = 0; i < 10; i++) {
   const zone = await page.waitForSelector('.choices:not(.answered)');
   const q = await page.evaluate(() => globalThis.__lc.question);
-  const turn = i % 2 === 0 ? 'eva-rose' : 'matteo';
+  const turn = i % 2 === 0 ? 'alice' : 'lucas';
   if (!(await page.locator(`.guide-btn .avatar-${turn}`).count())) fail(`duo question ${i + 1} : la question n’est pas posée par ${turn}`);
   if ((await page.locator('.duo-player').count()) !== 2) fail(`duo question ${i + 1} : les deux portraits ne sont pas en haut`);
   if (!(await page.locator(`.duo-player.turn[data-duo-player="${turn}"]`).count())) fail(`duo question ${i + 1} : le tour de ${turn} n’est pas mis en avant`);
@@ -1855,11 +1855,11 @@ await shot('53-duo-resultats');
 if (!(await page.textContent('.duo-team')).includes('équipe')) fail('duo : pas de message pour l’équipe');
 const afterDuo = await savedState(page);
 const duoLines = [];
-for (const id of ['eva-rose', 'matteo']) {
+for (const id of ['alice', 'lucas']) {
   const card = page.locator(`[data-duo-result="${id}"]`);
   const text = (await card.textContent()).replace(/\u2011/g, '-');
   const good = Number(text.match(/(\d+) bonnes? réponses?/)?.[1]);
-  if (!text.includes(id === 'matteo' ? 'Matteo' : 'Eva-Rose') || Number.isNaN(good)) fail(`duo : résultats de ${id} absents`);
+  if (!text.includes(id === 'lucas' ? 'Lucas' : 'Alice') || Number.isNaN(good)) fail(`duo : résultats de ${id} absents`);
   const won = afterDuo.stars[id] - beforeDuo.stars[id];
   if (won < 1 || won !== starsFor(good, 5) || (await card.locator('.big-star.on').count()) !== won) {
     fail(`duo : ${id} gagne ${won} étoile(s) pour ${good} bonnes réponses sur 5`);
@@ -1873,27 +1873,27 @@ await page.waitForSelector('.duo-play');
 await page.reload();
 await page.waitForSelector('.profiles');
 if ((await savedState(page)).active !== beforeDuo.active) fail('duo : enfant actif non restauré après un rechargement');
-await pickDuo(page, ['matteo', 'eva-rose']);
+await pickDuo(page, ['lucas', 'alice']);
 await page.click('.duo-go');
 await page.waitForSelector('.duo-play');
-if (!(await page.locator('.guide-btn .avatar-matteo').count())) fail('duo : le premier enfant choisi ne commence pas');
+if (!(await page.locator('.guide-btn .avatar-lucas').count())) fail('duo : le premier enfant choisi ne commence pas');
 await page.click('.top-bar .icon-btn');
 await page.waitForSelector('.profiles');
 if ((await savedState(page)).active !== beforeDuo.active) fail('duo : enfant actif non restauré après un abandon');
 // temps du jour écoulé pour l'un des deux : on le dit, et la partie ne commence pas
-await setStore(page, "store.profiles.matteo.goals = { limit: 10 }; store.profiles.matteo.history.push({ at: new Date().toISOString(), game: 'saisons', level: 1, correct: 5, total: 5, stars: 3, seconds: 900 });");
-await pickDuo(page, ['eva-rose', 'matteo']);
+await setStore(page, "store.profiles.lucas.goals = { limit: 10 }; store.profiles.lucas.history.push({ at: new Date().toISOString(), game: 'saisons', level: 1, correct: 5, total: 5, stars: 3, seconds: 900 });");
+await pickDuo(page, ['alice', 'lucas']);
 await page.click('.duo-go');
 await page.waitForSelector('.duo-hint.warning');
-if (!(await page.textContent('.duo-hint')).includes('Matteo') || await page.locator('.duo-play').count()) fail('duo : lancé alors que Matteo a fini son temps du jour');
-await setStore(page, 'store.profiles.matteo.goals = {}; store.profiles.matteo.history.pop();');
+if (!(await page.textContent('.duo-hint')).includes('Lucas') || await page.locator('.duo-play').count()) fail('duo : lancé alors que Lucas a fini son temps du jour');
+await setStore(page, 'store.profiles.lucas.goals = {}; store.profiles.lucas.history.pop();');
 console.log(`✔ jouer à deux (10 questions en alternance, ${duoLines.join(', ')} ; enfant actif rendu ; temps du jour respecté)`);
 
 // jouer à plusieurs : avec Lou (CE1), le bouton dit « Jouer ensemble » ; à trois, 9 questions, chacun son tour
 await addKids(page, MORE_KIDS.slice(0, 1));
 await goProfiles(page);
 if ((await page.textContent('[data-duo]')).trim() !== '👫Jouer ensemble') fail(`jouer à plusieurs : bouton « ${(await page.textContent('[data-duo]')).trim()} »`);
-const trio = ['lou', 'eva-rose', 'matteo'];
+const trio = ['lou', 'alice', 'lucas'];
 await pickDuo(page, trio.slice(0, 2));
 if (await page.locator('.duo-go').isDisabled()) fail('jouer à plusieurs : « C’est parti ! » impossible à deux');
 if (!(await page.textContent('.duo-hint')).includes('un autre portrait')) fail('jouer à plusieurs : on ne propose pas d’ajouter un joueur');
@@ -1932,7 +1932,7 @@ console.log('✔ jouer à plusieurs (« Jouer ensemble » dès trois enfants ; �
 await goProfiles(page);
 await checkParentCode(page);
 await page.waitForSelector('.parents');
-await page.click('[data-child="eva-rose"]');
+await page.click('[data-child="alice"]');
 if ((await page.locator('.stat-tile').count()) !== 4) fail('chiffres clés absents');
 const rows = await page.locator('.game-row').count();
 const programGames = Object.values(PROGRAMS.CP).flat().length;
@@ -1948,7 +1948,7 @@ await page.click('.skill-domain[open] .game-row > summary');
 if (!(await page.locator('.skill-domain[open] .game-row[open] .level-select').isVisible())) fail('suivi : le choix du niveau ne s’ouvre pas');
 await page.click('[data-tab="enfants"]');
 await checkParentsLength(page, 'enfants', lengths);
-await page.click('[data-edit="eva-rose"]');
+await page.click('[data-edit="alice"]');
 await checkParentsLength(page, 'fiche', lengths);
 // « Enregistrer » reste visible en bas de l'écran (le profil est plus haut qu'un petit téléphone)
 await page.setViewportSize({ width: 375, height: 667 });
@@ -1969,12 +1969,12 @@ for (const id of ['son', 'acces', 'sauvegarde', 'appareil', 'apropos']) {
 }
 console.log(`✔ espace parents en peu d’écrans de haut (390×844) : ${lengths.join(', ')}`);
 await page.click('[data-tab="suivi"]');
-await page.click('[data-child="eva-rose"]');
+await page.click('[data-child="alice"]');
 const gamesBefore = await page.$$eval('.game-row', (els) => els.map((el) => el.textContent).join('|'));
 // onglet Enfants : changer la classe et le prénom
 await page.click('[data-tab="enfants"]');
 await shot('06b-enfants');
-await page.click('[data-edit="eva-rose"]');
+await page.click('[data-edit="alice"]');
 await page.click('[data-grade="CE1"]');
 await page.fill('[data-field="name"]', 'Lou');
 await page.click('.child-submit');
@@ -1982,12 +1982,12 @@ await page.waitForSelector('.toast');
 await shot('06c-modifier');
 await page.click('.top-bar .icon-btn');
 await page.click('[data-tab="suivi"]');
-await page.click('[data-child="eva-rose"]');
+await page.click('[data-child="alice"]');
 await page.waitForFunction((before) => [...document.querySelectorAll('.game-row')].map((el) => el.textContent).join('|') !== before, gamesBefore);
 await goProfiles(page);
-if (!(await page.textContent('[data-profile="eva-rose"] .profile-name')).includes('Lou')) fail('nouveau prénom absent de « Qui joue ? »');
-if ((await page.textContent('[data-profile="eva-rose"] svg text')) !== 'Lou') fail('nouveau prénom absent du tee-shirt');
-await page.click('[data-profile="eva-rose"]');
+if (!(await page.textContent('[data-profile="alice"] .profile-name')).includes('Lou')) fail('nouveau prénom absent de « Qui joue ? »');
+if ((await page.textContent('[data-profile="alice"] svg text')) !== 'Lou') fail('nouveau prénom absent du tee-shirt');
+await page.click('[data-profile="alice"]');
 await page.waitForSelector('.home');
 if (!(await page.textContent('.home-title')).includes('Lou')) fail('nouveau prénom absent de l’accueil');
 // ajouter puis supprimer un enfant, avec un prénom long tapé au clavier (gardé en entier)
@@ -2006,7 +2006,7 @@ if (longName !== LONG_NAME) fail(`prénom long coupé : « ${longName} » au lie
 await page.click('[data-edit="' + longId + '"]');
 await openFold(page, 'donnees');
 await page.click('.delete-child');
-await page.waitForSelector('[data-child-card="matteo"]');
+await page.waitForSelector('[data-child-card="lucas"]');
 if (await page.locator(`[data-child-card="${longId}"]`).count()) fail('le profil supprimé est toujours là');
 // petite section et CE2 : un enfant de chaque classe, son programme et ses attendus dans le Suivi
 for (const [name, grade, id] of [['Noé', 'PS', 'noe'], ['Inès', 'CE2', 'ines']]) {
@@ -2033,7 +2033,7 @@ for (const id of ['noe', 'ines']) {
   await page.click(`[data-edit="${id}"]`);
   await openFold(page, 'donnees');
   await page.click('.delete-child');
-  await page.waitForSelector('[data-child-card="matteo"]');
+  await page.waitForSelector('[data-child-card="lucas"]');
   if (await page.locator(`[data-child-card="${id}"]`).count()) fail(`le profil ${id} supprimé est toujours là`);
 }
 console.log('✔ petite section et CE2 : profils créés, programme et attendus dans le Suivi, puis supprimés');
@@ -2050,19 +2050,19 @@ await page.click('.profile-actions .delete-child');
 await page.waitForSelector('.screen.profiles');
 if (await page.locator('[data-profile="lou"]').count()) fail('appui long : le profil supprimé est toujours dans « Qui joue ? »');
 // un toucher bref choisit toujours le profil (pas de code parent)
-await page.click('[data-profile="eva-rose"]');
+await page.click('[data-profile="alice"]');
 await page.waitForSelector('.screen.home');
 console.log('✔ « Qui joue ? » : appui long + code parent → profil supprimé ; un toucher bref choisit');
 await openParents(page);
 await page.click('[data-tab="enfants"]');
 // remettre le prénom d'origine
-await page.click('[data-edit="eva-rose"]');
-await page.fill('[data-field="name"]', 'Eva-Rose');
+await page.click('[data-edit="alice"]');
+await page.fill('[data-field="name"]', 'Alice');
 await page.click('.child-submit');
 await page.waitForSelector('.toast');
 console.log('✔ espace parents (barrière, suivi, classe et prénom modifiés, enfant ajouté puis supprimé)');
 
-// ses jeux : masquer un jeu et en conseiller un autre pour Eva-Rose (CE1), masquer une rubrique
+// ses jeux : masquer un jeu et en conseiller un autre pour Alice (CE1), masquer une rubrique
 await openFold(page, 'jeux');
 if (!(await page.textContent('[data-fold="jeux"] .fold-sub')).includes('Tous ses jeux')) fail('ses jeux : état replié faux');
 await page.click('[data-domain-games="maths"] summary');
@@ -2078,12 +2078,12 @@ await page.waitForSelector('[data-kid-domain="outils"].off');
 await shot('54-ses-jeux');
 const gamesState = await page.textContent('[data-fold="jeux"] .fold-sub');
 if (gamesState !== '1 conseillé ⭐ · 2 rubriques masquées · 1 jeu masqué') fail(`ses jeux : état replié « ${gamesState} »`);
-const kidSettings = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)).profiles['eva-rose'], STORAGE_KEY);
+const kidSettings = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)).profiles['alice'], STORAGE_KEY);
 if (!kidSettings.hiddenGames.includes('tables') || !kidSettings.featured.includes('problemes') || !kidSettings.hiddenDomains.includes('monde')
   || !kidSettings.hiddenDomains.includes('outils')) {
   fail(`ses jeux : réglages non enregistrés (${JSON.stringify([kidSettings.hiddenGames, kidSettings.featured, kidSettings.hiddenDomains])})`);
 }
-await goProfile(page, 'eva-rose');
+await goProfile(page, 'alice');
 if (!(await page.textContent('.home-featured')).includes('Conseillé pour toi')) fail('accueil : bloc « Conseillé pour toi » absent');
 if (!(await page.locator('.home-featured [data-featured="problemes"]').count())) fail('accueil : le jeu conseillé est absent');
 if (await page.locator('[data-domain="monde"]').count()) fail('accueil : la rubrique masquée est affichée');
@@ -2092,7 +2092,7 @@ await shot('55-accueil-conseille');
 await page.click('[data-domain="maths"]');
 if (await page.locator('[data-game="tables"]').count()) fail('rubrique : le jeu masqué est affiché');
 if (!(await page.locator('.game-card.featured [data-game="problemes"] .featured-badge').count())) fail('rubrique : pas de badge ⭐ sur le jeu conseillé');
-await goProfile(page, 'eva-rose');
+await goProfile(page, 'alice');
 await page.click('[data-featured="problemes"]');
 await page.waitForSelector('.choices');
 if (!(await page.evaluate(() => globalThis.__lc.question.key))) fail('accueil : le jeu conseillé ne s’ouvre pas');
@@ -2100,7 +2100,7 @@ if (!(await page.evaluate(() => globalThis.__lc.question.key))) fail('accueil : 
 await goProfiles(page);
 await enterParents(page);
 await page.click('[data-tab="enfants"]');
-await page.click('[data-edit="eva-rose"]');
+await page.click('[data-edit="alice"]');
 await openFold(page, 'jeux');
 await page.click('[data-domain-games="maths"] summary');
 await page.click('[data-show-game="tables"]');
@@ -2116,7 +2116,7 @@ await openFold(page, 'a11y');
 await page.click('[data-a11y-preset="vue"]');
 await page.click('[data-a11y-preset="motricite"]');
 await page.click('[data-a11y-preset="vue"]');
-const presetSaved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)).profiles['eva-rose'].a11y, STORAGE_KEY);
+const presetSaved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)).profiles['alice'].a11y, STORAGE_KEY);
 if (presetSaved.textSize !== 1 || presetSaved.contrast || !presetSaved.bigTargets || !presetSaved.tapOnly || !presetSaved.noTimer) {
   fail(`accessibilité : réglages tout prêts mal enregistrés (${JSON.stringify(presetSaved)})`);
 }
@@ -2227,21 +2227,21 @@ if (voiceManifest.paquets?.length) {
 }
 await page.click('.top-bar .icon-btn'); // Son et voix → la liste des Réglages
 await page.click('[data-tab="enfants"]');
-await page.click('[data-edit="eva-rose"]');
-await page.setInputFiles('[data-photo-input="eva-rose"]', 'app/icons/icon-512.png');
+await page.click('[data-edit="alice"]');
+await page.setInputFiles('[data-photo-input="alice"]', 'app/icons/icon-512.png');
 await page.waitForSelector('.toast');
-if (!(await page.locator('[data-photo-row="eva-rose"] .avatar-photo img').count())) fail('photo non affichée');
+if (!(await page.locator('[data-photo-row="alice"] .avatar-photo img').count())) fail('photo non affichée');
 await page.reload();
 await goProfiles(page);
-if (!(await page.locator('[data-profile="eva-rose"] .avatar-photo img').count())) fail('photo non conservée après rechargement');
-if (await page.locator('[data-profile="matteo"] .avatar-photo').count()) fail('la photo d’Eva-Rose est apparue chez Matteo');
+if (!(await page.locator('[data-profile="alice"] .avatar-photo img').count())) fail('photo non conservée après rechargement');
+if (await page.locator('[data-profile="lucas"] .avatar-photo').count()) fail('la photo d’Alice est apparue chez Lucas');
 await shot('08-qui-joue-photo');
 await enterParents(page); // le code, à chaque entrée
 await page.click('[data-tab="enfants"]');
-await page.click('[data-edit="eva-rose"]');
-await page.click('[data-photo-row="eva-rose"] .link-action');
+await page.click('[data-edit="alice"]');
+await page.click('[data-photo-row="alice"] .link-action');
 await page.waitForSelector('.toast');
-if (await page.locator('[data-photo-row="eva-rose"] .avatar-photo').count()) fail('le dessin n’est pas revenu');
+if (await page.locator('[data-photo-row="alice"] .avatar-photo').count()) fail('le dessin n’est pas revenu');
 console.log('✔ réglages (photo enregistrée automatiquement, version, journal, crédits)');
 
 // vos voix pour les histoires : enregistrer une histoire, puis l'entendre dans le jeu
@@ -2276,7 +2276,7 @@ async function checkOffline(context, page) {
   await page.reload();
   await page.waitForSelector('.welcome, .profiles, .home');
   for (const game of GAMES) {
-    await setStore(page, `store.profiles['eva-rose'].grade = '${gradeFor(game.id)}';`);
+    await setStore(page, `store.profiles['alice'].grade = '${gradeFor(game.id)}';`);
     await page.evaluate(() => { window.__spoken = []; });
     await openGame(page, game).catch(async (error) => {
       // ce qu'affiche la page à ce moment-là, pour comprendre sans pouvoir rejouer
@@ -2465,12 +2465,12 @@ async function a11yPart() {
   await page.click('.child-submit');
   await page.waitForSelector('.form-error:not(:empty)');
   await audit('bienvenue, prénom manquant');
-  await page.fill('[data-field="name"]', 'Eva-Rose');
+  await page.fill('[data-field="name"]', 'Alice');
   await page.click('[data-grade="CP"]');
   await page.click('.child-submit');
   await audit('bienvenue, un enfant ajouté');
   await page.click('.add-another');
-  await page.fill('[data-field="name"]', 'Matteo');
+  await page.fill('[data-field="name"]', 'Lucas');
   await page.click('[data-look="garcon"]');
   await page.click('[data-grade="MS"]');
   await page.click('.child-submit');
@@ -2480,11 +2480,11 @@ async function a11yPart() {
   await page.reload();
   await page.waitForSelector('.profiles');
   await audit('Qui joue ?');
-  await pickDuo(page, ['eva-rose', 'matteo']);
+  await pickDuo(page, ['alice', 'lucas']);
   await audit('jouer à deux');
   // jouer ensemble : trois joueurs, le choix puis une question (portraits, pastilles des scores)
   await addKids(page, MORE_KIDS.slice(0, 1));
-  await pickDuo(page, ['eva-rose', 'matteo', 'lou']);
+  await pickDuo(page, ['alice', 'lucas', 'lou']);
   await audit('jouer ensemble');
   await page.click('.duo-go');
   await page.waitForSelector('.duo-play .choices');
@@ -2494,21 +2494,21 @@ async function a11yPart() {
   await removeKids(page, ['lou']);
 
   // accueil et rubriques
-  await goProfile(page, 'eva-rose');
+  await goProfile(page, 'alice');
   await audit('accueil');
   for (const domain of DOMAINS) {
-    await goProfile(page, 'eva-rose');
+    await goProfile(page, 'alice');
     if (!(await page.locator(`[data-domain="${domain.id}"]`).count())) continue;
     await page.click(`[data-domain="${domain.id}"]`);
     await audit(`rubrique ${domain.title}`);
   }
   // la boîte à outils : la liste, puis chaque outil (une de ses classes), en libre et pendant un défi
-  await goProfile(page, 'eva-rose');
+  await goProfile(page, 'alice');
   await page.click('[data-domain="outils"]');
   await audit('rubrique Outils');
   for (const outil of OUTILS) {
-    await setStore(page, `store.profiles['eva-rose'].grade = '${outil.classes.includes('CP') ? 'CP' : outil.classes[0]}';`);
-    await goProfile(page, 'eva-rose');
+    await setStore(page, `store.profiles['alice'].grade = '${outil.classes.includes('CP') ? 'CP' : outil.classes[0]}';`);
+    await goProfile(page, 'alice');
     await page.click('[data-domain="outils"]');
     await page.click(`[data-outil="${outil.id}"]`);
     await page.waitForSelector('.screen.outil');
@@ -2519,11 +2519,11 @@ async function a11yPart() {
       await audit(`outil ${outil.titre}, défi`);
     }
   }
-  await setStore(page, "store.profiles['eva-rose'].grade = 'CP';");
+  await setStore(page, "store.profiles['alice'].grade = 'CP';");
   // sur les petits écrans, les textes rapetissent : le texte blanc des tuiles doit rester lisible
   for (const size of [{ width: 375, height: 667 }, { width: 667, height: 375 }]) {
     await page.setViewportSize(size);
-    await goProfile(page, 'eva-rose');
+    await goProfile(page, 'alice');
     await audit(`accueil ${size.width}×${size.height}`);
     await page.click('[data-domain="maths"]');
     await audit(`rubrique Nombres et calcul ${size.width}×${size.height}`);
@@ -2531,15 +2531,15 @@ async function a11yPart() {
   // zoom à 400 % d'un écran d'ordinateur (320 points de large) : rien ne déborde en largeur (RGAA 10.11)
   await page.setViewportSize({ width: 320, height: 568 });
   for (const [name, open] of [
-    ['accueil', () => goProfile(page, 'eva-rose')],
-    ['rubrique', async () => { await goProfile(page, 'eva-rose'); await page.click('[data-domain="francais"]'); }],
+    ['accueil', () => goProfile(page, 'alice')],
+    ['rubrique', async () => { await goProfile(page, 'alice'); await page.click('[data-domain="francais"]'); }],
     ['jeu', async () => { await openGame(page, findGame('compter')); await page.waitForSelector('.choices'); }],
-    ['outil', async () => { await goProfile(page, 'eva-rose'); await page.click('[data-domain="outils"]'); await page.click('[data-outil="cadre-dix"]'); }],
+    ['outil', async () => { await goProfile(page, 'alice'); await page.click('[data-domain="outils"]'); await page.click('[data-outil="cadre-dix"]'); }],
     ['suivi', async () => { await openParents(page); await page.click('.skill-domain > summary'); await page.click('.skill-domain[open] .game-row > summary'); }],
     ['fiche d’un enfant', async () => {
       await openParents(page);
       await page.click('[data-tab="enfants"]');
-      await page.click('[data-edit="eva-rose"]');
+      await page.click('[data-edit="alice"]');
       for (const id of ['temps', 'a11y', 'sons', 'jeux', 'donnees']) await openFold(page, id);
     }],
     ['réglages', async () => { await openParents(page); await page.click('[data-tab="reglages"]'); await page.waitForSelector('.settings'); }],
@@ -2551,19 +2551,19 @@ async function a11yPart() {
   }
   await page.setViewportSize({ width: 390, height: 844 });
   // « Aller au contenu » : premier arrêt de Tab, il saute la barre du haut
-  await goProfile(page, 'eva-rose');
+  await goProfile(page, 'alice');
   await page.keyboard.press('Tab');
   if (!(await page.evaluate(() => document.activeElement?.matches('.skip-link')))) problems.push('accueil : « Aller au contenu » n’est pas le premier arrêt de Tab');
   await page.keyboard.press('Enter');
   if (!(await page.evaluate(() => document.activeElement?.matches('.home-hero')))) problems.push('accueil : « Aller au contenu » ne mène pas au contenu');
   await page.keyboard.press('Tab');
   if (await page.evaluate(() => Boolean(document.activeElement?.closest('.top-bar')))) problems.push('accueil : après « Aller au contenu », Tab revient dans la barre du haut');
-  await goProfile(page, 'eva-rose');
+  await goProfile(page, 'alice');
   await page.click('[data-domain="maths"]');
   await page.click('[data-levels="calcul"], [data-levels="compter"]');
   await page.waitForSelector('.level-list');
   await audit('choix du niveau');
-  await goProfile(page, 'eva-rose');
+  await goProfile(page, 'alice');
   await page.click('[data-domain="maths"]');
   await page.click('[data-game="calcul"]');
   await page.waitForSelector('.palier-tile');
@@ -2573,8 +2573,8 @@ async function a11yPart() {
   for (const [id, level] of A11Y_GAMES) {
     const game = findGame(id);
     const grade = gradeFor(id, level) || gradeFor(id) || 'CE1';
-    await setStore(page, `store.profiles['eva-rose'].grade = '${grade}';`
-      + (level ? ` store.profiles['eva-rose'].games['${id}'] = { level: ${level} };` : ''));
+    await setStore(page, `store.profiles['alice'].grade = '${grade}';`
+      + (level ? ` store.profiles['alice'].games['${id}'] = { level: ${level} };` : ''));
     await openGame(page, game);
     await page.waitForSelector('.choices');
     const kind = await page.evaluate(() => globalThis.__lc?.question?.interaction || 'choix');
@@ -2582,7 +2582,7 @@ async function a11yPart() {
   }
   // corriger en expliquant : l'encart affiché après une première erreur (boîtes de 10, phrase à tester)
   for (const [id, level] of [['faire-dix', 4], ['homophones', 5]]) {
-    await setStore(page, `store.profiles['eva-rose'].grade = '${gradeFor(id, level) || 'CE1'}'; store.profiles['eva-rose'].games['${id}'] = { level: ${level} };`);
+    await setStore(page, `store.profiles['alice'].grade = '${gradeFor(id, level) || 'CE1'}'; store.profiles['alice'].games['${id}'] = { level: ${level} };`);
     await openGame(page, findGame(id));
     await page.waitForSelector('.choices');
     await page.evaluate(() => {
@@ -2594,7 +2594,7 @@ async function a11yPart() {
   }
   // une mauvaise réponse (message « Essaie encore ! », bouton barré), puis la partie jusqu'au bout
   const compter = findGame('compter');
-  await setStore(page, `store.profiles['eva-rose'].grade = 'CP'; store.profiles['eva-rose'].games.compter = { level: 1 };`);
+  await setStore(page, `store.profiles['alice'].grade = 'CP'; store.profiles['alice'].games.compter = { level: 1 };`);
   await openGame(page, compter);
   await page.waitForSelector('.choices');
   const wrong = await page.evaluate(() => {
@@ -2615,7 +2615,7 @@ async function a11yPart() {
   await page.waitForSelector('.screen.results');
   await audit('fin de partie');
   // lire à voix haute : la feuille de lecture (un mot raté, barré), le dernier mot lu, puis le résultat (après la fin de partie : même titre de page)
-  await setStore(page, `store.profiles['eva-rose'].grade = 'CP'; store.profiles['eva-rose'].games.fluence = { level: 3 };`);
+  await setStore(page, `store.profiles['alice'].grade = 'CP'; store.profiles['alice'].games.fluence = { level: 3 };`);
   await openGame(page, findGame('fluence'));
   await page.click('.fl-start');
   await page.waitForSelector('.fluence-zone[data-phase="read"]');
@@ -2629,11 +2629,11 @@ async function a11yPart() {
   await audit('jeu fluence, résultat');
 
   // album, personnage
-  await goProfile(page, 'eva-rose');
+  await goProfile(page, 'alice');
   await page.click('.domain-album');
   await page.waitForSelector('.album');
   await audit('album');
-  await goProfile(page, 'eva-rose');
+  await goProfile(page, 'alice');
   await page.click('[data-dress]');
   await audit('personnage');
 
@@ -2674,7 +2674,7 @@ async function a11yPart() {
   await audit('espace parents, suivi');
   await page.click('[data-tab="enfants"]');
   await audit('espace parents, enfants');
-  await page.click('[data-edit="eva-rose"]');
+  await page.click('[data-edit="alice"]');
   // toutes les sections dépliées, et leurs volets
   for (const id of ['temps', 'a11y', 'sons', 'jeux', 'donnees']) await openFold(page, id);
   await page.click('.a11y-details > summary');
@@ -2843,12 +2843,12 @@ async function a11yChecks() {
   page.on('pageerror', (e) => errors.push(`accessibilité : ${e.message}`));
   await page.goto(BASE);
   await page.waitForSelector('.welcome');
-  const profile = (a11y, extra = '') => setStore(page, `store.settings = { sessionLength: 5 }; store.profiles['eva-rose'].a11y = ${JSON.stringify(a11y)}; ${extra}`);
+  const profile = (a11y, extra = '') => setStore(page, `store.settings = { sessionLength: 5 }; store.profiles['alice'].a11y = ${JSON.stringify(a11y)}; ${extra}`);
 
   // 1. Toucher plutôt que glisser : chaque jeu de l'échantillon, deux questions, des clics simples seulement
   for (const [id, level] of TAP_GAMES) {
     const game = findGame(id);
-    await profile({ tapOnly: true }, `store.profiles['eva-rose'].grade = '${gradeFor(id, level)}'; store.profiles['eva-rose'].games['${id}'] = { level: ${level} };`);
+    await profile({ tapOnly: true }, `store.profiles['alice'].grade = '${gradeFor(id, level)}'; store.profiles['alice'].games['${id}'] = { level: ${level} };`);
     await openGame(page, game);
     for (let i = 0; i < 2; i++) {
       const zone = await page.waitForSelector('.choices:not(.answered)');
@@ -2865,7 +2865,7 @@ async function a11yChecks() {
   console.log(`✔ toucher plutôt que glisser : ${TAP_GAMES.length} jeux à glisser ou à tracer joués avec des clics simples seulement`);
 
   // 2. Au clavier, sans réglage : le labyrinthe (flèches), écris au doigt et le coloriage magique (Tab, Entrée)
-  await profile({}, "store.profiles['eva-rose'].grade = 'CP'; store.profiles['eva-rose'].games = { labyrinthe: { level: 1 }, ecrire: { level: 3 }, 'coloriage-magique': { level: 1 } };");
+  await profile({}, "store.profiles['alice'].grade = 'CP'; store.profiles['alice'].games = { labyrinthe: { level: 1 }, ecrire: { level: 3 }, 'coloriage-magique': { level: 1 } };");
   await openGame(page, findGame('labyrinthe'));
   let zone = await page.waitForSelector('.choices:not(.answered)');
   let q = await page.evaluate(() => globalThis.__lc.question);
@@ -2898,7 +2898,7 @@ async function a11yChecks() {
   // 3. Sous-titres (avec le texte très grand) : ce que dit Estelle est écrit, sans cacher les réponses
   const captionText = () => page.evaluate(() => (document.querySelector('.caption-band:not([hidden]) .caption-band-text')?.textContent || '').replace(/[  ]/g, ' ').replace(/‑/g, '-'));
   const lastSaid = () => page.evaluate(() => (window.__spoken || []).at(-1) || '');
-  await profile({ captions: true, textSize: 1.3 }, "store.profiles['eva-rose'].grade = 'CP';");
+  await profile({ captions: true, textSize: 1.3 }, "store.profiles['alice'].grade = 'CP';");
   await goProfile(page);
   await page.click('[data-domain="maths"]');
   await page.waitForFunction(() => document.querySelector('.caption-band:not([hidden]) .caption-band-text')?.textContent.includes('Choisis un jeu'), null, { timeout: 5000 })
@@ -2937,7 +2937,7 @@ async function a11yChecks() {
   console.log('✔ sous-titres : phrases des menus, consignes et félicitations écrites ; le bandeau ne cache rien (portrait, paysage, texte très grand)');
 
   // 4. Niveaux d'écoute facultatifs : « Écoute et touche » disparaît, les questions d'écoute sont remplacées
-  await profile({ skipListening: true }, "store.profiles['eva-rose'].grade = 'GS'; store.profiles['eva-rose'].games = { lettres: { level: 1 } };");
+  await profile({ skipListening: true }, "store.profiles['alice'].grade = 'GS'; store.profiles['alice'].games = { lettres: { level: 1 } };");
   await goProfile(page);
   await page.click('[data-domain="anglais"]');
   if (await page.locator('[data-game="ecoute"]').count()) fail('niveaux d’écoute facultatifs : « Écoute et touche » est encore proposé');
@@ -2983,12 +2983,12 @@ async function demoChecks() {
   await page.goto(BASE);
   await page.waitForSelector('.welcome');
   const profile = (a11y, games = '{}') => setStore(page, `store.settings = { sessionLength: 5 };
-    const kid = store.profiles['eva-rose']; kid.grade = 'CP'; kid.a11y = ${JSON.stringify(a11y)}; kid.games = ${games}; kid.demos = [];`);
+    const kid = store.profiles['alice']; kid.grade = 'CP'; kid.a11y = ${JSON.stringify(a11y)}; kid.games = ${games}; kid.demos = [];`);
   const demoShown = (timeout = 2500) => page.waitForSelector('.demo-layer', { timeout }).then(() => true).catch(() => false);
   const demoGone = (timeout = 5000) => page.waitForSelector('.demo-layer', { state: 'detached', timeout }).then(() => true).catch(() => false);
   const handAt = () => page.$eval('.demo-hand', (el) => el.style.transform).catch(() => null);
   const drawn = () => page.evaluate(() => window.__demo.join(' '));
-  const seen = () => page.evaluate((key) => JSON.parse(localStorage.getItem(key)).profiles['eva-rose'].demos || [], STORAGE_KEY);
+  const seen = () => page.evaluate((key) => JSON.parse(localStorage.getItem(key)).profiles['alice'].demos || [], STORAGE_KEY);
 
   // 1. Premier lancement du labyrinthe : la main glisse sur le chemin, puis s'en va d'elle-même
   await profile({}, '{ labyrinthe: { level: 1 } }');
@@ -3143,10 +3143,10 @@ async function checkFiches() {
   await page.goto(BASE);
   await page.waitForSelector('.welcome');
   // au CE1 (au CP, « Quelle heure est-il ? » n'a que l'heure pile, son 1er niveau)
-  await setStore(page, "store.profiles['eva-rose'].grade = 'CE1'; store.profiles['eva-rose'].games = { heure: { level: 2 } }; store.profiles.matteo = store.profiles.matteo || { grade: 'MS', games: {} };");
+  await setStore(page, "store.profiles['alice'].grade = 'CE1'; store.profiles['alice'].games = { heure: { level: 2 } }; store.profiles.lucas = store.profiles.lucas || { grade: 'MS', games: {} };");
   await openParents(page);
-  // depuis le Suivi d'Eva-Rose
-  await page.click('[data-child="eva-rose"]');
+  // depuis le Suivi d'Alice
+  await page.click('[data-child="alice"]');
   await page.click('[data-fiches="suivi"]');
   await fichesReady(page);
   if ((await page.getAttribute('main.screen', 'data-title')) !== 'Fiches à imprimer') fail('fiches : titre de l’écran');
@@ -3167,7 +3167,7 @@ async function checkFiches() {
   if (await page.locator('.fiche-domain[open]').count()) fail('fiches : une rubrique est ouverte à l’ouverture');
   if (sheet.exercises < 6 || sheet.exercises > 12) fail(`fiches : ${sheet.exercises} exercices au lieu de 6 à 12`);
   if (sheet.answers !== sheet.exercises) fail(`fiches : ${sheet.answers} corrigés pour ${sheet.exercises} exercices`);
-  if (sheet.name !== 'Eva-Rose') fail(`fiches : prénom « ${sheet.name} » au lieu d’Eva-Rose`);
+  if (sheet.name !== 'Alice') fail(`fiches : prénom « ${sheet.name} » au lieu d’Alice`);
   if (!/Date : \S+ \d+ \S+ \d{4}/.test(sheet.date)) fail(`fiches : date absente (${sheet.date})`);
   if (!(sheet.consigne || '').replace('Consigne :', '').trim()) fail('fiches : consigne vide');
   if (!(sheet.scale > 0.3 && sheet.scale < 0.6)) fail(`fiches : l’aperçu n’est pas réduit à la largeur de l’écran (${sheet.scale})`);
@@ -3176,7 +3176,7 @@ async function checkFiches() {
   await pickOnlyFiche(page, 'heure');
   await page.waitForFunction(() => document.querySelector('.fiche-exercices .ex-stage .stage-clock'));
   sheet = await info();
-  const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)).profiles['eva-rose'].games.heure.level, STORAGE_KEY);
+  const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)).profiles['alice'].games.heure.level, STORAGE_KEY);
   if (sheet.picks.join() !== 'heure') fail(`fiches : jeux cochés ${sheet.picks.join()} au lieu de heure`);
   if (sheet.level !== String(saved)) fail(`fiches : niveau ${sheet.level} proposé au lieu du niveau de l’enfant (${saved})`);
   // « Autres exercices » : un nouveau tirage
@@ -3188,7 +3188,7 @@ async function checkFiches() {
   await page.click('[data-fiche-print]');
   const printed = await page.evaluate(() => [window.__printed, window.__printTitle]);
   if (printed[0] !== 1) fail('fiches : « Imprimer » n’ouvre pas l’impression');
-  if (!/^Eva-Rose – fiches du \d+ \S+ \d{4}$/.test(printed[1] || '')) fail(`fiches : nom du PDF « ${printed[1]} »`);
+  if (!/^Alice – fiches du \d+ \S+ \d{4}$/.test(printed[1] || '')) fail(`fiches : nom du PDF « ${printed[1]} »`);
   await checkPrintedFiche(page, 'heure');
   // plusieurs jeux : une feuille d'exercices par jeu, dans l'ordre de la liste, puis les corrigés
   // à la suite, sur aussi peu de pages que possible (des petits et des grands corrigés)
@@ -3237,10 +3237,10 @@ async function checkFiches() {
   // une forme d'exercice par jeu, à l'impression (classe où le jeu est au programme)
   const kinds = [];
   for (const [gameId, grade] of FICHE_SAMPLE) {
-    await setStore(page, `store.profiles['eva-rose'].grade = '${grade}';`);
+    await setStore(page, `store.profiles['alice'].grade = '${grade}';`);
     await page.goto(BASE);
     await openParents(page);
-    await page.click('[data-child="eva-rose"]');
+    await page.click('[data-child="alice"]');
     await page.click('[data-fiches="suivi"]');
     await fichesReady(page);
     await pickOnlyFiche(page, gameId);
@@ -3262,8 +3262,8 @@ async function checkFiches() {
   await fichesReady(page);
   await checkLayout(page, 'fiches à imprimer (667×375)', { reachable: false });
   if ((await page.locator('[data-fiche-child]').count()) !== 2) fail('fiches : le choix de l’enfant manque');
-  await page.click('[data-fiche-child="matteo"]');
-  await page.waitForFunction(() => document.querySelector('.fiche-name')?.textContent === 'Matteo');
+  await page.click('[data-fiche-child="lucas"]');
+  await page.waitForFunction(() => document.querySelector('.fiche-name')?.textContent === 'Lucas');
   await context.close();
   console.log(`✔ fiches à imprimer : aperçu, niveau de l’enfant, nouveau tirage, impression ; ${FICHE_SAMPLE.length + 1} fiches A4 de 2 pages (${[...new Set(kinds)].join(', ')}) ; ${several.length} jeux en un document (${corrigePages} page${corrigePages > 1 ? 's' : ''} de corrigés)`);
 }
@@ -3479,7 +3479,7 @@ async function checkDevice(device, repeat, deviceIndex) {
   await page.goto(BASE);
   await page.waitForSelector('.welcome');
   await checkLayout(page, tag('bienvenue'), { reachable: false });
-  await setStore(page, "store.profiles['eva-rose'].grade = 'CP';");
+  await setStore(page, "store.profiles['alice'].grade = 'CP';");
 
   // écrans fixes
   const screens = !ONLY || ONLY.includes('ecrans');
@@ -3487,7 +3487,7 @@ async function checkDevice(device, repeat, deviceIndex) {
   await goProfiles(page);
   await checkLayout(page, tag('Qui joue ?'));
   // les accueils et les rubriques de chaque classe : petite section et CE2, puis MS et CP (gardés pour la suite)
-  for (const [id, grade] of [['matteo', 'PS'], ['eva-rose', 'CE2'], ['matteo', 'MS'], ['eva-rose', 'CP']]) {
+  for (const [id, grade] of [['lucas', 'PS'], ['alice', 'CE2'], ['lucas', 'MS'], ['alice', 'CP']]) {
     await setStore(page, `store.profiles['${id}'] = store.profiles['${id}'] || {}; store.profiles['${id}'].grade = '${grade}';`);
     await goProfile(page, id);
     await checkLayout(page, tag(`accueil ${id} ${grade}`));
@@ -3498,24 +3498,24 @@ async function checkDevice(device, repeat, deviceIndex) {
       await page.click('.top-bar .icon-btn');
     }
   }
-  // accueil avec des jeux conseillés : un seul (Matteo), puis trois aux titres longs (Eva-Rose)
-  await setStore(page, "store.profiles.matteo.featured = ['coloriage-magique'];");
-  await goProfile(page, 'matteo');
-  await checkLayout(page, tag('accueil conseillé matteo'));
-  await setStore(page, "store.profiles['eva-rose'].featured = ['relie-calculs', 'petits-textes', 'chemin-nombres'];");
-  await goProfile(page, 'eva-rose');
-  await checkLayout(page, tag('accueil conseillé eva-rose'));
+  // accueil avec des jeux conseillés : un seul (Lucas), puis trois aux titres longs (Alice)
+  await setStore(page, "store.profiles.lucas.featured = ['coloriage-magique'];");
+  await goProfile(page, 'lucas');
+  await checkLayout(page, tag('accueil conseillé lucas'));
+  await setStore(page, "store.profiles['alice'].featured = ['relie-calculs', 'petits-textes', 'chemin-nombres'];");
+  await goProfile(page, 'alice');
+  await checkLayout(page, tag('accueil conseillé alice'));
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/devices/${device.width}x${device.height}-accueil-conseille.png` });
-  await setStore(page, "store.profiles.matteo.featured = []; store.profiles['eva-rose'].featured = [];");
+  await setStore(page, "store.profiles.lucas.featured = []; store.profiles['alice'].featured = [];");
   // jouer à deux : le choix des deux joueurs
-  await pickDuo(page, ['eva-rose', 'matteo']);
+  await pickDuo(page, ['alice', 'lucas']);
   await checkLayout(page, tag('choix du duo'));
   // jouer à six : le choix des joueurs (« C'est parti ! » dans l'écran), puis la première question.
-  // A11Y : cette question est tirée au hasard parmi les jeux d'Eva-Rose ; elle l'est dans l'échantillon
+  // A11Y : cette question est tirée au hasard parmi les jeux d'Alice ; elle l'est dans l'échantillon
   // vérifié avec ce profil (A11Y_SAMPLE), pour que le test ne dépende pas du tirage
-  if (A11Y) await setStore(page, `store.profiles['eva-rose'].hiddenGames = ${JSON.stringify(GAMES.filter((g) => !A11Y_SAMPLE.includes(g.id)).map((g) => g.id))};`);
+  if (A11Y) await setStore(page, `store.profiles['alice'].hiddenGames = ${JSON.stringify(GAMES.filter((g) => !A11Y_SAMPLE.includes(g.id)).map((g) => g.id))};`);
   await addKids(page, MORE_KIDS);
-  await pickDuo(page, ['eva-rose', 'matteo', ...MORE_IDS]);
+  await pickDuo(page, ['alice', 'lucas', ...MORE_IDS]);
   await checkLayout(page, tag('choix à six'));
   await page.click('.duo-go');
   await page.waitForSelector('.duo-play .choices');
@@ -3523,17 +3523,17 @@ async function checkDevice(device, repeat, deviceIndex) {
   await page.click('.top-bar .icon-btn');
   await page.waitForSelector('.profiles');
   await removeKids(page, MORE_IDS);
-  if (A11Y) await setStore(page, "store.profiles['eva-rose'].hiddenGames = [];");
+  if (A11Y) await setStore(page, "store.profiles['alice'].hiddenGames = [];");
   checked += 2;
   await goProfile(page);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/devices/${device.width}x${device.height}-accueil.png` });
   if (A11Y?.noTimer) {
     // défi chrono joué « sans chrono » (A11Y=noTimer) : pas de chronomètre affiché
-    await setStore(page, `store.profiles['eva-rose'].grade = '${gradeFor('tables-chrono')}';`);
+    await setStore(page, `store.profiles['alice'].grade = '${gradeFor('tables-chrono')}';`);
     await openGame(page, findGame('tables-chrono'));
     await page.waitForSelector('.choices');
     if (await page.locator('.chrono-clock').count()) layoutProblems.push(tag('sans chrono : le chronomètre est affiché'));
-    await setStore(page, "store.profiles['eva-rose'].grade = 'CP';");
+    await setStore(page, "store.profiles['alice'].grade = 'CP';");
     await goProfile(page);
   }
   await page.click('[data-domain="maths"]');
@@ -3555,7 +3555,7 @@ async function checkDevice(device, repeat, deviceIndex) {
     const levels = A11Y ? [...new Set([1, Math.ceil(n / 2), n])] : Array.from({ length: n }, (_, i) => i + 1);
     for (const level of levels) {
       const grade = gradeFor(game.id, level);
-      await setStore(page, `store.profiles['eva-rose'].grade = '${grade}'; store.profiles['eva-rose'].games['${game.id}'] = { level: ${level} };`);
+      await setStore(page, `store.profiles['alice'].grade = '${grade}'; store.profiles['alice'].games['${game.id}'] = { level: ${level} };`);
       // un jeu qui alterne deux formes de questions (game.formats) : chacune est vérifiée
       for (let k = 0; k < (repeat > 1 ? STRESS[game.id] || repeat : repeat) * (game.formats || 1); k++) {
         await openGame(page, game, { format: k % (game.formats || 1) });
@@ -3583,7 +3583,7 @@ async function checkDevice(device, repeat, deviceIndex) {
   for (const [k, outil] of OUTILS.entries()) {
     if (ONLY ? !ONLY.includes(outil.id) && !ONLY.includes('outils') : !mine(k + deviceIndex)) continue;
     for (const grade of [...new Set([outil.classes[0], outil.classes.at(-1)])]) {
-      await setStore(page, `store.profiles['eva-rose'].grade = '${grade}';`);
+      await setStore(page, `store.profiles['alice'].grade = '${grade}';`);
       await goProfile(page);
       await page.click('[data-domain="outils"]');
       await page.click(`[data-outil="${outil.id}"]`);
@@ -3600,14 +3600,14 @@ async function checkDevice(device, repeat, deviceIndex) {
       }
     }
   }
-  await setStore(page, "store.profiles['eva-rose'].grade = 'CP';");
+  await setStore(page, "store.profiles['alice'].grade = 'CP';");
   if ((ONLY && !screens) || !mine(deviceIndex)) {
     if (ONLY?.includes('histoires')) checked += await checkVoicesLayout(page, tag);
     await ctx.close();
     return checked;
   }
   // calcul : un palier sur trois, les 4 formes d'exercice (pas avec ONLY=ecrans)
-  await setStore(page, "store.profiles['eva-rose'].grade = 'CP';");
+  await setStore(page, "store.profiles['alice'].grade = 'CP';");
   for (const palier of ONLY ? [] : CALC_PALIERS.filter((_, i) => i % 3 === 2)) {
     for (let format = 0; format < 4; format++) {
       await openGame(page, findGame('calcul'), { palier: palier.id, format });
@@ -3636,7 +3636,7 @@ async function checkDevice(device, repeat, deviceIndex) {
   await checkLayout(page, tag('espace parents'), { reachable: false });
   await page.click('[data-tab="enfants"]');
   await checkLayout(page, tag('enfants'), { reachable: false });
-  await page.click('[data-edit="eva-rose"]');
+  await page.click('[data-edit="alice"]');
   // toutes les sections dépliées, et leurs volets
   for (const id of ['temps', 'a11y', 'sons', 'jeux', 'donnees']) await openFold(page, id);
   await page.click('.a11y-details > summary');
@@ -3693,7 +3693,7 @@ async function checkOutilsNavigateur(device) {
   await page.waitForSelector('.welcome');
   for (const outil of OUTILS.filter((o) => !ONLY || ONLY.includes(o.id) || ONLY.includes('outils'))) {
     for (const grade of [...new Set([outil.classes[0], outil.classes.at(-1)])]) {
-      await setStore(page, `store.profiles['eva-rose'].grade = '${grade}';`);
+      await setStore(page, `store.profiles['alice'].grade = '${grade}';`);
       await goProfile(page);
       await page.click('[data-domain="outils"]');
       await page.click(`[data-outil="${outil.id}"]`);

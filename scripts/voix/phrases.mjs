@@ -102,7 +102,7 @@ export function outilsUtterances(tirages = SEEDS, decalage = 0) {
 
 // 1. ce que l'enfant entend
 const LOG = `${HERE}parole-e2e.json`;
-const SCENARIO_NAMES = ['Eva-Rose', 'Éva-Rose', 'Matteo', 'Lou', 'Zoé', 'Paris Saint-Germain Féminines'];
+const SCENARIO_NAMES = ['Alice', 'Lucas', 'Lou', 'Zoé', 'Paris Saint-Germain Féminines'];
 // phrases fixes toujours enregistrées (dont celle du bouton d'essai des Réglages, vérifiée par le test)
 const TOUJOURS = ['Bravo ! Tu as trouvé la bonne réponse.', 'Essaie encore !', 'Bravo !', 'Choisis un jeu !', 'Choisis ton niveau !',
   // fin de partie au dernier niveau (main.js, finishSession)

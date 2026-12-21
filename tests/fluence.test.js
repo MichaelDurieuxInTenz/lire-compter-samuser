@@ -67,7 +67,7 @@ test('fluence : les mots d’un texte (la ponctuation reste accrochée au mot d�
   const lengths = {};
   for (const t of TEXTES_FLUENCE) {
     (lengths[t.level] ||= []).push(fluenceTokens(t.text).length);
-    assert.doesNotMatch(t.text, /Eva|Matteo|Mattéo/u);
+    assert.doesNotMatch(t.text, /Alice|Lucas/u);
     assert.ok(t.title && t.id);
   }
   assert.deepEqual(Object.keys(lengths), ['7', '8', '9']);

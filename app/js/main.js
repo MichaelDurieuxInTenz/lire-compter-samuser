@@ -171,7 +171,7 @@ function seasonDecor() {
 
 /**
  * Typographie française : espace insécable avant ? ! : ; et trait d'union insécable
- * (« Eva-Rose » ne se coupe jamais en fin de ligne, « sera-t-il » non plus : la lettre qui
+ * (« Zoé-Lou » ne se coupe jamais en fin de ligne, « sera-t-il » non plus : la lettre qui
  * suit le trait d'union n'est pas consommée, pour traiter aussi le trait d'union suivant).
  */
 function frenchSpacing(text) {
@@ -686,7 +686,7 @@ function chooseProfile(id) {
 const PARTY_NUMBERS = ['deux', 'trois', 'quatre', 'cinq', 'six'];
 /** « Jouer à deux », « Jouer à trois »… selon le nombre de joueurs de la partie. */
 const partyName = (n) => `Jouer à ${PARTY_NUMBERS[n - 2]}`;
-/** « Eva-Rose, Matteo et Lou ». */
+/** « Alice, Lucas et Lou ». */
 const andList = (items) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} et ${items.at(-1)}` : items[0] || '');
 
 /** Sur « Qui joue ? », dès qu'il y a deux enfants : une partie où chacun joue à son tour. */
@@ -1384,7 +1384,6 @@ function nextQuestion(session) {
     swap: swapZone, memory: memoryZone, colorby: colorbyZone, dots: dotsZone, trace: traceZone, setclock: setClockZone,
     picross: picrossZone,
     map: mapZone, numberline: numberLineZone, shade: shadeZone,
-    map: mapZone,
     share: shareZone,
     column: columnZone,
     body: bodyZone,
@@ -1448,7 +1447,7 @@ function nextQuestion(session) {
   // histoire en karaoké : la voix d'un parent (si l'histoire est enregistrée) ou la voix de
   // synthèse lit l'histoire pendant que le texte s'allume, puis la question est posée
   const readAlong = (before = []) => (q.karaoke ? readStory(stage, guide, q, before) : null);
-  const turn = session.duo ? [`À toi, ${guide.spoken} !`] : []; // à deux : « À toi, Matteo ! »
+  const turn = session.duo ? [`À toi, ${guide.spoken} !`] : []; // à deux : « À toi, Lucas ! »
   if (q.karaoke) readAlong(turn);
   else say(guide, [...turn, ...[brief ? (q.short.speak ?? q.short.text) : q.instruction].flat()]);
 }
@@ -1654,7 +1653,7 @@ async function readStory(stageEl, guide, q, before = []) {
   if (run !== storyRun || !stageEl.isConnected) return undefined; // une autre lecture a commencé, ou l'écran a changé
   let intro = before;
   if (saved) {
-    // à deux : « À toi, Matteo ! » avant l'histoire enregistrée (speak et non say, qui arrêterait cette lecture)
+    // à deux : « À toi, Lucas ! » avant l'histoire enregistrée (speak et non say, qui arrêterait cette lecture)
     if (intro.length) {
       await speak(intro, guide?.voice);
       intro = [];
@@ -6361,6 +6360,9 @@ function restoreButton(status) {
     status.textContent = 'Restauration…';
     await importerEnregistrements(recordings, backup.enregistrements);
     backup.store.active = null; // on repart de « Qui joue ? »
+    // le code parental n'est jamais dans une sauvegarde : celui de l'appareil est gardé
+    const { parentCode, parentCodeDate } = store.settings;
+    if (parentCode) Object.assign(backup.store.settings, { parentCode, parentCodeDate });
     backup.store.settings.lastBackup = backup.date || new Date().toISOString();
     if (!saveStore(backup.store)) {
       status.textContent = 'La sauvegarde n’a pas pu être enregistrée sur cet appareil. Libérez de la place, puis réessayez.';

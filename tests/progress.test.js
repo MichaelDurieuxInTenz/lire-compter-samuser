@@ -92,13 +92,13 @@ test('données : aucun profil au premier lancement, chaque famille crée les sie
   assert.deepEqual(store.profiles, {});
   assert.deepEqual(store.order, []);
   assert.equal(store.active, null);
-  assert.equal(addChild(store, { name: '  Éva-Rose ', look: 'fille', grade: 'CP' }), 'eva-rose');
-  assert.equal(addChild(store, { name: 'Eva Rose', look: 'garcon', grade: 'XX' }), 'eva-rose-2');
+  assert.equal(addChild(store, { name: '  Élise-Lou ', look: 'fille', grade: 'CP' }), 'elise-lou');
+  assert.equal(addChild(store, { name: 'Elise Lou', look: 'garcon', grade: 'XX' }), 'elise-lou-2');
   assert.equal(addChild(store, { name: '   ' }), null);
-  assert.deepEqual(store.order, ['eva-rose', 'eva-rose-2']);
-  assert.equal(store.profiles['eva-rose'].name, 'Éva-Rose');
-  assert.equal(store.profiles['eva-rose-2'].look, 'garcon');
-  assert.equal(store.profiles['eva-rose-2'].grade, 'CP');
+  assert.deepEqual(store.order, ['elise-lou', 'elise-lou-2']);
+  assert.equal(store.profiles['elise-lou'].name, 'Élise-Lou');
+  assert.equal(store.profiles['elise-lou-2'].look, 'garcon');
+  assert.equal(store.profiles['elise-lou-2'].grade, 'CP');
   assert.equal(slugify('Zoé  Lou'), 'zoe-lou');
   assert.equal(slugify('👶'), 'enfant');
   for (let i = 0; i < 10; i++) addChild(store, { name: `Enfant ${i}` });
@@ -107,42 +107,41 @@ test('données : aucun profil au premier lancement, chaque famille crée les sie
   // les prénoms longs ou les surnoms restent entiers
   assert.equal(cleanName('Paris Saint-Germain'), 'Paris Saint-Germain');
   assert.equal(cleanName(' Paris  Saint-Germain Féminines '), 'Paris Saint-Germain Féminines');
-  store.active = 'eva-rose';
-  removeChild(store, 'eva-rose');
+  store.active = 'elise-lou';
+  removeChild(store, 'elise-lou');
   assert.equal(store.active, null);
-  assert.ok(!store.profiles['eva-rose'] && !store.order.includes('eva-rose'));
+  assert.ok(!store.profiles['elise-lou'] && !store.order.includes('elise-lou'));
 });
 
 test('données : sauvegarde puis relecture, progression séparée par enfant', () => {
   const storage = fakeStorage();
   const store = defaultStore();
-  addChild(store, { name: 'Eva-Rose', look: 'fille', grade: 'CP' });
-  addChild(store, { name: 'Matteo', look: 'garcon', grade: 'MS' });
-  store.active = 'matteo';
-  store.profiles.matteo.stars = 12;
-  store.profiles['eva-rose'].games.compter = { level: 4, streak: 1, recent: [true], sessions: 3 };
-  logSession(store.profiles.matteo, { at: '2026-10-01T10:00:00Z', game: 'compter', correct: 8, total: 10, stars: 2, seconds: 120 });
+  addChild(store, { name: 'Alice', look: 'fille', grade: 'CP' });
+  addChild(store, { name: 'Lucas', look: 'garcon', grade: 'MS' });
+  store.active = 'lucas';
+  store.profiles.lucas.stars = 12;
+  store.profiles['alice'].games.compter = { level: 4, streak: 1, recent: [true], sessions: 3 };
+  logSession(store.profiles.lucas, { at: '2026-10-01T10:00:00Z', game: 'compter', correct: 8, total: 10, stars: 2, seconds: 120 });
   assert.ok(saveStore(store, storage));
   const loaded = loadStore(storage);
-  assert.equal(loaded.active, 'matteo');
-  assert.deepEqual(loaded.order, ['eva-rose', 'matteo']);
-  assert.equal(loaded.profiles.matteo.name, 'Matteo');
-  assert.equal(loaded.profiles.matteo.stars, 12);
-  assert.equal(loaded.profiles.matteo.history.length, 1);
-  assert.equal(gameStats(loaded.profiles['eva-rose'], 'compter').level, 4);
-  assert.equal(gameStats(loaded.profiles.matteo, 'compter').level, 1);
-  assert.equal(gameStats(loaded.profiles.matteo, 'calcul', 4).level, 4);
+  assert.equal(loaded.active, 'lucas');
+  assert.deepEqual(loaded.order, ['alice', 'lucas']);
+  assert.equal(loaded.profiles.lucas.name, 'Lucas');
+  assert.equal(loaded.profiles.lucas.stars, 12);
+  assert.equal(loaded.profiles.lucas.history.length, 1);
+  assert.equal(gameStats(loaded.profiles['alice'], 'compter').level, 4);
+  assert.equal(gameStats(loaded.profiles.lucas, 'compter').level, 1);
+  assert.equal(gameStats(loaded.profiles.lucas, 'calcul', 4).level, 4);
 });
 
-test('données : les profils Eva-Rose et Matteo d’avant la version 1.3 sont retrouvés', () => {
-  const old = { active: 'eva-rose', profiles: { 'eva-rose': { grade: 'CE1', stars: 40 }, matteo: { grade: 'GS', stars: 3 }, fantome: { stars: 2 } } };
+test('données : les profils d’avant la version 1.3 sont retrouvés', () => {
+  const old = { active: 'alice', profiles: { 'alice': { grade: 'CE1', stars: 40 }, lucas: { grade: 'GS', stars: 3 }, fantome: { stars: 2 } } };
   const loaded = loadStore(fakeStorage({ [STORAGE_KEY]: JSON.stringify(old) }));
-  assert.deepEqual(loaded.order, ['eva-rose', 'matteo']);
-  assert.equal(loaded.active, 'eva-rose');
-  assert.deepEqual([loaded.profiles['eva-rose'].name, loaded.profiles['eva-rose'].look, loaded.profiles['eva-rose'].stars], ['Eva-Rose', 'fille', 40]);
-  assert.deepEqual([loaded.profiles.matteo.name, loaded.profiles.matteo.look, loaded.profiles.matteo.grade], ['Matteo', 'garcon', 'GS']);
-  assert.equal(loaded.profiles.matteo.spoken, 'Mattéo');
-  assert.ok(!loaded.profiles.fantome, 'un profil sans prénom est ignoré');
+  assert.deepEqual(loaded.order, ['alice', 'lucas']);
+  assert.equal(loaded.active, 'alice');
+  assert.deepEqual([loaded.profiles['alice'].name, loaded.profiles['alice'].look, loaded.profiles['alice'].stars], ['Alice', 'fille', 40]);
+  assert.deepEqual([loaded.profiles.lucas.name, loaded.profiles.lucas.grade], ['Lucas', 'GS']);
+  assert.ok(!loaded.profiles.fantome, 'un profil sans prénom ni classe est ignoré');
 });
 
 test('données : abîmées ou stockage indisponible → valeurs par défaut', () => {
@@ -153,30 +152,30 @@ test('données : abîmées ou stockage indisponible → valeurs par défaut', ()
 });
 
 test('données : classe inconnue ou profil incomplet → complété avec les valeurs par défaut', () => {
-  const storage = fakeStorage({ [STORAGE_KEY]: JSON.stringify({ active: 'inconnu', settings: { voice: false }, profiles: { matteo: { grade: 'CM2', stars: 3 } } }) });
+  const storage = fakeStorage({ [STORAGE_KEY]: JSON.stringify({ active: 'inconnu', settings: { voice: false }, profiles: { lucas: { grade: 'CM2', stars: 3 } } }) });
   const loaded = loadStore(storage);
   assert.equal(loaded.active, null);
   assert.equal(loaded.settings.voice, false);
   assert.equal(loaded.settings.sounds, true);
-  assert.equal(loaded.profiles.matteo.stars, 3);
-  assert.ok(GRADES[loaded.profiles.matteo.grade]);
-  assert.deepEqual(loaded.profiles.matteo.mistakes, []);
+  assert.equal(loaded.profiles.lucas.stars, 3);
+  assert.ok(GRADES[loaded.profiles.lucas.grade]);
+  assert.deepEqual(loaded.profiles.lucas.mistakes, []);
 });
 
 test('données : effacer un enfant ne touche pas l’autre', () => {
   const store = defaultStore();
-  addChild(store, { name: 'Eva-Rose', look: 'fille', grade: 'CP' });
-  addChild(store, { name: 'Matteo', look: 'garcon', grade: 'MS' });
-  store.profiles['eva-rose'].stars = 7;
-  store.profiles.matteo.stars = 9;
-  store.profiles.matteo.grade = 'GS';
-  logMistake(store.profiles.matteo, { game: 'lettres', expected: 'b', given: 'd' });
-  resetChild(store, 'matteo');
-  assert.equal(store.profiles.matteo.stars, 0);
-  assert.equal(store.profiles.matteo.grade, 'GS');
-  assert.equal(store.profiles.matteo.name, 'Matteo');
-  assert.equal(store.profiles.matteo.look, 'garcon');
-  assert.equal(store.profiles['eva-rose'].stars, 7);
+  addChild(store, { name: 'Alice', look: 'fille', grade: 'CP' });
+  addChild(store, { name: 'Lucas', look: 'garcon', grade: 'MS' });
+  store.profiles['alice'].stars = 7;
+  store.profiles.lucas.stars = 9;
+  store.profiles.lucas.grade = 'GS';
+  logMistake(store.profiles.lucas, { game: 'lettres', expected: 'b', given: 'd' });
+  resetChild(store, 'lucas');
+  assert.equal(store.profiles.lucas.stars, 0);
+  assert.equal(store.profiles.lucas.grade, 'GS');
+  assert.equal(store.profiles.lucas.name, 'Lucas');
+  assert.equal(store.profiles.lucas.look, 'garcon');
+  assert.equal(store.profiles['alice'].stars, 7);
 });
 
 test('paliers : une étoile de maîtrise par partie réussie à 80 %, maximum 5', () => {

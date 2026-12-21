@@ -84,7 +84,9 @@ export function startServer(port = PORT, root = ROOT, { cacheControl = 'no-cache
       res.writeHead(200, { 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Cache-Control': cacheControl });
       res.end(body);
     } catch {
-      res.writeHead(404).end('Introuvable');
+      // comme Cloudflare Pages : app/404.html, avec un vrai code 404
+      const page = await readFile(join(root, '404.html')).catch(() => 'Introuvable');
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }).end(page);
     }
   });
   return new Promise((resolve) => server.listen(port, () => resolve(server)));

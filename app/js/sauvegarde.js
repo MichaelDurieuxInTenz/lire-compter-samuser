@@ -35,9 +35,16 @@ export function depuisBase64(text) {
   }
 }
 
+/** Les données sans le code parental : il reste sur l'appareil, jamais dans un fichier qu'on envoie. */
+function sansCode(donnees) {
+  if (!donnees?.settings) return donnees;
+  const { parentCode, parentCodeDate, ...settings } = donnees.settings;
+  return { ...donnees, settings };
+}
+
 /** Le contenu du fichier de sauvegarde. `donnees` : ce que storage.js enregistre (storeSnapshot). */
 export function creerSauvegarde(donnees, { version = '', date = new Date(), enregistrements = [] } = {}) {
-  return { app: APP_ID, format: FORMAT, version, date: date.toISOString(), donnees, enregistrements };
+  return { app: APP_ID, format: FORMAT, version, date: date.toISOString(), donnees: sansCode(donnees), enregistrements };
 }
 
 /** « lire-compter-sauvegarde-2026-10-10.json » */
@@ -81,7 +88,7 @@ export function lireSauvegarde(texte) {
     return { ok: false, raison: 'Cette sauvegarde vient d’une version plus récente de l’app : mettez l’app à jour, puis réessayez.' };
   }
   // les données passent par le même nettoyage qu'au lancement de l'app (profils abîmés écartés…)
-  const store = loadStore({ getItem: () => JSON.stringify(data.donnees) });
+  const store = loadStore({ getItem: () => JSON.stringify(sansCode(data.donnees)) });
   if (!store.order.length) return { ok: false, raison: 'Cette sauvegarde ne contient aucun enfant.' };
   const enregistrements = Array.isArray(data.enregistrements) ? data.enregistrements.filter(enregistrementValide) : [];
   return {

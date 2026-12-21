@@ -139,13 +139,13 @@
 
 ### home : 3 phrases
 
-- `prenom` « Bonjour Eva-Rose ! » → Bonjour ▸ Eva-Rose
-- `prenom` « Bonjour Matteo ! » → Bonjour ▸ Matteo
+- `prenom` « Bonjour Alice ! » → Bonjour ▸ Alice
+- `prenom` « Bonjour Lucas ! » → Bonjour ▸ Lucas
 - `prenom` « Bonjour Lou ! » → Bonjour ▸ Lou
 
 ### home has-featured : 1 phrases
 
-- `prenom` « Bonjour Eva-Rose ! » → Bonjour ▸ Eva-Rose
+- `prenom` « Bonjour Alice ! » → Bonjour ▸ Alice
 
 ### levels : 1 phrases
 
@@ -161,11 +161,11 @@
 
 ### pause : 1 phrases
 
-- `virgule` « C’est l’heure de la pause, Eva-Rose ! Tu as bien travaillé. » → C'est l'heure de la pause, ▸ Eva-Rose ▸ Tu as bien travaillé.
+- `virgule` « C’est l’heure de la pause, Alice ! Tu as bien travaillé. » → C'est l'heure de la pause, ▸ Alice ▸ Tu as bien travaillé.
 
 ### play algorithmes : 7 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Super ! »
@@ -200,7 +200,7 @@
 
 ### play bon-mot : 12 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Super ! »
@@ -215,7 +215,7 @@
 
 ### play calcul : 15 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Bravo ! »
@@ -233,7 +233,7 @@
 
 ### play calcul-anglais : 16 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Excellent ! »
@@ -252,7 +252,7 @@
 
 ### play calendrier : 22 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Bien joué ! »
@@ -277,7 +277,7 @@
 
 ### play chemin-lettres : 9 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Excellent ! »
@@ -303,7 +303,7 @@
 
 ### play coloriage-magique : 12 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Bien joué ! »
 - `entier` « Génial ! »
@@ -331,7 +331,7 @@
 
 ### play comparer : 9 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Bien joué ! »
@@ -343,7 +343,7 @@
 
 ### play compte-anglais : 17 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Parfait ! »
@@ -363,7 +363,7 @@
 
 ### play compter : 17 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Super ! »
@@ -383,7 +383,7 @@
 
 ### play contraires-anglais : 18 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Bravo ! »
@@ -404,7 +404,7 @@
 
 ### play couleurs-anglais : 23 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Excellent ! »
@@ -430,7 +430,7 @@
 
 ### play cubes : 12 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Excellent ! »
@@ -445,7 +445,7 @@
 
 ### play defi : 19 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Excellent ! »
 - `entier` « Bravo ! »
 - `entier` « Bien joué ! »
@@ -487,7 +487,7 @@
 
 ### play dizaines : 13 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Excellent ! »
@@ -521,7 +521,7 @@
 
 ### play drapeaux : 13 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Bien joué ! »
@@ -537,10 +537,10 @@
 
 ### play duo-play duo : 36 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
-- `prenom` « Bravo Matteo ! » → Bravo ▸ Matteo
-- `virgule` « À toi, Eva-Rose ! » → À toi, ▸ Eva-Rose
-- `virgule` « À toi, Matteo ! » → À toi, ▸ Matteo
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
+- `prenom` « Bravo Lucas ! » → Bravo ▸ Lucas
+- `virgule` « À toi, Alice ! » → À toi, ▸ Alice
+- `virgule` « À toi, Lucas ! » → À toi, ▸ Lucas
 - `entier` « Excellent ! »
 - `entier` « Bravo ! »
 - `entier` « Super ! »
@@ -589,7 +589,7 @@
 
 ### play ecrire : 13 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Excellent ! »
 - `entier` « Génial ! »
@@ -630,7 +630,7 @@
 
 ### play faire-dix : 11 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Excellent ! »
@@ -658,7 +658,7 @@
 
 ### play genre : 15 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Très bien ! »
@@ -676,7 +676,7 @@
 
 ### play heure : 13 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Super ! »
@@ -692,7 +692,7 @@
 
 ### play histoires : 24 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Super ! »
@@ -719,7 +719,7 @@
 
 ### play homophones : 11 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Parfait ! »
@@ -733,7 +733,7 @@
 
 ### play intrus : 11 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Excellent ! »
@@ -765,7 +765,7 @@
 
 ### play labyrinthe : 11 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Super ! »
 - `entier` « Parfait ! »
@@ -779,7 +779,7 @@
 
 ### play lettres : 11 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Bravo ! »
@@ -793,7 +793,7 @@
 
 ### play lis-anglais : 18 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Bien joué ! »
@@ -814,7 +814,7 @@
 
 ### play memory : 7 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Excellent ! »
 - `entier` « Super ! »
@@ -824,7 +824,7 @@
 
 ### play memory-anglais : 14 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Excellent ! »
 - `entier` « Bien joué ! »
@@ -841,7 +841,7 @@
 
 ### play mesures : 7 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Très bien ! »
@@ -851,7 +851,7 @@
 
 ### play monnaie : 12 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Excellent ! »
@@ -866,7 +866,7 @@
 
 ### play mot-anglais : 20 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Bien joué ! »
@@ -889,7 +889,7 @@
 
 ### play nombres-anglais : 22 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Excellent ! »
@@ -926,7 +926,7 @@
 
 ### play ou-est : 22 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Bien joué ! »
@@ -951,7 +951,7 @@
 
 ### play panier : 17 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Excellent ! »
 - `entier` « Bravo ! »
@@ -1017,7 +1017,7 @@
 
 ### play pays : 14 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Bravo ! »
@@ -1048,7 +1048,7 @@
 
 ### play petits-textes : 17 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Parfait ! »
@@ -1068,7 +1068,7 @@
 
 ### play phrase : 12 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Excellent ! »
@@ -1083,7 +1083,7 @@
 
 ### play phrase-anglais : 14 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Bravo ! »
@@ -1100,7 +1100,7 @@
 
 ### play points : 12 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Excellent ! »
 - `entier` « Très bien ! »
@@ -1115,7 +1115,7 @@
 
 ### play premier-son : 18 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Excellent ! »
@@ -1136,17 +1136,17 @@
 
 ### play problemes : 16 phrases
 
-- `prenom` « Eva-Rose a un bonbon. On lui en donne 4. Combien de bonbons a Eva-Rose maintenant ? » → Eva-Rose ▸ a un bonbon. ▸ On lui en donne 4. ▸ Combien de bonbons a ▸ Eva-Rose ▸ maintenant ?
-- `prenom` « Eva-Rose a 5 bonbons. » → Eva-Rose ▸ a 5 bonbons.
-- `prenom` « Eva-Rose a 4 crayons. On lui en donne 1. Combien de crayons a Eva-Rose maintenant ? » → Eva-Rose ▸ a 4 crayons. ▸ On lui en donne 1. ▸ Combien de crayons a ▸ Eva-Rose ▸ maintenant ?
-- `prenom` « Eva-Rose a 5 crayons. » → Eva-Rose ▸ a 5 crayons.
-- `prenom` « Eva-Rose a un poisson. On lui en donne 1. Combien de poissons a Eva-Rose maintenant ? » → Eva-Rose ▸ a un poisson. ▸ On lui en donne 1. ▸ Combien de poissons a ▸ Eva-Rose ▸ maintenant ?
-- `prenom` « Eva-Rose a 2 poissons. » → Eva-Rose ▸ a 2 poissons.
-- `prenom` « Eva-Rose a 3 bonbons. On lui en donne 2. Combien de bonbons a Eva-Rose maintenant ? » → Eva-Rose ▸ a 3 bonbons. ▸ On lui en donne 2. ▸ Combien de bonbons a ▸ Eva-Rose ▸ maintenant ?
-- `prenom` « Eva-Rose a 2 pommes. On lui en donne 1. Combien de pommes a Eva-Rose maintenant ? » → Eva-Rose ▸ a 2 pommes. ▸ On lui en donne 1. ▸ Combien de pommes a ▸ Eva-Rose ▸ maintenant ?
-- `prenom` « Eva-Rose a 3 pommes. » → Eva-Rose ▸ a 3 pommes.
-- `prenom` « Eva-Rose a 6 petites voitures. On lui en donne 4. Combien de petites voitures a Eva-Rose maintenant ? » → Eva-Rose ▸ a 6 petites voitures. ▸ On lui en donne 4. ▸ Combien de petites voitures a ▸ Eva-Rose ▸ maintenant ?
-- `prenom` « Eva-Rose a un gâteau. On lui en donne 2. Combien de gâteaux a Eva-Rose maintenant ? » → Eva-Rose ▸ a un gâteau. ▸ On lui en donne 2. ▸ Combien de gâteaux a ▸ Eva-Rose ▸ maintenant ?
+- `prenom` « Alice a un bonbon. On lui en donne 4. Combien de bonbons a Alice maintenant ? » → Alice ▸ a un bonbon. ▸ On lui en donne 4. ▸ Combien de bonbons a ▸ Alice ▸ maintenant ?
+- `prenom` « Alice a 5 bonbons. » → Alice ▸ a 5 bonbons.
+- `prenom` « Alice a 4 crayons. On lui en donne 1. Combien de crayons a Alice maintenant ? » → Alice ▸ a 4 crayons. ▸ On lui en donne 1. ▸ Combien de crayons a ▸ Alice ▸ maintenant ?
+- `prenom` « Alice a 5 crayons. » → Alice ▸ a 5 crayons.
+- `prenom` « Alice a un poisson. On lui en donne 1. Combien de poissons a Alice maintenant ? » → Alice ▸ a un poisson. ▸ On lui en donne 1. ▸ Combien de poissons a ▸ Alice ▸ maintenant ?
+- `prenom` « Alice a 2 poissons. » → Alice ▸ a 2 poissons.
+- `prenom` « Alice a 3 bonbons. On lui en donne 2. Combien de bonbons a Alice maintenant ? » → Alice ▸ a 3 bonbons. ▸ On lui en donne 2. ▸ Combien de bonbons a ▸ Alice ▸ maintenant ?
+- `prenom` « Alice a 2 pommes. On lui en donne 1. Combien de pommes a Alice maintenant ? » → Alice ▸ a 2 pommes. ▸ On lui en donne 1. ▸ Combien de pommes a ▸ Alice ▸ maintenant ?
+- `prenom` « Alice a 3 pommes. » → Alice ▸ a 3 pommes.
+- `prenom` « Alice a 6 petites voitures. On lui en donne 4. Combien de petites voitures a Alice maintenant ? » → Alice ▸ a 6 petites voitures. ▸ On lui en donne 4. ▸ Combien de petites voitures a ▸ Alice ▸ maintenant ?
+- `prenom` « Alice a un gâteau. On lui en donne 2. Combien de gâteaux a Alice maintenant ? » → Alice ▸ a un gâteau. ▸ On lui en donne 2. ▸ Combien de gâteaux a ▸ Alice ▸ maintenant ?
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Excellent ! »
@@ -1155,7 +1155,7 @@
 
 ### play puzzle : 8 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Bravo ! »
 - `entier` « Génial ! »
@@ -1178,7 +1178,7 @@
 
 ### play regle-horloge : 18 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Super ! »
 - `entier` « Parfait ! »
@@ -1199,7 +1199,7 @@
 
 ### play relie-anglais : 18 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Parfait ! »
@@ -1220,7 +1220,7 @@
 
 ### play relie-calculs : 9 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Excellent ! »
@@ -1232,7 +1232,7 @@
 
 ### play relier : 8 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Excellent ! »
@@ -1243,7 +1243,7 @@
 
 ### play reproduire : 9 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Excellent ! »
 - `entier` « Bravo ! »
@@ -1255,7 +1255,7 @@
 
 ### play revision : 16 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Excellent ! »
 - `entier` « Parfait ! »
 - `entier` « a »
@@ -1274,7 +1274,7 @@
 
 ### play rimes : 22 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Bien joué ! »
@@ -1317,7 +1317,7 @@
 
 ### play sudoku : 9 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Excellent ! »
 - `entier` « Super ! »
@@ -1329,7 +1329,7 @@
 
 ### play suite : 11 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Excellent ! »
@@ -1343,7 +1343,7 @@
 
 ### play syllabes : 13 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Excellent ! »
@@ -1359,7 +1359,7 @@
 
 ### play syllabes-rythme : 17 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Bien joué ! »
@@ -1379,7 +1379,7 @@
 
 ### play symetrie : 8 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Bravo ! »
 - `entier` « Génial ! »
@@ -1407,7 +1407,7 @@
 
 ### play tables-chrono : 27 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Excellent ! »
@@ -1435,7 +1435,7 @@
 
 ### play tangram : 7 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Parfait ! »
@@ -1445,7 +1445,7 @@
 
 ### play trous : 7 phrases
 
-- `prenom` « Bravo Eva-Rose ! » → Bravo ▸ Eva-Rose
+- `prenom` « Bravo Alice ! » → Bravo ▸ Alice
 - `entier` « Oui, c’est ça ! »
 - `entier` « Essaie encore ! »
 - `entier` « Bravo ! »
@@ -1470,13 +1470,13 @@
 
 ### profiles duo-pick : 2 phrases
 
-- `prenom` « Matteo a assez joué aujourd’hui. C’est l’heure de la pause ! » → Matteo ▸ a assez joué aujourd'hui. ▸ C'est l'heure de la pause !
+- `prenom` « Lucas a assez joué aujourd’hui. C’est l’heure de la pause ! » → Lucas ▸ a assez joué aujourd'hui. ▸ C'est l'heure de la pause !
 - `entier` « Qui joue ensemble ? Touchez deux portraits. »
 
 ### results : 31 phrases
 
-- `prenom` « Très bien Eva-Rose ! 2 étoiles ! » → Très bien ▸ Eva-Rose ▸ 2 étoiles !
-- `prenom` « Bravo Eva-Rose ! 3 étoiles ! » → Bravo ▸ Eva-Rose ▸ 3 étoiles !
+- `prenom` « Très bien Alice ! 2 étoiles ! » → Très bien ▸ Alice ▸ 2 étoiles !
+- `prenom` « Bravo Alice ! 3 étoiles ! » → Bravo ▸ Alice ▸ 3 étoiles !
 - `entier` « Ton temps : 8 secondes. »
 - `entier` « Nouvel autocollant : le chien ! »
 - `entier` « Nouvel autocollant : le chat ! »
@@ -1503,6 +1503,6 @@
 
 ### results duo-end : 2 phrases
 
-- `virgule` « Eva-Rose : 5 bonnes réponses, Matteo : 5. » → Eva-Rose ▸ 5 bonnes réponses, ▸ Matteo ▸ 5.
+- `virgule` « Alice : 5 bonnes réponses, Lucas : 5. » → Alice ▸ 5 bonnes réponses, ▸ Lucas ▸ 5.
 - `entier` « Bravo l’équipe ! »
 

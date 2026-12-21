@@ -5,7 +5,7 @@ import { join, relative } from 'node:path';
 
 const APP = new URL('../app/', import.meta.url).pathname;
 // _headers : les en-têtes de sécurité, lus par Cloudflare Pages (ce n'est pas un fichier de l'app)
-const NOT_CACHED = new Set(['sw.js', '_headers', 'fonts/OFL.txt', 'fonts/TWEMOJI.txt']);
+const NOT_CACHED = new Set(['sw.js', '_headers', 'robots.txt', '404.html', 'fonts/OFL.txt', 'fonts/TWEMOJI.txt']);
 
 function listFiles(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -80,9 +80,35 @@ test('en-têtes de sécurité (app/_headers, Cloudflare Pages) : pas dans le cad
     assert.match(h['Permissions-Policy'], /(^|, )microphone=\(self\)/, `${path} : le micro sert aux histoires enregistrées`);
     assert.match(h['Permissions-Policy'], /camera=\(\)/, path);
     assert.match(h['Strict-Transport-Security'], /max-age=\d{7,}/, path);
+    assert.match(h['X-Robots-Tag'], /noindex/, path);
+    assert.equal(h['Cross-Origin-Resource-Policy'], 'same-origin', path);
   }
   // la CSP de la page reste dans index.html (scripts du site seulement, sans script en ligne)
   const html = readFileSync(join(APP, 'index.html'), 'utf8');
   assert.match(html, /http-equiv="Content-Security-Policy" content="default-src 'self';/);
   assert.doesNotMatch(html, /script-src[^;"]*'unsafe-(inline|eval)'/);
+});
+
+test('robots : ni référencé, ni parcouru ; une adresse inexistante répond 404', async () => {
+  const html = readFileSync(join(APP, 'index.html'), 'utf8');
+  assert.match(html, /<meta name="robots" content="noindex/);
+  const robots = readFileSync(join(APP, 'robots.txt'), 'utf8');
+  assert.match(robots, /User-agent: \*\nDisallow: \/\n/);
+  // un moteur de recherche bloqué ici ne lirait pas « noindex » et pourrait garder l'adresse
+  assert.match(robots, /User-agent: Googlebot[\s\S]*?\nAllow: \/\n/);
+  const { startServer } = await import('../scripts/serve.mjs');
+  const server = await startServer(0);
+  try {
+    const base = `http://localhost:${server.address().port}`;
+    const missing = await fetch(`${base}/js/nexiste-pas.js`);
+    assert.equal(missing.status, 404);
+    assert.match(await missing.text(), /Cette page n’existe pas/);
+    assert.equal((await fetch(`${base}/robots.txt`)).status, 200);
+  } finally {
+    server.close();
+  }
+});
+
+test('confidentialité : le code publié ne contient aucun prénom d’enfant de la famille (profils d’avant la 1.3)', () => {
+  assert.doesNotMatch(readFileSync(join(APP, 'js/storage.js'), 'utf8'), /LEGACY/);
 });

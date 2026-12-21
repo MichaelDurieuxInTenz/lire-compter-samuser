@@ -1,6 +1,6 @@
 # Lire, compter et s’amuser !
 
-Web app iPhone et iPad (PWA) de jeux éducatifs, conçue pour Eva-Rose (CP/CE1) et Matteo (MS/GS) et partageable :
+Web app iPhone et iPad (PWA) de jeux éducatifs, de la petite section au CM2, à partager entre familles :
 chaque famille crée ses profils au premier lancement (prénom, personnage, classe, photo), stockés sur l'appareil.
 Aucun prénom en dur dans les jeux : utiliser le prénom du profil (`me().name`, 4e argument de `generate`).
 Interface et commentaires en français.

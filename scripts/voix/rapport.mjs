@@ -18,7 +18,7 @@ const HERE = new URL('.', import.meta.url).pathname;
 const clips = JSON.parse(readFileSync(`${HERE}../../app/voix/manifest.json`, 'utf8')).clips;
 const available = (key) => Object.hasOwn(clips, key);
 const LEVELS = ['entier', 'virgule', 'prenom', 'court', 'mot', 'absent'];
-const SCENARIO_NAMES = ['Eva-Rose', 'Éva-Rose', 'Matteo', 'Lou', 'Zoé', 'Paris Saint-Germain Féminines'];
+const SCENARIO_NAMES = ['Alice', 'Lucas', 'Lou', 'Zoé', 'Paris Saint-Germain Féminines'];
 
 const plan = (u, names) => planLecture(u.text, available, { lang: u.lang, rate: u.rate, names });
 const show = (steps) => (steps ? steps.map((s) => s.text).join(' ▸ ') : '—');

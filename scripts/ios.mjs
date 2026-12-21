@@ -66,12 +66,12 @@ function classePour(id, niveau) {
   return 'CP';
 }
 
-/** Les données de l'app : deux enfants, Eva-Rose dans la classe voulue, son jeu au niveau voulu. */
+/** Les données de l'app : deux enfants, Alice dans la classe voulue, son jeu au niveau voulu. */
 function magasin(classe = 'CP', jeu = null, niveau = 1) {
   const store = defaultStore();
-  addChild(store, { name: 'Eva-Rose', look: 'fille', grade: classe });
-  addChild(store, { name: 'Matteo', look: 'garcon', grade: 'MS' });
-  if (jeu && typeof niveau === 'number') store.profiles['eva-rose'].games[jeu] = { level: niveau };
+  addChild(store, { name: 'Alice', look: 'fille', grade: classe });
+  addChild(store, { name: 'Lucas', look: 'garcon', grade: 'MS' });
+  if (jeu && typeof niveau === 'number') store.profiles['alice'].games[jeu] = { level: niveau };
   store.settings.installHintUntil = Date.now() + 365 * 24 * 3600 * 1000; // pas d'invitation à installer
   return JSON.stringify(storeSnapshot(store));
 }
@@ -456,14 +456,14 @@ async function main() {
     console.log(`${etat} ${nom} (${mesure.fenetre || '?'}) ${[...mesure.problemes, ...mesure.avertissements].join(' ; ')}`);
   }
 
-  /** Ouvre l'app avec ces données, puis « Qui joue ? » → Eva-Rose. */
+  /** Ouvre l'app avec ces données, puis « Qui joue ? » → Alice. */
   async function accueil(donnees) {
     await pilote.ouvrir(BASE);
     await pilote.evaluer((k, v) => { localStorage.setItem(k, v); }, STORAGE_KEY, donnees);
     await pilote.ouvrir(BASE);
     await attendre(pilote, '.profiles, .home');
     await pilote.evaluer(guetter);
-    if (await pilote.evaluer(() => Boolean(document.querySelector('.profiles')))) await pilote.toucher('[data-profile="eva-rose"]');
+    if (await pilote.evaluer(() => Boolean(document.querySelector('.profiles')))) await pilote.toucher('[data-profile="alice"]');
     await attendre(pilote, '.home');
   }
 
@@ -534,7 +534,7 @@ async function main() {
       await attendre(pilote, '.profiles');
       await pilote.evaluer(guetter);
       await capturer(`qui joue${suffixe}`);
-      await pilote.toucher('[data-profile="eva-rose"]');
+      await pilote.toucher('[data-profile="alice"]');
       await attendre(pilote, '.home');
       await capturer(`accueil${suffixe}`, { appareil: true });
     });
@@ -596,8 +596,8 @@ async function main() {
     await etape(`fiche d'un enfant${suffixe}`, async () => {
       await espaceParents();
       await pilote.toucher('[data-tab="enfants"]');
-      await attendre(pilote, '[data-edit="eva-rose"]');
-      await pilote.toucher('[data-edit="eva-rose"]');
+      await attendre(pilote, '[data-edit="alice"]');
+      await pilote.toucher('[data-edit="alice"]');
       await attendre(pilote, '.child-edit');
       await capturer(`fiche d'un enfant${suffixe}`);
     });
