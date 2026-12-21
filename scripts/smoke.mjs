@@ -11,8 +11,9 @@
 //         PLAY=compter,verif npm run test:e2e   (… puis « Vérifier l'affichage » de l'espace parents, sur iPhone)
 //         PARTS=scenario | PARTS=layout SHARD=1/4 | PARTS=a11y   (une partie du test, comme dans la CI)
 //         A11Y=1 PARTS=layout npm run test:e2e   (mise en page avec un profil d'accessibilité : texte très grand,
-//                  grandes cibles, texte espacé ; sur tous les appareils (SHARD=1/3 : un tiers), pour un
-//                  échantillon de jeux de chaque rubrique ; A11Y=contrast,calm… ajoute d'autres réglages)
+//                  grandes cibles, texte espacé ; sur tous les appareils (SHARD=1/4 : un quart), pour tous
+//                  les jeux, au premier niveau, à celui du milieu et au dernier ; A11Y=contrast,calm… ajoute
+//                  d'autres réglages)
 //         ONLY=a11y   (seulement toucher sans glisser, clavier, sous-titres ; PARTS=a11y y ajoute contrastes et axe-core)
 //         ONLY=demo   (seulement la main qui montre le geste au premier lancement)
 //         ONLY=fiches   (seulement les fiches à imprimer : aperçu, plusieurs jeux, impression A4 en PDF)
@@ -67,7 +68,9 @@ const A11Y = process.env.A11Y
     })),
   }
   : null;
-// A11Y : un échantillon de jeux de chaque rubrique (les plus chargés en texte, et chaque façon de répondre)
+// A11Y : tous les jeux sont vérifiés (premier niveau, celui du milieu et le dernier) ; la partie à six,
+// elle, tire sa question parmi cet échantillon de chaque rubrique (les plus chargés en texte, et chaque
+// façon de répondre), pour que le test ne dépende pas du tirage
 const A11Y_SAMPLE = [
   'lettres', 'bon-mot', 'phrase', 'conjugaison', 'dictee', 'ecrire',
   'histoires', 'petits-textes', 'ordre-histoire',
@@ -3549,7 +3552,6 @@ async function checkDevice(device, repeat, deviceIndex) {
   // chaque niveau de chaque jeu
   for (const [gameIndex, game] of GAMES.entries()) {
     if (game.paliers || ONLY && !ONLY.includes(game.id) || !mine(gameIndex + deviceIndex)) continue;
-    if (A11Y && !ONLY && !A11Y_SAMPLE.includes(game.id)) continue;
     // A11Y : le premier niveau, celui du milieu et le dernier
     const n = game.levels.length;
     const levels = A11Y ? [...new Set([1, Math.ceil(n / 2), n])] : Array.from({ length: n }, (_, i) => i + 1);
