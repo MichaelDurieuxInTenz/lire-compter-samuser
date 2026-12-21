@@ -1,0 +1,73 @@
+name: Série de tests
+
+# Les tests, appelés par ci.yml (contrôle rapide de chaque pull request) et par production.yml (série
+# complète avant une mise en production). Les minutes de GitHub Actions sont comptées dans un dépôt
+# privé : la série complète ne tourne donc que lorsqu'elle décide d'une publication.
+on:
+  workflow_call:
+    inputs:
+      complet:
+        description: tous les niveaux sur tous les écrans (sinon, un échantillon de six écrans)
+        type: boolean
+        default: false
+
+# le jeton ne sert qu'à lire le dépôt
+permissions:
+  contents: read
+
+jobs:
+  # tests unitaires et contrôle du code : quelques secondes
+  unit:
+    name: unitaires
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  # test de bout en bout, en morceaux qui tournent en même temps
+  e2e:
+    name: e2e (${{ matrix.name }})
+    needs: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include: >-
+          ${{ fromJSON(inputs.complet && '[
+            {"name":"parcours complet","parts":"scenario"},
+            {"name":"accessibilité","parts":"a11y"},
+            {"name":"mise en page 1/4","parts":"layout","shard":"1/4"},
+            {"name":"mise en page 2/4","parts":"layout","shard":"2/4"},
+            {"name":"mise en page 3/4","parts":"layout","shard":"3/4"},
+            {"name":"mise en page 4/4","parts":"layout","shard":"4/4"},
+            {"name":"profil exigeant 1/4","parts":"layout","shard":"1/4","a11y":"1"},
+            {"name":"profil exigeant 2/4","parts":"layout","shard":"2/4","a11y":"1"},
+            {"name":"profil exigeant 3/4","parts":"layout","shard":"3/4","a11y":"1"},
+            {"name":"profil exigeant 4/4","parts":"layout","shard":"4/4","a11y":"1"}
+          ]' || '[
+            {"name":"parcours complet","parts":"scenario"},
+            {"name":"accessibilité","parts":"a11y"},
+            {"name":"mise en page, échantillon","parts":"layout","echantillon":"1"},
+            {"name":"profil exigeant, échantillon","parts":"layout","echantillon":"1","a11y":"1"}
+          ]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          PARTS: ${{ matrix.parts }}
+          SHARD: ${{ matrix.shard }}
+          A11Y: ${{ matrix.a11y }}
+          ECHANTILLON: ${{ matrix.echantillon }}

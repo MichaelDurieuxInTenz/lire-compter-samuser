@@ -17,6 +17,8 @@
 //         ONLY=a11y   (seulement toucher sans glisser, clavier, sous-titres ; PARTS=a11y y ajoute contrastes et axe-core)
 //         ONLY=demo   (seulement la main qui montre le geste au premier lancement)
 //         ONLY=fiches   (seulement les fiches à imprimer : aperçu, plusieurs jeux, impression A4 en PDF)
+//         ECHANTILLON=1 PARTS=layout npm run test:e2e   (contrôle rapide de chaque pull request : 6 écrans types,
+//                  un niveau sur trois sur chacun, chaque niveau étant vu sur deux écrans ; avec A11Y=1 aussi)
 //         A11Y=captions,textSize=1.15 DEVICES=375x667,667x375 PARTS=layout   (ces réglages en plus, sur ces écrans seulement)
 //         PORT=8124 pour lancer plusieurs tests en même temps
 //         CHROMIUM_PATH=/chemin/vers/chrome pour un Chromium déjà installé
@@ -81,6 +83,9 @@ const A11Y_SAMPLE = [
   'vivant', 'matiere',
   'ecoute', 'mot-anglais', 'relie-anglais', 'epelle-anglais', 'phrase-anglais',
 ];
+// ECHANTILLON : les six écrans les plus différents (petit iPhone, téléphone en paysage, Android étroit,
+// tablette dans les deux sens, ordinateur) ; la série complète passe avant chaque mise en production
+const ECHANTILLON = process.env.ECHANTILLON ? ['375x667', '667x375', '360x740', '820x1180', '1133x744', '1366x768'] : null;
 const spokenLog = new Map();
 const spokenScreens = new Map();
 if (SPEECH_LOG) {
@@ -3554,7 +3559,8 @@ async function checkDevice(device, repeat, deviceIndex) {
     if (game.paliers || ONLY && !ONLY.includes(game.id) || !mine(gameIndex + deviceIndex)) continue;
     // A11Y : le premier niveau, celui du milieu et le dernier
     const n = game.levels.length;
-    const levels = A11Y ? [...new Set([1, Math.ceil(n / 2), n])] : Array.from({ length: n }, (_, i) => i + 1);
+    const every = A11Y ? [...new Set([1, Math.ceil(n / 2), n])] : Array.from({ length: n }, (_, i) => i + 1);
+    const levels = ECHANTILLON ? every.filter((_, i) => (i + gameIndex + deviceIndex) % 3 === 0) : every;
     for (const level of levels) {
       const grade = gradeFor(game.id, level);
       await setStore(page, `store.profiles['alice'].grade = '${grade}'; store.profiles['alice'].games['${game.id}'] = { level: ${level} };`);
@@ -3671,12 +3677,12 @@ async function checkDevice(device, repeat, deviceIndex) {
 if (SHOTS) mkdirSync(`${SHOTS}/devices`, { recursive: true });
 // 6 appareils à la fois, pour ne pas saturer la machine de test
 // A11Y : tous les appareils aussi (un échantillon de jeux sur chacun)
-const devices = PLAY || !PARTS.includes('layout') ? [] : DEVICES.filter((d) => !ONLY_DEVICES || ONLY_DEVICES.includes(`${d.width}x${d.height}`));
+const devices = PLAY || !PARTS.includes('layout') ? [] : DEVICES.filter((d) => !(ONLY_DEVICES || ECHANTILLON) || (ONLY_DEVICES || ECHANTILLON).includes(`${d.width}x${d.height}`));
 // plus de tirages sur les deux écrans les plus petits (iPhone SE, Android 360 points)
 const smallest = (d) => (d.width === 375 && d.height === 667) || (d.width === 360 && d.height === 740);
 const counts = [];
 for (let i = 0; i < devices.length; i += 6) {
-  counts.push(...await Promise.all(devices.slice(i, i + 6).map((d, k) => checkDevice(d, smallest(d) ? 3 : 1, i + k))));
+  counts.push(...await Promise.all(devices.slice(i, i + 6).map((d, k) => checkDevice(d, smallest(d) && !ECHANTILLON ? 3 : 1, i + k))));
 }
 counts.forEach((n, i) => console.log(`✔ ${devices[i].name} (${devices[i].width}×${devices[i].height}) : ${n} écrans vérifiés`));
 

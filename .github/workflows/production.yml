@@ -1,0 +1,54 @@
+name: Mise en production
+
+# À chaque fusion sur master qui change l'app : la série complète de tests, puis, seulement si tout
+# passe, la branche « production » avance jusqu'à ce commit. Cloudflare Pages publie cette branche
+# (réglage du projet : branche de production = « production »), jamais master directement.
+# Correction urgente : lancer ce workflow à la main avec « rapide » (échantillon d'écrans).
+on:
+  push:
+    branches: [master]
+    paths: ['app/**']
+  workflow_dispatch:
+    inputs:
+      rapide:
+        description: Correction urgente, échantillon d'écrans seulement
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# une seule mise en production à la fois : une fusion plus récente remplace celle qui attend
+concurrency:
+  group: production
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: tests
+    uses: ./.github/workflows/tests.yml
+    with:
+      complet: ${{ !inputs.rapide }}
+
+  publier:
+    name: publier
+    needs: tests
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # le seul travail qui écrit dans le dépôt : il déplace la branche « production », rien d'autre
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DEPOT: ${{ github.repository }}
+      COMMIT: ${{ github.sha }}
+    steps:
+      - name: avancer la branche production
+        run: |
+          if gh api "repos/$DEPOT/git/ref/heads/production" >/dev/null 2>&1; then
+            # sans « force » : la branche ne peut qu'avancer
+            gh api -X PATCH "repos/$DEPOT/git/refs/heads/production" -f sha="$COMMIT" -F force=false
+          else
+            gh api -X POST "repos/$DEPOT/git/refs" -f ref=refs/heads/production -f sha="$COMMIT"
+          fi

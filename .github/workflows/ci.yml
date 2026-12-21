@@ -1,61 +1,28 @@
 name: Tests
 
+# Contrôle rapide de chaque pull request (échantillon d'écrans). La série complète passe avant chaque
+# mise en production (production.yml) ; elle peut aussi être lancée ici à la main sur une branche.
 on:
-  push:
-    branches: [master]
   pull_request:
+    paths-ignore: ['**/*.md']
+  workflow_dispatch:
+    inputs:
+      complet:
+        description: Série complète (tous les écrans, environ 6 heures de machine)
+        type: boolean
+        default: false
 
-# le jeton de la CI ne sert qu'à lire le dépôt
 permissions:
   contents: read
 
-jobs:
-  # tests unitaires : quelques secondes
-  unit:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm test
+# un nouvel envoi remplace les tests du précédent
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
 
-  # test de bout en bout découpé en morceaux qui tournent en même temps :
-  # le parcours complet (tous les jeux joués, mode avion), la mise en page de chaque
-  # niveau de chaque jeu sur les 37 appareils répartie en 4 quarts, et l'accessibilité
-  e2e:
-    name: e2e (${{ matrix.name }})
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { name: parcours complet, script: 'test:e2e', parts: scenario, shard: '' }
-          - { name: mise en page 1/4, script: 'test:e2e', parts: layout, shard: 1/4 }
-          - { name: mise en page 2/4, script: 'test:e2e', parts: layout, shard: 2/4 }
-          - { name: mise en page 3/4, script: 'test:e2e', parts: layout, shard: 3/4 }
-          - { name: mise en page 4/4, script: 'test:e2e', parts: layout, shard: 4/4 }
-          # contrastes, axe-core (WCAG 2.1 A et AA), titres, clavier et zoom sur les écrans principaux
-          - { name: accessibilité, script: 'test:e2e', parts: a11y, shard: '' }
-          # profil d'accessibilité exigeant (texte très grand, grandes cibles de 64 px, texte espacé) :
-          # écrans fixes et tous les jeux (premier niveau, celui du milieu et le dernier) sur les 37 appareils,
-          # en 4 quarts
-          - { name: profil exigeant 1/4, script: 'test:e2e', parts: layout, shard: 1/4, a11y: '1' }
-          - { name: profil exigeant 2/4, script: 'test:e2e', parts: layout, shard: 2/4, a11y: '1' }
-          - { name: profil exigeant 3/4, script: 'test:e2e', parts: layout, shard: 3/4, a11y: '1' }
-          - { name: profil exigeant 4/4, script: 'test:e2e', parts: layout, shard: 4/4, a11y: '1' }
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run ${{ matrix.script }}
-        env:
-          PARTS: ${{ matrix.parts }}
-          SHARD: ${{ matrix.shard }}
-          A11Y: ${{ matrix.a11y }}
+jobs:
+  tests:
+    name: tests
+    uses: ./.github/workflows/tests.yml
+    with:
+      complet: ${{ inputs.complet || false }}
