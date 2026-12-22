@@ -6,7 +6,11 @@ import { icon } from '../icones.js';
 import { ceNavigateur } from '../installation.js';
 import * as recordings from '../recordings.js';
 import { h } from '../render.js';
-import { creerSauvegarde, dateEnClair, exporterEnregistrements, importerEnregistrements, lireSauvegarde, nomFichier } from '../sauvegarde.js';
+import {
+  chiffrerSauvegarde, creerSauvegarde, dateEnClair, dechiffrerSauvegarde, exporterEnregistrements, importerEnregistrements, lireSauvegarde,
+  MOT_DE_PASSE_MIN, nomFichier, peutChiffrer,
+} from '../sauvegarde.js';
+import { toggle } from './champs.js';
 import { saveStore, storeSnapshot } from '../storage.js';
 
 /**
@@ -42,8 +46,36 @@ function lastBackupText() {
   return when ? `Dernière sauvegarde : le ${when}.` : 'Pas encore de sauvegarde sur cet appareil.';
 }
 
+/** Un champ de mot de passe, avec son étiquette. */
+function champMotDePasse(titre, autocomplete, props = {}) {
+  const input = h('input', { type: 'password', class: 'text-input', autocomplete, ...props });
+  return { input, champ: h('label', { class: 'field' }, h('span', { class: 'field-label' }, titre), input) };
+}
+
 /** Le bouton « Restaurer une sauvegarde » (et son choix de fichier caché) ; `status` dit ce qui se passe. */
 function restoreButton(status) {
+  // sauvegarde protégée : le mot de passe est demandé ici, sous le bouton
+  const cadenas = h('div', { class: 'backup-protege' });
+  const demanderMotDePasse = (text, raison) => {
+    const { input: secret, champ } = champMotDePasse('Mot de passe de la sauvegarde', 'current-password', { required: true });
+    cadenas.replaceChildren(h('form', {
+      class: 'backup-secret',
+      onsubmit: async (e) => {
+        e.preventDefault();
+        status.textContent = 'Ouverture…';
+        const clair = await dechiffrerSauvegarde(text, secret.value);
+        if (clair === null) {
+          status.textContent = 'Le mot de passe ne correspond pas, ou le fichier est abîmé.';
+          secret.select();
+          return;
+        }
+        cadenas.replaceChildren();
+        await restaurer(clair);
+      },
+    }, champ, h('button', { type: 'submit', class: 'big-btn' }, 'Ouvrir la sauvegarde')));
+    status.textContent = raison;
+    secret.focus();
+  };
   const input = h('input', { type: 'file', class: 'visually-hidden', tabindex: '-1', 'aria-hidden': 'true', 'aria-label': 'Fichier de sauvegarde' });
   input.addEventListener('change', async () => {
     const file = input.files?.[0];
@@ -55,7 +87,15 @@ function restoreButton(status) {
     } catch {
       // illisible : lireSauvegarde le dira
     }
+    cadenas.replaceChildren();
+    await restaurer(text);
+  });
+  const restaurer = async (text) => {
     const backup = lireSauvegarde(text);
+    if (backup.chiffree && peutChiffrer()) {
+      demanderMotDePasse(text, backup.raison);
+      return;
+    }
     if (!backup.ok) {
       status.textContent = backup.raison;
       return;
@@ -75,14 +115,18 @@ function restoreButton(status) {
       return;
     }
     location.reload();
-  });
-  return [input, h('button', { class: 'big-btn backup-restore', onclick: () => input.click() }, icon('restaurer'), 'Restaurer une sauvegarde')];
+  };
+  return [input, h('button', { type: 'button', class: 'big-btn backup-restore', onclick: () => input.click() }, icon('restaurer'), 'Restaurer une sauvegarde'), cadenas];
 }
 
 /** Réglages : enregistrer une sauvegarde de tout ce que l'app garde sur l'appareil, ou en restaurer une. */
 export function backupCard() {
   const status = h('p', { class: 'backup-status', role: 'status' }, lastBackupText());
-  const saveBtn = h('button', { class: 'big-btn primary backup-save', disabled: true }, icon('sauvegarder'), 'Enregistrer une sauvegarde');
+  const { input: secret, champ } = champMotDePasse(`Mot de passe (${MOT_DE_PASSE_MIN} caractères au moins)`, 'new-password', { minlength: String(MOT_DE_PASSE_MIN) });
+  const reglageSecret = h('div', { class: 'backup-secret', hidden: true }, champ,
+    h('p', { class: 'muted small' }, 'Notez-le : sans lui, personne ne pourra relire cette sauvegarde, pas même l’auteur de l’app.'));
+  let proteger = false;
+  const saveBtn = h('button', { type: 'button', class: 'big-btn primary backup-save', disabled: true }, icon('sauvegarder'), 'Enregistrer une sauvegarde');
   // les histoires enregistrées sont lues tout de suite : au toucher, le fichier est prêt aussitôt
   // (le partage doit suivre le geste de près)
   let enregistrements = null;
@@ -92,9 +136,19 @@ export function backupCard() {
   });
   saveBtn.addEventListener('click', async () => {
     if (!enregistrements) return;
+    if (proteger && secret.value.length < MOT_DE_PASSE_MIN) {
+      status.textContent = `Choisissez un mot de passe d’au moins ${MOT_DE_PASSE_MIN} caractères.`;
+      secret.focus();
+      return;
+    }
     const date = new Date();
     const name = nomFichier(date);
-    const text = JSON.stringify(creerSauvegarde(storeSnapshot(store), { version: APP.version, date, enregistrements }));
+    let contenu = creerSauvegarde(storeSnapshot(store), { version: APP.version, date, enregistrements });
+    if (proteger) {
+      status.textContent = 'Préparation…';
+      contenu = await chiffrerSauvegarde(contenu, secret.value);
+    }
+    const text = JSON.stringify(contenu);
     const how = await saveBackupFile(text, name);
     if (how === 'annulée') {
       status.textContent = 'Sauvegarde annulée.';
@@ -107,6 +161,12 @@ export function backupCard() {
   return h('section', { class: 'card backup' },
     h('h2', {}, 'Sauvegarder la progression'),
     h('p', { class: 'muted small' }, 'Les prénoms, les photos, les étoiles, les niveaux, les réglages et les histoires enregistrées, dans un fichier à garder en lieu sûr (Fichiers, Drive, e-mail…). Il permet de tout retrouver dans un autre navigateur, sur un autre appareil, ou si les données de l’app ont été effacées.'),
+    peutChiffrer() ? toggle('Protéger par un mot de passe (conseillé)', false, (v) => {
+      proteger = v;
+      reglageSecret.hidden = !v;
+      if (v) secret.focus();
+    }) : null,
+    reglageSecret,
     h('div', { class: 'backup-actions' }, saveBtn, restoreButton(status)),
     status);
 }

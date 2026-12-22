@@ -9,6 +9,7 @@ import { restoreCard } from '../parents/sauvegarde.js';
 import { avatar, h } from '../render.js';
 import { addChild, cleanName, GRADES, MAX_CHILDREN, NAME_MAX } from '../storage.js';
 import { profileScreen } from './profils.js';
+import { viePriveeScreen } from '../parents/vie-privee.js';
 
 /**
  * Formulaire d'un enfant : prénom, dessin (fille ou garçon, avec le prénom sur le tee-shirt)
@@ -66,7 +67,8 @@ export function welcomeScreen(adding = !store.order.length) {
     adding
       ? h('section', { class: 'card' },
         h('h2', {}, added.length ? 'Ajouter un autre enfant' : 'Qui va jouer ?'),
-        h('p', { class: 'muted small' }, 'Le prénom est écrit sur le tee-shirt du personnage et sert à féliciter l’enfant. Tout reste sur cet appareil.'),
+        h('p', { class: 'muted small' }, 'Le prénom est écrit sur le tee-shirt du personnage et sert à féliciter l’enfant. Tout reste sur cet appareil. ',
+          h('button', { type: 'button', class: 'link-action', 'data-vie-privee': '', onclick: () => viePriveeScreen(() => welcomeScreen()) }, 'Vie privée')),
         childForm({
           submitLabel: 'Ajouter',
           onSubmit: (data) => {

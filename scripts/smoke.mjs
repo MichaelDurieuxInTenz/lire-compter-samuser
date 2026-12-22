@@ -138,9 +138,12 @@ async function newContext(viewport) {
         window.__parole?.(u.text, u.lang, u.rate, main?.dataset.game ? `${screen} ${main.dataset.game}` : screen);
         setTimeout(() => u.onend && u.onend(), 5);
       },
-      cancel() {}, getVoices: () => [], addEventListener() {},
+      cancel() {}, addEventListener() {},
+      getVoices: () => [{ name: 'Test', lang: 'fr-FR', voiceURI: 'test-fr', localService: true }, { name: 'Test', lang: 'en-GB', voiceURI: 'test-en', localService: true }],
     };
     Object.defineProperty(window, 'speechSynthesis', { value: fake });
+    // le vrai navigateur refuserait une voix factice
+    Object.defineProperty(SpeechSynthesisUtterance.prototype, 'voice', { value: null, writable: true });
     // Voix naturelle : ses sons ne sont pas joués (la voix factice prend le relais et note ce qui est dit),
     // sauf quand window.__voixNaturelle est vrai : le son est alors noté dans __clips et se termine aussitôt.
     const play = HTMLMediaElement.prototype.play;
@@ -493,6 +496,40 @@ async function checkBackup(page) {
   await openSettings(page, 'sauvegarde');
   await page.setInputFiles('.settings .backup input[type=file]', { name: 'photo.json', mimeType: 'application/json', buffer: Buffer.from('{"hello": 1}') });
   await page.waitForFunction(() => document.querySelector('.backup-status')?.textContent.includes('pas une sauvegarde'));
+  // protégée par un mot de passe : rien en clair dans le fichier, mauvais mot de passe refusé, le bon rend tout
+  await page.click('.backup .setting input[type=checkbox]');
+  await page.click('.backup-save');
+  await page.waitForFunction(() => document.querySelector('.backup-status')?.textContent.includes('au moins 8'));
+  await page.fill('.backup-secret input[autocomplete="new-password"]', 'soleil et lune');
+  const [locked] = await Promise.all([page.waitForEvent('download'), page.click('.backup-save')]);
+  const lockedText = readFileSync(await locked.path(), 'utf8');
+  if (/profiles|settings|donnees/.test(lockedText)) fail('sauvegarde protégée : des données en clair dans le fichier');
+  await page.setInputFiles('.settings .backup input[type=file]', { name, mimeType: 'application/json', buffer: Buffer.from(lockedText) });
+  await page.fill('.backup-protege input', 'mauvais mot');
+  await page.click('.backup-protege button');
+  await page.waitForFunction(() => document.querySelector('.backup-status')?.textContent.includes('ne correspond pas'));
+  if (!page.listenerCount('dialog')) page.once('dialog', (dialog) => dialog.accept());
+  await page.fill('.backup-protege input', 'soleil et lune');
+  await Promise.all([page.waitForNavigation(), page.click('.backup-protege button')]);
+  await page.waitForSelector('.profiles');
+  // « Tout effacer » : deux confirmations, puis plus rien sur l'appareil ; la sauvegarde rend tout
+  await openSettings(page, 'vieprivee');
+  let asked = 0;
+  const count = (dialog) => { asked += 1; if (page.listenerCount('dialog') === 1) dialog.accept(); };
+  page.on('dialog', count);
+  await Promise.all([page.waitForNavigation(), page.click('.effacer-tout')]);
+  page.off('dialog', count);
+  await page.waitForSelector('.welcome .child-form');
+  const left = await page.evaluate(async () => [...Object.keys(localStorage).filter((k) => !k.endsWith('voix-complete')), ...(await (await import('./js/recordings.js')).list())]);
+  if (asked !== 2 || left.length) fail(`tout effacer : ${asked} confirmations, il reste ${left.join(', ') || 'rien'}`);
+  await page.click('[data-vie-privee]');
+  await page.waitForSelector('.vie-privee');
+  if (await page.$('.effacer-tout')) fail('vie privée : « Tout effacer » au premier lancement');
+  await page.click('.top-bar .icon-btn');
+  if (!page.listenerCount('dialog')) page.once('dialog', (dialog) => dialog.accept());
+  await page.setInputFiles('.welcome .backup input[type=file]', { name, mimeType: 'application/json', buffer: Buffer.from(text) });
+  await page.waitForSelector('.profiles', { timeout: 15000 });
+  console.log('✔ sauvegarde protégée par un mot de passe, « Tout effacer », page « Vie privée » au premier lancement');
   await page.evaluate(async (id) => (await import('./js/recordings.js')).remove(id), storyId);
   console.log(`✔ sauvegarde : ${name} (${before.order.length} enfants, ${file.enregistrements.length} histoire enregistrée), tout restauré au premier lancement ; mauvais fichier refusé`);
 }
@@ -1967,7 +2004,7 @@ await page.setViewportSize({ width: 390, height: 844 });
 await page.click('.top-bar .icon-btn');
 await page.click('[data-tab="reglages"]');
 await checkParentsLength(page, 'reglages', lengths);
-for (const id of ['son', 'acces', 'sauvegarde', 'appareil', 'apropos']) {
+for (const id of ['son', 'acces', 'sauvegarde', 'appareil', 'vieprivee', 'apropos']) {
   await page.click(`[data-settings-page="${id}"]`);
   await page.waitForSelector(`.settings-page[data-page="${id}"]`);
   await checkParentsLength(page, id, lengths);
@@ -2696,7 +2733,7 @@ async function a11yPart() {
   await page.click('[data-tab="reglages"]');
   await page.waitForSelector('.settings');
   await audit('espace parents, réglages');
-  for (const [id, name] of [['son', 'son et voix'], ['acces', 'accessibilité'], ['sauvegarde', 'sauvegarde'], ['apropos', 'à propos']]) {
+  for (const [id, name] of [['son', 'son et voix'], ['acces', 'accessibilité'], ['sauvegarde', 'sauvegarde'], ['vieprivee', 'vie privée'], ['apropos', 'à propos']]) {
     await page.click(`[data-settings-page="${id}"]`);
     await page.waitForSelector(`.settings-page[data-page="${id}"]`);
     await audit(`espace parents, réglages, ${name}`);
@@ -3655,7 +3692,7 @@ async function checkDevice(device, repeat, deviceIndex) {
   await page.click('[data-tab="reglages"]');
   await page.waitForSelector('.settings');
   await checkLayout(page, tag('réglages'), { reachable: false });
-  for (const id of ['son', 'acces', 'sauvegarde', 'appareil', 'apropos']) {
+  for (const id of ['son', 'acces', 'sauvegarde', 'appareil', 'vieprivee', 'apropos']) {
     await page.click(`[data-settings-page="${id}"]`);
     await page.waitForSelector(`.settings-page[data-page="${id}"]`);
     await checkLayout(page, tag(`réglages, ${id}`), { reachable: false });

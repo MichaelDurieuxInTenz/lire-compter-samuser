@@ -3989,3 +3989,16 @@ body.a11y-contrast { --page-bg: #fff !important; background: #fff !important; co
 }
 @media (orientation: landscape) and (min-width: 1300px) and (min-height: 860px) and (min-aspect-ratio: 3/2) { :root { --zoom: 1.25; } }
 @media (orientation: landscape) and (min-width: 1300px) and (min-height: 1000px) and (min-aspect-ratio: 3/2) { :root { --zoom: 1.45; } }
+
+/* ---------- Vie privée et sauvegarde protégée ---------- */
+
+.texte-suivi { max-width: 70ch; line-height: 1.55; }
+.texte-suivi p { margin: 8px 0 0; }
+.texte-suivi ul { margin: 8px 0 0; padding-left: 1.3em; }
+.texte-suivi li + li { margin-top: 6px; }
+.texte-suivi .link-action, [data-vie-privee] { min-height: 0; display: inline; overflow-wrap: anywhere; }
+.texte-suivi .big-btn { margin-top: 14px; }
+.backup-secret { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
+.backup-secret[hidden] { display: none; }
+.backup-secret .text-input { width: 100%; max-width: 26rem; }
+.backup-protege:empty { display: none; }

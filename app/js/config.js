@@ -6,6 +6,7 @@ export const APP = {
   name: 'Lire, compter et s’amuser\u00a0!',
   version: '1.25.0',
   author: 'Michaël Durieux',
+  viePrivee: '22\u00a0décembre\u00a02026', // date de la page « Vie privée » (parents/vie-privee.js)
   contact: 'Michael.Durieux@gmail.com', // remarques, bugs, idées d'évolution
 };
 

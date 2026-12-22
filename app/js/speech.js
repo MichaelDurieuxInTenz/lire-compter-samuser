@@ -31,7 +31,6 @@ export function voiceScore(voice, wantedLang = 'fr-FR') {
   if (id.includes('siri')) score += 5;
   if (id.includes('natural') || id.includes('neural')) score += 5; // voix « Natural » de Microsoft (Edge, Windows)
   if (voice.lang === wantedLang) score += 2;
-  if (voice.localService === false) score -= 1; // voix en ligne : indisponible hors connexion
   return score;
 }
 
@@ -40,21 +39,17 @@ function best(list, wantedLang) {
 }
 
 /**
- * Hors connexion, les voix en ligne (« Google français », voix « Online » de Microsoft) restent
- * muettes : on prend alors la meilleure voix installée sur l'appareil.
+ * Seulement les voix installées sur l'appareil. Une voix en ligne (« Google français », voix « Online » de
+ * Microsoft) envoie chaque phrase, avec le prénom de l'enfant, aux serveurs de Google ou de Microsoft, et
+ * reste muette sans Internet.
  */
-export function offlineSafe(voice, list, wantedLang, online = globalThis.navigator?.onLine !== false) {
-  if (!voice || online || voice.localService !== false) return voice;
-  return best(list.filter((v) => v.localService !== false), wantedLang) || voice;
+export function voixLocales(list, lang) {
+  return list.filter((v) => v.localService !== false && v.lang?.toLowerCase().startsWith(lang));
 }
 
-function englishVoices() {
-  return synth ? synth.getVoices().filter((v) => v.lang && v.lang.toLowerCase().startsWith('en')) : [];
-}
-
-function frenchVoices() {
-  return synth ? synth.getVoices().filter((v) => v.lang && v.lang.toLowerCase().startsWith('fr')) : [];
-}
+const voixDuSysteme = (lang) => (synth ? voixLocales(synth.getVoices(), lang) : []);
+const englishVoices = () => voixDuSysteme('en');
+const frenchVoices = () => voixDuSysteme('fr');
 
 function chooseVoices() {
   if (!synth) return;
@@ -308,15 +303,12 @@ function saySynth(part, id) {
   return new Promise((resolve) => {
     if (id !== queueId || !synth) return resolve();
     const { text, rate = 0.95, pitch = 1, lang = 'fr-FR' } = part;
+    // aucune voix sur l'appareil : on ne dit rien plutôt que de laisser le navigateur prendre une voix en ligne
+    const voice = lang.startsWith('en') ? voices.en : voices.main;
+    if (!voice) return resolve();
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = lang;
-    const chosen = lang.startsWith('en')
-      ? offlineSafe(voices.en, englishVoices(), 'en-GB')
-      : offlineSafe(voices.main, frenchVoices(), 'fr-FR');
-    if (chosen) {
-      utterance.voice = chosen;
-      utterance.lang = chosen.lang;
-    }
+    utterance.voice = voice;
+    utterance.lang = voice.lang;
     utterance.rate = rate;
     utterance.pitch = pitch;
     // Filet de sécurité : certains navigateurs n'émettent jamais « end ».

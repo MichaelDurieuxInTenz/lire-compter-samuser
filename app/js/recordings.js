@@ -156,9 +156,16 @@ export function createRecordings(factory = globalThis.indexedDB, { timeout = 300
       const { ok, value } = await run('readonly', (store) => store.getAllKeys());
       return ok && Array.isArray(value) ? value.map(String).sort(byKey) : [];
     },
+
+    /** Efface tous les enregistrements. Renvoie true si c'est fait (ou s'il n'y a pas de magasin). */
+    async clear() {
+      if (!factory) return true;
+      return (await run('readwrite', (store) => store.clear())).ok;
+    },
   };
 }
 
 // Le magasin de l'app (celui de la page).
 const shared = createRecordings();
 export const { save, get, remove, list } = shared;
+export const effacerEnregistrements = shared.clear;

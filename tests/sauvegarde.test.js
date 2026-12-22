@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  APP_ID, FORMAT, creerSauvegarde, dateEnClair, depuisBase64, exporterEnregistrements, importerEnregistrements, lireSauvegarde, nomFichier,
+  APP_ID, FORMAT, chiffrerSauvegarde, creerSauvegarde, dateEnClair, dechiffrerSauvegarde, depuisBase64, exporterEnregistrements, importerEnregistrements, lireSauvegarde, nomFichier,
   versBase64,
 } from '../app/js/sauvegarde.js';
 import { addChild, beginDuo, defaultStore, loadStore, saveStore, storeSnapshot, STORAGE_KEY } from '../app/js/storage.js';
@@ -136,4 +136,27 @@ test('sauvegarde : l’app garde la date de la dernière sauvegarde dans ses ré
   saveStore(store, storage);
   assert.equal(loadStore(storage).settings.lastBackup, '2026-10-10T14:30:00.000Z');
   assert.ok(storage.getItem(STORAGE_KEY).includes('lastBackup'));
+});
+
+test('sauvegarde protégée : illisible sans le mot de passe, identique avec', async () => {
+  const claire = creerSauvegarde(storeSnapshot(familyStore()), { version: '1.0.0', date: new Date('2026-10-10T12:00:00Z') });
+  const fichier = JSON.stringify(await chiffrerSauvegarde(claire, 'château d’eau', { tours: 1000 }));
+  assert.doesNotMatch(fichier, /Alice|Lucas|profiles|jpeg/, 'aucune donnée en clair');
+  const lue = lireSauvegarde(fichier);
+  assert.equal(lue.ok, false);
+  assert.equal(lue.chiffree, true);
+  assert.equal(await dechiffrerSauvegarde(fichier, 'chateau d’eau'), null);
+  assert.equal(await dechiffrerSauvegarde(fichier.replace(/"contenu":"../, '"contenu":"AA'), 'château d’eau'), null, 'fichier modifié');
+  // le même mot de passe, tapé sur un clavier qui écrit les accents en deux signes
+  assert.deepEqual(JSON.parse(await dechiffrerSauvegarde(fichier, 'château d’eau'.normalize('NFD'))), JSON.parse(JSON.stringify(claire)));
+  assert.deepEqual(lireSauvegarde(await dechiffrerSauvegarde(fichier, 'château d’eau')).enfants, ['Alice', 'Lucas']);
+});
+
+test('sauvegarde protégée : deux fichiers ne se ressemblent pas, un fichier piégé est refusé', async () => {
+  const claire = creerSauvegarde(storeSnapshot(familyStore()));
+  const [a, b] = await Promise.all([1, 2].map(() => chiffrerSauvegarde(claire, 'motdepasse', { tours: 1000 })));
+  assert.notEqual(a.chiffre.sel, b.chiffre.sel);
+  assert.notEqual(a.contenu, b.contenu);
+  assert.equal(await dechiffrerSauvegarde(JSON.stringify({ ...a, chiffre: { ...a.chiffre, tours: 1e12 } }), 'motdepasse'), null);
+  for (const texte of ['', '{}', 'null', '{"chiffre":{}}']) assert.equal(await dechiffrerSauvegarde(texte, 'x'), null);
 });

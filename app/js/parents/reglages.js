@@ -18,6 +18,7 @@ import { a11yState, childEditScreen } from './enfant.js';
 import { openFiches, parentsScreen } from './espace.js';
 import { backupCard } from './sauvegarde.js';
 import { verifCard } from './verif.js';
+import { viePriveeContenu } from './vie-privee.js';
 import { voicesCard } from './voix-histoires.js';
 
 /** Réglages : « Voix naturelle » et l'état du téléchargement des sons. */
@@ -142,6 +143,7 @@ const SETTINGS_PAGES = [
   }, () => [backupCard()]],
   ['appareil', '📱', 'Cet appareil', () => (isStandalone() ? 'Code parental, vérifier l’affichage' : 'Installer l’icône, code parental, vérifier l’affichage'),
     () => [isStandalone() ? null : installCard(), parentCodeCard(), verifCard()]],
+  ['vieprivee', '🔒', 'Vie privée', () => 'Vos données, vos droits, tout effacer', () => viePriveeContenu()],
   ['apropos', 'ℹ️', 'À propos', () => `Version ${APP.version} · nouveautés · contact`, () => [aboutCard()]],
 ];
 
@@ -150,7 +152,7 @@ export function settingsPage(id) {
   const [, , title, , content] = SETTINGS_PAGES.find(([page]) => page === id);
   show(h('main', { class: 'screen parents settings settings-page', 'data-page': id, 'data-title': `Réglages : ${title}` },
     topBar({ onBack: () => parentsScreen({ tab: 'reglages' }), title }),
-    ...content()));
+    ...content().filter(Boolean)));
 }
 
 /** Réglages : une ligne par rubrique, chacune ouvre son écran ; en dessous, les réglages des parties. */

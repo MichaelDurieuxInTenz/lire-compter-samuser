@@ -396,15 +396,26 @@ une voix installée.
 
 ## Confidentialité et sécurité
 
-- Aucune inscription, aucune publicité, aucun traceur ; l'application n'envoie rien sur Internet.
-- Les prénoms, photos, progrès et voix enregistrées restent dans le navigateur de l'appareil (stockage local).
-- Effacer les données du site dans le navigateur supprime les profils : gardez une sauvegarde
-  (*Espace parents → Réglages → Sauvegarde*), qui reste chez vous.
+La page de référence est dans l'app : *Vie privée* (premier lancement, et *Espace parents → Réglages*).
+Toute donnée nouvelle gardée ou envoyée doit y être décrite (`app/js/parents/vie-privee.js`).
+
+- Aucune inscription, aucune publicité, aucun traceur, aucun cookie déposé par l'app.
+- Les prénoms, photos, progrès, réglages d'accessibilité et voix enregistrées restent dans le navigateur de
+  l'appareil : l'app ne les envoie nulle part. L'hébergeur (Cloudflare) reçoit, comme pour tout site,
+  l'adresse IP des appareils qui téléchargent les fichiers de l'app.
+- Voix : seules les voix **installées** sur l'appareil complètent celle d'Estelle. Les voix en ligne
+  (Google, Microsoft « Online ») recevraient chaque phrase, prénom compris : elles ne sont jamais utilisées.
+- *Vie privée → Tout effacer* retire tout de l'appareil. Effacer les données du site dans le navigateur fait
+  de même : gardez une sauvegarde (*Espace parents → Réglages → Sauvegarde*), qui reste chez vous.
+- La sauvegarde peut être protégée par un mot de passe (AES-GCM, clé tirée du mot de passe par PBKDF2). Le
+  code parental n'y figure jamais.
+- Le site n'est pas référencé : `noindex` (page et en-tête `X-Robots-Tag`), `robots.txt`, et le blocage des
+  robots de Cloudflare. L'adresse reste ouverte à qui la connaît.
 - Aucune bibliothèque extérieure ; la page n'accepte que ses propres fichiers (règle CSP, dans
   `index.html`). Le site ne s'affiche dans le cadre d'aucun autre site, et seul le micro peut servir
   (en-têtes de sécurité, `app/_headers`, appliqués par Cloudflare Pages et par `npm start`).
-- Les workflows GitHub lisent le dépôt sans pouvoir l'écrire (sauf l'étiquette des sons de la voix),
-  leurs actions sont épinglées par leur empreinte et tenues à jour par Dependabot.
+- Les workflows GitHub lisent le dépôt sans pouvoir l'écrire, sauf l'étiquette des sons de la voix et la
+  branche `production` ; leurs actions sont épinglées par leur empreinte et tenues à jour par Dependabot.
 
 ---
 
