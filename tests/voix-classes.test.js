@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { PROGRAMS } from '../app/js/programs.js';
-import { morceauxDuPaquet, reseauCompte, sonsVoulus } from '../app/js/voix-telechargement.js';
+import { economiseur, morceauxDuPaquet, planDesPaquets, sonsVoulus } from '../app/js/voix-telechargement.js';
 
 const lire = (nom) => JSON.parse(readFileSync(new URL(`../app/voix/${nom}`, import.meta.url), 'utf8'));
 const manifeste = lire('manifest.json');
@@ -41,9 +41,23 @@ test('morceaux d’un paquet : les sons proches ensemble, les autres à part, to
   assert.deepEqual(morceauxDuPaquet(sons, () => false), []);
 });
 
-test('réseau compté : rien d’avance sur les données mobiles', () => {
-  assert.equal(reseauCompte(undefined), false, 'iPhone : le navigateur ne le dit pas');
-  assert.equal(reseauCompte({ type: 'wifi' }), false);
-  assert.equal(reseauCompte({ type: 'cellular' }), true);
-  assert.equal(reseauCompte({ type: 'wifi', saveData: true }), true);
+test('ordre du téléchargement : la classe des enfants d’abord, puis tout le reste', () => {
+  const paquets = [{ nom: 'p1', sons: [['a', 50000], ['b', 50000], ['c', 50000]] }, { nom: 'p2', sons: [['d', 50000], ['e', 50000]] }];
+  const plan = planDesPaquets(paquets, (f) => f !== 'e', new Set(['b', 'e']));
+  assert.deepEqual(plan.map((m) => [m.nom, m.sons.map((s) => s.file).join('')]), [['p1', 'b'], ['p1', 'a'], ['p1', 'c'], ['p2', 'd']]);
+  // les vrais paquets, pour le CP : tous les sons, une fois chacun, et ceux du CP avant les autres
+  const cp = sonsVoulus({ paquets: manifeste.paquets, repartition, classes: ['CP'] });
+  const plans = planDesPaquets(manifeste.paquets, () => true, cp);
+  const vrais = [...new Set(plans.flatMap((m) => m.sons.map((s) => s.file)))]; // un son entre deux morceaux peut être repris
+  const tous = manifeste.paquets.flatMap((p) => p.sons.map(([f]) => f));
+  assert.equal(vrais.length, tous.length);
+  assert.ok(plans.reduce((somme, m) => somme + m.fin - m.debut, 0) < manifeste.octets * 1.1, 'presque rien n’est demandé deux fois');
+  const dernier = vrais.reduce((max, f, i) => (cp.has(f) ? i : max), 0);
+  assert.ok(dernier < tous.length * 0.75, `dernier son du CP : ${dernier} sur ${tous.length}`);
+});
+
+test('économiseur de données : rien d’avance ; sinon, tout, quel que soit le réseau', () => {
+  assert.equal(economiseur(undefined), false, 'iPhone : le navigateur ne le dit pas');
+  assert.equal(economiseur({ type: 'cellular' }), false);
+  assert.equal(economiseur({ type: 'wifi', saveData: true }), true);
 });

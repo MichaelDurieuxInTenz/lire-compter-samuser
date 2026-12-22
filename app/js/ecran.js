@@ -5,6 +5,7 @@ import { stopStoryAudio } from './audio-histoires.js';
 import { app, isStandalone } from './commun.js';
 import { APP } from './config.js';
 import { child, rng, store } from './etat.js';
+import { ecouterGesteRetour } from './geste-retour.js';
 import { ceNavigateur } from './installation.js';
 import { creerNavigation } from './navigation.js';
 import { pick, randInt } from './random.js';
@@ -25,14 +26,18 @@ export const navigation = creerNavigation({
   },
 });
 window.addEventListener('popstate', () => navigation.historiqueBouge());
+if (installeeSurIos()) ecouterGesteRetour({ possible: () => Boolean(app.querySelector('[data-retour]')), retour: () => navigation.geste() });
+
+function installeeSurIos() {
+  return isStandalone() && ceNavigateur().os === 'ios';
+}
 
 /**
- * L'app installée sur iPhone ou iPad n'a pas de bouton Retour, mais glisser depuis le bord de l'écran y
- * reviendrait en arrière dès que l'historique a deux étapes : un enfant qui trace ou qui glisse quitterait
- * son jeu sans le vouloir. L'historique du navigateur n'y est donc pas touché.
+ * L'app installée sur iPhone ou iPad fait elle-même le geste « précédent » (geste-retour.js), pour ne pas
+ * quitter un jeu où l'enfant trace ou fait glisser. L'historique n'y est pas touché : celui d'iOS s'y ajouterait.
  */
 function historique() {
-  if (!isStandalone() || ceNavigateur().os !== 'ios') return window.history;
+  if (!installeeSurIos()) return window.history;
   return { state: null, go() {}, pushState(state) { this.state = state; } };
 }
 

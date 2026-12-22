@@ -1,13 +1,14 @@
-// Voix naturelle : les sons des classes des enfants sont téléchargés en arrière-plan, pour être joués hors
-// connexion ; les autres viennent du réseau au moment d'être dits, ou d'avance sur demande des parents.
+// Voix naturelle : tous les sons sont téléchargés en arrière-plan dès le premier lancement, ceux des classes des
+// enfants d'abord. Ils sont ensuite joués sans attendre le réseau, et hors connexion.
 
 import { store } from './etat.js';
+import { laisserPasserLaMiseAJour } from './mise-a-jour.js';
 import { h } from './render-base.js';
 import { clipsFor, isNaturalVoiceOn, naturalVoiceFiles, naturalVoicePacks } from './speech.js';
 
 const VOICE_CACHE = 'lire-et-compter-voix-2'; // le même que dans sw.js
 // total, done : sons ; bytes, received : octets à télécharger cette fois-ci, et déjà reçus
-export const voiceDownload = { total: 0, done: 0, bytes: 0, received: 0, running: false, portee: '', listeners: new Set() };
+export const voiceDownload = { total: 0, done: 0, bytes: 0, received: 0, running: false, listeners: new Set() };
 
 let voiceDownloadFrame = 0;
 export function voiceDownloadChanged() {
@@ -72,15 +73,14 @@ async function cachedVoiceFiles(cache, files) {
   }
 }
 
-// ---- Quels sons : ceux des classes des enfants, ou tous (« Tout télécharger », avant un voyage)
+// ---- Dans quel ordre : les sons des classes des enfants d'abord, puis tous les autres
 
 const ECART = 16000; // deux sons voulus à moins de 16 ko l'un de l'autre : une seule demande, ce qu'il y a entre les deux est gardé aussi
 let classesDesSons = null; // voix/classes.json (scripts/voix/classes.mjs)
 
 const classesDesEnfants = () => [...new Set(store.order.map((id) => store.profiles[id].grade))].sort();
-export const toutTelecharger = () => store.settings.toutesLesVoix === true;
 
-/** Les sons à garder sur l'appareil, pour ces classes ; `prenoms` : ceux des enfants, dits à part. */
+/** Les sons de ces classes, à télécharger d'abord ; `prenoms` : ceux des enfants, dits à part. */
 export function sonsVoulus({ paquets, repartition, classes, prenoms = [] }) {
   const masque = classes.reduce((bits, classe) => {
     const i = repartition.classes.indexOf(classe);
@@ -120,52 +120,61 @@ export function morceauxDuPaquet(sons, manque) {
   return [{ debut: 0, fin: debut, entier: true, sons: sons.map(([file, size]) => ({ file, debut: at, fin: at += size })) }];
 }
 
-/** Réseau compté (données mobiles, économiseur de données) : rien n'est téléchargé sans qu'on le demande. */
-export function reseauCompte(connexion = navigator.connection) {
-  return Boolean(connexion?.saveData || connexion?.type === 'cellular');
+/** Ce qu'il faut demander, dans l'ordre : les sons qui manquent parmi les premiers, puis tous les autres. */
+export function planDesPaquets(paquets, manque, premiers) {
+  const plan = (veut) => paquets.flatMap(({ nom, sons }) => morceauxDuPaquet(sons, veut).map((m) => ({ nom, paquet: sons, ...m })));
+  const dAbord = plan((file) => manque(file) && premiers.has(file));
+  const pris = new Set(dAbord.flatMap((m) => m.sons.map(({ file }) => file)));
+  return [...dAbord, ...plan((file) => manque(file) && !pris.has(file))];
+}
+
+/** Économiseur de données allumé sur l'appareil : rien n'est téléchargé sans qu'on le demande. */
+export function economiseur(connexion = navigator.connection) {
+  return Boolean(connexion?.saveData);
 }
 
 // Une fois les sons voulus sur l'appareil, on le note : aux lancements suivants, inutile de vérifier les
-// milliers de sons un par un. Avant la 1.26.0, la note valait pour tous les sons.
+// milliers de sons un par un. La 1.26.0 notait aussi les classes (« …|CP ») : cette note-là ne vaut pas pour tout.
 const VOICE_COMPLETE_KEY = 'lire-et-compter:voix-complete';
 const voiceSignature = (packs, files) => `${files.length}:${packs.map((p) => p.nom).join(',')}`;
-function voiceMarkedComplete(signature, portee) {
-  try { return [signature, `${signature}|tout`, `${signature}|${portee}`].includes(localStorage.getItem(VOICE_COMPLETE_KEY)); } catch { return false; }
+function voiceMarkedComplete(signature) {
+  try { return [signature, `${signature}|tout`].includes(localStorage.getItem(VOICE_COMPLETE_KEY)); } catch { return false; }
 }
-function markVoiceComplete(signature, portee) {
-  try { localStorage.setItem(VOICE_COMPLETE_KEY, `${signature}|${portee}`); } catch { /* stockage indisponible : on revérifiera */ }
+function markVoiceComplete(signature) {
+  try { localStorage.setItem(VOICE_COMPLETE_KEY, `${signature}|tout`); } catch { /* stockage indisponible : on revérifiera */ }
 }
 
 /**
- * Télécharge les sons qui manquent, pour jouer aussi hors connexion. `demande` : un parent l'a demandé (même
- * sur un réseau compté). Les sons sont rangés dans des paquets de 4 Mo, dont on ne prend que les morceaux
- * utiles, plusieurs à la fois. Ceux qu'on ne garde pas d'avance sont pris sur le réseau quand ils sont dits.
+ * Télécharge les sons qui manquent, pour jouer sans attendre et hors connexion. `demande` : un parent l'a demandé
+ * (même avec l'économiseur de données). Les sons sont rangés dans des paquets de 4 Mo : d'abord les morceaux
+ * utiles aux classes des enfants, puis le reste, plusieurs à la fois.
  */
 export async function prefetchVoices({ demande = false } = {}) {
   const packs = naturalVoicePacks();
   // navigateur piloté par un test automatique : pas de téléchargement en arrière-plan (sauf si le test le demande)
-  if (voiceDownload.running || !packs.length || !store.order.length || !isNaturalVoiceOn() || !('caches' in window)) return;
+  if (voiceDownload.running || !packs.length || !isNaturalVoiceOn() || !('caches' in window)) return;
   if ((navigator.webdriver && !window.__telechargerVoix) || !navigator.serviceWorker?.controller || navigator.onLine === false) return;
-  if (!demande && reseauCompte()) return;
+  if (!demande && economiseur()) return;
   voiceDownload.running = true;
-  const portee = toutTelecharger() ? 'tout' : classesDesEnfants().join('+');
-  voiceDownload.portee = portee;
+  const classes = classesDesEnfants();
+  const memesClasses = () => classes.join() === classesDesEnfants().join();
   try {
     const files = naturalVoiceFiles();
     const signature = voiceSignature(packs, files);
-    if (voiceMarkedComplete(signature, portee)) {
+    if (voiceMarkedComplete(signature)) {
       Object.assign(voiceDownload, { total: 1, done: 1, bytes: 0, received: 0 });
       return;
     }
-    classesDesSons ||= await fetch('voix/classes.json').then((r) => r.json());
-    const wanted = toutTelecharger() ? new Set(files) : sonsVoulus({
-      paquets: packs, repartition: classesDesSons, classes: classesDesEnfants(),
+    classesDesSons ||= await fetch('voix/classes.json').then((r) => r.json()).catch(() => ({ classes: [], paquets: {} })); // sans elle, l'ordre des paquets
+    const wanted = new Set(files);
+    const premiers = sonsVoulus({
+      paquets: packs, repartition: classesDesSons, classes,
       prenoms: store.order.flatMap((id) => (clipsFor({ text: store.profiles[id].name }) || []).map((clip) => clip.file)),
     });
     const cache = await caches.open(VOICE_CACHE);
     const have = await cachedVoiceFiles(cache, files);
     const manque = (file) => wanted.has(file) && !have.has(file);
-    const plans = packs.flatMap(({ nom, sons }) => morceauxDuPaquet(sons, manque).map((m) => ({ nom, paquet: sons, ...m })));
+    const plans = planDesPaquets(packs, manque, premiers);
     Object.assign(voiceDownload, {
       total: wanted.size,
       done: [...wanted].filter((f) => have.has(f)).length,
@@ -176,7 +185,9 @@ export async function prefetchVoices({ demande = false } = {}) {
     const keep = (file, bytes) => cache.put(new Request(`voix/${file}`), new Response(bytes, { headers: { 'Content-Type': 'audio/mpeg' } }));
     let next = 0;
     const worker = async () => {
-      while (next < plans.length && isNaturalVoiceOn() && navigator.onLine !== false) {
+      while (next < plans.length && isNaturalVoiceOn() && navigator.onLine !== false && memesClasses()) {
+        await laisserPasserLaMiseAJour();
+        if (next >= plans.length) return;
         const plan = plans[next++];
         if (!plan.sons.some(({ file }) => manque(file))) continue; // arrivés avec un paquet entier
         const { octets: body, partiel } = await downloadBytes(`voix/${plan.nom}`, plan, (n) => {
@@ -193,13 +204,15 @@ export async function prefetchVoices({ demande = false } = {}) {
       }
     };
     await Promise.all(Array.from({ length: 4 }, worker));
-    if (voiceDownload.done >= voiceDownload.total) markVoiceComplete(signature, portee);
+    if (voiceDownload.done >= voiceDownload.total) markVoiceComplete(signature);
   } catch {
     // réseau coupé, place insuffisante… : on reprendra plus tard (au retour du réseau, au prochain lancement)
   } finally {
     voiceDownload.running = false;
     voiceDownloadChanged();
   }
+  // un profil créé ou une classe changée entre-temps : on reprend, avec les sons de cette classe d'abord
+  if (!memesClasses() && voiceDownload.done < voiceDownload.total) prefetchVoices({ demande });
 }
 
 /**

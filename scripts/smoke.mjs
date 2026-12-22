@@ -18,6 +18,7 @@
 //                  d'autres réglages)
 //         ONLY=a11y   (seulement toucher sans glisser, clavier, sous-titres ; PARTS=a11y y ajoute contrastes et axe-core)
 //         ONLY=secours (seulement : jamais de page vide, si un fichier n'arrive pas)
+//         ONLY=geste  (seulement : glisser depuis le bord gauche, dans l'app installée sur iPhone)
 //         ONLY=demo   (seulement la main qui montre le geste au premier lancement)
 //         ONLY=fiches   (seulement les fiches à imprimer : aperçu, plusieurs jeux, impression A4 en PDF)
 //         ECHANTILLON=1 PARTS=layout npm run test:e2e   (contrôle rapide de chaque pull request : 6 écrans types,
@@ -2290,7 +2291,7 @@ await page.evaluate(() => { window.__voixNaturelle = false; });
 // téléchargement des sons pour le mode avion : en paquets, avec une barre en haut de l'écran
 if (voiceManifest.paquets?.length) {
   const started = Date.now();
-  let morceaux = 0; // les parties de paquets demandées (Range) : la classe des enfants seulement, pas tout
+  let morceaux = 0; // les parties de paquets demandées (Range) : la classe des enfants d'abord
   const noter = (request) => { if (/\/paquet-/.test(request.url()) && request.headers().range) morceaux++; };
   page.on('request', noter);
   await page.evaluate(() => { window.__telechargerVoix = true; window.dispatchEvent(new Event('online')); });
@@ -2301,14 +2302,11 @@ if (voiceManifest.paquets?.length) {
   const after = await page.textContent('.voice-progress-text');
   if (after !== 'Voix d’Estelle prête ✓') fail(`barre de téléchargement à la fin : « ${after} »`);
   await page.waitForSelector('.voice-progress', { state: 'detached', timeout: 5000 });
-  // d'abord seulement la classe des enfants, puis tout, quand les parents le demandent
+  // la classe des enfants d'abord (des morceaux de paquets), puis tout le reste, sans rien demander
   const files = new Set(Object.values(voiceManifest.clips));
   page.off('request', noter);
-  await page.waitForFunction(() => /marche sans Internet pour/.test(document.querySelector('.natural-voice-state')?.textContent || ''));
-  await page.click('[data-voix="tout"]');
   await page.waitForFunction(() => /Toute la voix est sur l’appareil/.test(document.querySelector('.natural-voice-state')?.textContent || ''), null, { timeout: 180000 });
   if (!morceaux) fail('voix : aucun morceau de paquet demandé pour la classe des enfants');
-  await page.waitForSelector('.voice-progress', { state: 'detached', timeout: 5000 });
   // son par son (cache.keys() refuse au-delà d'environ 20 000 sons sur Chrome)
   const missing = await page.evaluate(async (list) => {
     const cache = await caches.open('lire-et-compter-voix-2');
@@ -3113,6 +3111,68 @@ async function secoursChecks() {
   console.log('✔ secours : un fichier interrompu fait recharger la page ; s’il n’arrive jamais, un message et « Réessayer »');
 }
 
+/**
+ * L'app installée sur iPhone : glisser le doigt depuis le bord gauche touche le bouton de retour de l'écran
+ * (js/geste-retour.js) ; pas ailleurs, ni sur ce qu'on fait glisser dans un jeu.
+ */
+async function gesteChecks() {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'fr-FR',
+    userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1',
+  });
+  await context.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
+  const page = await context.newPage();
+  page.on('pageerror', (e) => errors.push(`geste retour : ${e.message}`));
+  const cdp = await context.newCDPSession(page);
+  const glisser = async ([x0, y0], [x1, y1]) => {
+    const doigt = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+    await doigt('touchStart', x0, y0);
+    for (let i = 1; i <= 6; i++) {
+      await doigt('touchMove', x0 + ((x1 - x0) * i) / 6, y0 + ((y1 - y0) * i) / 6);
+      await page.waitForTimeout(20); // un point par image, comme un vrai doigt
+    }
+    const fleche = await page.locator('.geste-retour.pret').count();
+    await doigt('touchEnd');
+    await page.waitForTimeout(150);
+    return fleche === 1;
+  };
+  const ecran = () => page.evaluate(() => document.querySelector('main').className);
+  const attendu = async (selecteur, quoi) => { if (!(await page.locator(selecteur).count())) fail(`geste retour : ${quoi} (${await ecran()} affiché)`); };
+  await page.goto(BASE);
+  await setStore(page, "store.profiles['alice'].grade = 'CP';");
+  await goProfile(page);
+  const etapes = await page.evaluate(() => history.length);
+  await page.click('[data-domain="maths"]');
+  await page.click('[data-levels="compter"]');
+  await page.click('.level-row[data-level="4"]');
+  await page.waitForSelector('.play .choices');
+  await glisser([200, 300], [380, 300]);
+  await attendu('.play', 'un geste au milieu de l’écran a quitté le jeu');
+  await page.click('.level-badge');
+  await page.waitForSelector('dialog[open]');
+  await glisser([4, 60], [200, 60]);
+  await attendu('.play:not(:has(dialog[open]))', 'la fenêtre du niveau devait se fermer, sans quitter le jeu');
+  if (!(await glisser([4, 120], [200, 130]))) fail('geste retour : la flèche ne s’est pas affichée');
+  await attendu('.levels, .domain', 'depuis un jeu, la liste était attendue');
+  if (!(await page.locator('.home').count())) await glisser([4, 300], [200, 300]);
+  if (!(await page.locator('.home').count())) await glisser([4, 300], [200, 300]);
+  await attendu('.home', 'l’accueil était attendu');
+  await glisser([4, 300], [200, 300]);
+  await attendu('.profiles', '« Qui joue ? » était attendu');
+  await glisser([4, 300], [200, 300]);
+  await attendu('.profiles', '« Qui joue ? » est le premier écran');
+  if (await page.evaluate(() => history.length) !== etapes) fail('geste retour : l’historique d’iOS est touché, son propre geste s’ajouterait');
+  // une étiquette à relier, amenée contre le bord : la faire glisser n'est pas un retour
+  await setStore(page, "store.profiles['alice'].grade = 'MS';");
+  await openGame(page, findGame('relier'));
+  await page.waitForSelector('.match-item');
+  await page.addStyleTag({ content: '.match-item { position: fixed !important; left: 0; top: 300px; width: 120px; }' });
+  await glisser([10, 320], [220, 320]);
+  await attendu('.play', 'faire glisser une étiquette a quitté le jeu');
+  await context.close();
+  console.log('✔ geste « précédent » dans l’app installée sur iPhone : depuis le bord gauche, écran par écran, jamais en faisant glisser une étiquette');
+}
+
 async function demoChecks() {
   const context = await newContext({ width: 375, height: 667 });
   // ce que la main a dessiné (touchers, glissés, étapes numérotées), noté au fil de l'eau
@@ -3429,6 +3489,8 @@ if ((!ONLY && PARTS.includes('scenario')) || ONLY?.includes('mise-a-jour')) awai
 if ((!ONLY && PARTS.includes('scenario')) || ONLY?.includes('fiches')) await checkFiches();
 // accessibilité : avec le parcours complet (PARTS=scenario), ou seule (PARTS=a11y, ou ONLY=a11y)
 if ((!ONLY && (PARTS.includes('scenario') || PARTS.includes('a11y'))) || ONLY?.includes('a11y')) await a11yChecks();
+// glisser depuis le bord : avec l'accessibilité et le parcours complet, ou seul (ONLY=geste)
+if ((!ONLY && (PARTS.includes('scenario') || PARTS.includes('a11y'))) || ONLY?.includes('geste')) await gesteChecks();
 // jamais de page vide : avec l'accessibilité et le parcours complet, ou seul (ONLY=secours)
 if ((!ONLY && (PARTS.includes('scenario') || PARTS.includes('a11y'))) || ONLY?.includes('secours')) await secoursChecks();
 // la main qui montre le geste : avec le parcours complet, ou seule (ONLY=demo)

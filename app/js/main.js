@@ -9,7 +9,7 @@ import { homeScreen } from './ecrans/accueil.js';
 import { profileScreen } from './ecrans/profils.js';
 import { emojiCouleur } from './emoji.js';
 import { store } from './etat.js';
-import { preparerPartie } from './partie/lancer.js';
+import { toutPreparer } from './partie/lancer.js';
 import { playSound, stopMusic, unlockAudio } from './sounds.js';
 import { loadNaturalVoice, unlockNaturalVoice } from './speech.js';
 import { prefetchVoices, voiceDownloadChanged, voiceProgressBar } from './voix-telechargement.js';
@@ -33,6 +33,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   let controlled = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (controlled) reloadWhenSafe();
+    else prefetchVoices(); // première visite : l'app vient d'être installée, la voix peut suivre
     controlled = true;
   });
   navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((registration) => {
@@ -59,4 +60,4 @@ loadNaturalVoice().then((ok) => {
   if (!ok) return;
   voiceDownloadChanged();
   setTimeout(prefetchVoices, 1500);
-}).finally(preparerPartie);
+}).finally(toutPreparer);

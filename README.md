@@ -360,10 +360,9 @@ Les consignes, les histoires, les nombres, les félicitations et environ 300 pr�
 dits par une **voix enregistrée à l'avance** avec Pocket TTS (Kyutai), bien plus naturelle que les
 voix de synthèse : une seule voix, Estelle, en français comme en anglais. Chaque phrase est dite d'un
 seul tenant, avec une petite pause entre les phrases ; les phrases rares sont dites par morceaux, mais
-toujours par Estelle. L'app télécharge en arrière-plan les sons utiles aux classes de vos
-enfants (17 à 74 Mo selon la classe), mais rien d'avance sur les données mobiles, quand le navigateur les
-signale (pas l'iPhone). *Réglages → Son et voix* montre où en est le téléchargement, et *Tout télécharger*
-prend les 154 Mo avant un voyage. Ensuite, la voix marche aussi en mode avion. Un prénom
+toujours par Estelle. L'app télécharge tous les sons en arrière-plan dès le premier lancement (154 Mo),
+ceux des classes de vos enfants d'abord ; seul l'économiseur de données de l'appareil l'en empêche.
+*Réglages → Son et voix* montre où en est le téléchargement. Ensuite, la voix marche aussi en mode avion. Un prénom
 peu courant, ou un son pas encore téléchargé, est dit par la voix de l'appareil, comme quand on coupe
 *Réglages → Son et voix → Voix naturelle*.
 

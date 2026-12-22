@@ -9,7 +9,8 @@ Interface et commentaires en français.
 - Architecture : `main.js` ne fait que démarrer. `etat.js` (données), `ecran.js`, `barre.js`, `navigation.js`
   (affichage, retour), `ecrans/` (profils, accueil, rubriques, duo, récompenses), `partie/` (déroulement d'un jeu),
   `zones/` (façons de répondre), `parents/` (espace parents), `games/` (les jeux). Un fichier par rôle, pas de fourre-tout.
-- Chargement à la demande : le premier écran ne charge ni jeu, ni espace parents, ni outil. Depuis `ecrans/`, passer par
+- Chargement : le premier écran ne charge ni jeu, ni espace parents, ni outil ; `toutPreparer` (`partie/lancer.js`) charge
+  ensuite tout en arrière-plan, pour ne jamais attendre pendant qu'on joue. Depuis `ecrans/`, passer par
   `partie/lancer.js` (`startSession`, `parentGate`…), jamais par un import direct. L'app lit la fiche des jeux dans
   `jeux.js` / `catalogue.js` ; `games/index.js` (tous les jeux) ne sert qu'aux scripts et aux tests.
 - Jamais de page vide : `secours.js` (script à part, sans import) recharge la page si un fichier du démarrage n'arrive
@@ -20,6 +21,7 @@ Interface et commentaires en français.
   `production` avance et Cloudflare Pages la publie (https://fun.ermdx.app). Ne jamais pousser sur `production`.
 - Navigation : chaque écran a son bouton Retour en haut à gauche (`topBar({ onBack })` ou `cornerActions`), marqué
   `data-retour` ; le bouton Retour du navigateur et le geste d'Android font la même chose (`navigation.js`).
+  Dans l'app installée sur iPhone, glisser depuis le bord gauche aussi (`geste-retour.js`, `ONLY=geste`).
 - Vie privée : toute donnée nouvelle, gardée ou envoyée, se décrit dans `parents/vie-privee.js` (et la date
   `APP.viePrivee`), et s'efface avec « Tout effacer » (`effacement.js`). Rien ne part de l'appareil.
 - Styles : `css/`, un fichier par sujet, chargés dans l'ordre de `index.html` (l'ordre compte). Couleurs et arrondis
@@ -46,8 +48,8 @@ Interface et commentaires en français.
   consigne sont mis bout à bout (MP3 sans en-tête, 32 kbit/s, débit constant) et joués d'un trait.
   Écrire les consignes en phrases entières : pas `['Écris la lettre', lettre, '!']` mais `` `Écris la lettre ${nom}.` ``
   (un mot à écouter seul reste à part : `['Touche le mot :', mot]`).
-  Les sons ont leur propre cache. L'app ne télécharge d'avance que ceux des classes des enfants
-  (`app/voix/classes.json`, écrit par `scripts/voix/classes.mjs` ; `voix-telechargement.js`), ou tout, à la demande.
+  Les sons ont leur propre cache. L'app les télécharge tous dès le premier lancement, ceux des classes des enfants
+  d'abord (`app/voix/classes.json`, écrit par `scripts/voix/classes.mjs` ; `voix-telechargement.js`).
   Après avoir ajouté ou changé des phrases : `node scripts/voix/phrases.mjs`, pousser (le workflow « Voix
   naturelle » fabrique et contrôle les sons sur GitHub : hauteur, débit, diction vérifiée par Whisper,
   prononciation phonème par phonème par `phonemes.py`), puis
