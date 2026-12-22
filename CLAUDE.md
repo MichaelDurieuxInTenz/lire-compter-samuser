@@ -12,6 +12,8 @@ Interface et commentaires en français.
 - Chargement à la demande : le premier écran ne charge ni jeu, ni espace parents, ni outil. Depuis `ecrans/`, passer par
   `partie/lancer.js` (`startSession`, `parentGate`…), jamais par un import direct. L'app lit la fiche des jeux dans
   `jeux.js` / `catalogue.js` ; `games/index.js` (tous les jeux) ne sert qu'aux scripts et aux tests.
+- Jamais de page vide : `secours.js` (script à part, sans import) recharge la page si un fichier du démarrage n'arrive
+  pas, puis affiche un message ; le service worker lit chaque fichier en entier avant de le donner (`ONLY=secours`).
 - `npm run preparer` après tout changement dans `app/` : il écrit `catalogue.js`, les `modulepreload` de `index.html`,
   et dans `sw.js` la liste des fichiers, leurs empreintes et `VERSION`. Ne rien y changer à la main (les tests vérifient).
 - Publication : une fusion sur `master` lance la série complète de tests (`production.yml`) ; si tout passe, la branche

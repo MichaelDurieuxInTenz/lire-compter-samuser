@@ -17,6 +17,7 @@ export const CHANGELOG = [
     date: '2026-12-22',
     changes: [
       'Toute première visite : Estelle parle dès la première consigne, sans attendre la fin de l’installation.',
+      'Si un fichier n’arrive pas au démarrage, l’app se recharge toute seule au lieu de laisser une page vide.',
     ],
   },
   {

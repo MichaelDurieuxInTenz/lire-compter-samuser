@@ -27,11 +27,12 @@ async function charger(nom) {
  * touché autre chose), on n'y revient pas. Sans réseau, un message le dit. Si l'app vient d'être mise à jour,
  * la page est rechargée (sur l'accueil) plutôt que de mélanger deux versions.
  */
-function attendre(chargement, suite) {
+function attendre(charge, suite) {
   if (versionDepassee()) return location.reload();
   const ecran = app.querySelector('main');
   document.body.classList.add('chargement');
-  return chargement.then(() => true, () => false).then((ok) => {
+  // un chargement interrompu est tenté une deuxième fois
+  return charge().catch(charge).then(() => true, () => false).then((ok) => {
     document.body.classList.remove('chargement');
     if (app.querySelector('main') !== ecran) return;
     if (ok) suite();
@@ -48,7 +49,7 @@ function prevenir() {
 
 const aLaDemande = (module, fonction) => (...args) => {
   if (charges[module]) charges[module][fonction](...args);
-  else attendre(charger(module), () => charges[module][fonction](...args));
+  else attendre(() => charger(module), () => charges[module][fonction](...args));
 };
 
 export const parentGate = aLaDemande('barriere', 'parentGate');
@@ -63,13 +64,13 @@ export function startSession(jeu, options) {
   const ids = jeu.jeux || [jeu.id];
   const lancer = () => charges.partie.startSession(jeu, options);
   if (charges.partie && ids.every(estCharge)) lancer();
-  else attendre(Promise.all([charger('partie'), chargerJeux(ids)]), lancer);
+  else attendre(() => Promise.all([charger('partie'), chargerJeux(ids)]), lancer);
 }
 
 /** Fait `suite` une fois le contenu de tous les jeux chargé (fiches à imprimer, vérification de l'affichage). */
 export function avecTousLesJeux(suite) {
   if (GAMES.every((jeu) => estCharge(jeu.id))) suite();
-  else attendre(chargerJeux(), suite);
+  else attendre(() => chargerJeux(), suite);
 }
 
 /** D'avance, une fois l'écran affiché et l'appareil tranquille : de quoi commencer une partie sans attendre. */

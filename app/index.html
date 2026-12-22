@@ -23,6 +23,8 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preload" href="fonts/andika-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/andika-700.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- avant tout le reste : recharge la page si un fichier n’arrive pas -->
+  <script src="js/secours.js"></script>
   <!-- les styles : l’ordre compte (à force égale, la dernière règle l’emporte) -->
   <link rel="stylesheet" href="css/socle.css">
   <link rel="stylesheet" href="css/partie.css">
@@ -52,6 +54,7 @@
   <link rel="stylesheet" href="css/outils-numeration.css">
   <link rel="stylesheet" href="css/outils-temps.css">
   <link rel="stylesheet" href="css/outils-formes.css">
+  <link rel="stylesheet" href="css/secours.css">
   <script type="module" src="js/main.js"></script>
   <!-- modules du premier écran, demandés ensemble : liste écrite par npm run preparer -->
   <link rel="modulepreload" href="js/a11y-jeux.js">

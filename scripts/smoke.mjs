@@ -17,6 +17,7 @@
 //                  les jeux, au premier niveau, à celui du milieu et au dernier ; A11Y=contrast,calm… ajoute
 //                  d'autres réglages)
 //         ONLY=a11y   (seulement toucher sans glisser, clavier, sous-titres ; PARTS=a11y y ajoute contrastes et axe-core)
+//         ONLY=secours (seulement : jamais de page vide, si un fichier n'arrive pas)
 //         ONLY=demo   (seulement la main qui montre le geste au premier lancement)
 //         ONLY=fiches   (seulement les fiches à imprimer : aperçu, plusieurs jeux, impression A4 en PDF)
 //         ECHANTILLON=1 PARTS=layout npm run test:e2e   (contrôle rapide de chaque pull request : 6 écrans types,
@@ -160,6 +161,8 @@ async function newContext(viewport) {
     // tout ce que la règle de sécurité (CSP) bloque est une erreur
     document.addEventListener('securitypolicyviolation', (e) => console.error(`CSP ${e.violatedDirective} ${e.blockedURI}`));
   });
+  // une page rechargée par js/secours.js : pas une erreur, mais dit dans le journal du test
+  context.on('console', (msg) => { if (msg.text().startsWith('Secours : ')) console.log(`ℹ ${msg.text()}`); });
   context.on('console', (msg) => { if (msg.text().startsWith('CSP ')) errors.push(msg.text()); });
   return context;
 }
@@ -191,8 +194,12 @@ async function setStore(page, code) {
 
 /** Ouvre l'app sur l'écran « Qui joue ? ». */
 async function goProfiles(page, url = BASE) {
+  const rates = []; // les fichiers qui n'arrivent pas : dits si l'écran ne s'affiche pas
+  const noter = (r) => rates.push(`${new URL(r.url()).pathname} (${r.failure()?.errorText})`);
+  page.on('requestfailed', noter);
   await page.goto(url);
-  await page.waitForSelector('.profiles, .home');
+  await page.waitForSelector('.profiles, .home').catch(() => fail(`« Qui joue ? » ne s'affiche pas ; fichiers en échec : ${rates.join(', ') || 'aucun'} ; erreurs : ${errors.join(' ; ') || 'aucune'}`));
+  page.off('requestfailed', noter);
   if (await page.locator('.home').count()) await page.click('.profile-chip');
   await page.waitForSelector('.profiles');
 }
@@ -3067,6 +3074,45 @@ async function a11yChecks() {
  * mode calme ou avec « réduire les animations » ; rien pour un choix multiple simple.
  * (Le parcours de tous les jeux, PARTS=scenario, se joue aussi avec la main au premier lancement.)
  */
+/**
+ * Jamais de page vide (js/secours.js) : un fichier du démarrage qui n'arrive pas fait recharger la page ; s'il
+ * n'arrive jamais, un message et un bouton. Même chose pour un fichier demandé en route : tenté deux fois.
+ */
+async function secoursChecks() {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'fr-FR', serviceWorkers: 'block' });
+  const page = await context.newPage();
+  let echecs = 0; // combien de fois encore le fichier est interrompu
+  let demandes = 0;
+  const couper = (fichier) => context.route(`**/${fichier}`, (route) => {
+    demandes++;
+    return echecs-- > 0 ? route.abort('aborted') : route.continue();
+  });
+  for (const fichier of ['js/navigation.js', 'js/main.js', 'css/socle.css']) {
+    await couper(fichier);
+    [echecs, demandes] = [1, 0];
+    await page.goto(BASE);
+    await page.waitForSelector('.welcome', { timeout: 10000 }).catch(() => fail(`secours : ${fichier} interrompu une fois, la page reste vide`));
+    await page.waitForFunction(() => !sessionStorage.getItem('lire-et-compter:secours'));
+    if (demandes < 2) fail(`secours : ${fichier} interrompu, la page n'a pas été rechargée`);
+    if (fichier.endsWith('.css')) continue;
+    [echecs, demandes] = [Infinity, 0];
+    await page.goto(BASE);
+    await page.waitForSelector('.secours button', { timeout: 10000 }).catch(() => fail(`secours : ${fichier} n'arrive jamais, pas de message`));
+    if (demandes > 6) fail(`secours : ${demandes} demandes de ${fichier}, la page se recharge sans fin`);
+    await checkLayout(page, 'secours');
+    echecs = 0;
+    await page.click('.secours button');
+    await page.waitForSelector('.welcome');
+  }
+  // une partie : son fichier est interrompu une fois
+  await couper('js/parents/vie-privee.js');
+  [echecs, demandes] = [1, 0];
+  await page.click('[data-vie-privee]');
+  await page.waitForSelector('.screen.vie-privee, [data-title="Vie privée"]', { timeout: 8000 }).catch(() => fail('secours : un écran interrompu une fois ne s’ouvre pas'));
+  await context.close();
+  console.log('✔ secours : un fichier interrompu fait recharger la page ; s’il n’arrive jamais, un message et « Réessayer »');
+}
+
 async function demoChecks() {
   const context = await newContext({ width: 375, height: 667 });
   // ce que la main a dessiné (touchers, glissés, étapes numérotées), noté au fil de l'eau
@@ -3383,6 +3429,8 @@ if ((!ONLY && PARTS.includes('scenario')) || ONLY?.includes('mise-a-jour')) awai
 if ((!ONLY && PARTS.includes('scenario')) || ONLY?.includes('fiches')) await checkFiches();
 // accessibilité : avec le parcours complet (PARTS=scenario), ou seule (PARTS=a11y, ou ONLY=a11y)
 if ((!ONLY && (PARTS.includes('scenario') || PARTS.includes('a11y'))) || ONLY?.includes('a11y')) await a11yChecks();
+// jamais de page vide : avec l'accessibilité et le parcours complet, ou seul (ONLY=secours)
+if ((!ONLY && (PARTS.includes('scenario') || PARTS.includes('a11y'))) || ONLY?.includes('secours')) await secoursChecks();
 // la main qui montre le geste : avec le parcours complet, ou seule (ONLY=demo)
 if ((!ONLY && !PLAY && PARTS.includes('scenario')) || ONLY?.includes('demo')) await demoChecks();
 
