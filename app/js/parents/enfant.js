@@ -8,7 +8,7 @@ import { applySettings, save, store } from '../etat.js';
 import { outilsDeLEnfant, RUBRIQUE_OUTILS } from '../outils.js';
 import { squarePhoto } from '../photo.js';
 import { featuredGames, MAX_FEATURED, programFor } from '../programs.js';
-import { avatar, h } from '../render.js';
+import { avatar, h } from '../render-base.js';
 import { etatSons, sonsCard } from '../sons-vus.js';
 import { GRADES, removeChild, resetChild } from '../storage.js';
 import { choiceSetting, fold } from './champs.js';

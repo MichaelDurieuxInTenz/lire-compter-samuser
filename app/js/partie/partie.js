@@ -5,16 +5,17 @@ import { a11y } from '../a11y.js';
 import { barIcon, topBar } from '../barre.js';
 import { app, frenchSpacing } from '../commun.js';
 import { hasDemo, playDemo, stillDemo, stopDemo } from '../demo.js';
-import { currentSeason, show } from '../ecran.js';
+import { auChangement, currentSeason, show } from '../ecran.js';
 import { pauseScreen } from '../ecrans/accueil.js';
 import { duoScoreboard } from '../ecrans/duo.js';
 import { domainScreen, palierMap } from '../ecrans/rubrique.js';
 import { access, child, me, rng, save, say, store } from '../etat.js';
 import { chronoOn, questionsPerSession, untimedQuestion } from '../games/chrono.js';
-import { findGame } from '../games/index.js';
+import { findGame } from '../jeux.js';
 import { contexteSons } from '../graphemes.js';
 import { levelRange, nearestLevel } from '../programs.js';
-import { avatar, h, readable, renderStage, setAides } from '../render.js';
+import { readable, renderStage, setAides } from '../render.js';
+import { avatar, h } from '../render-base.js';
 import { historique, noter, questionSuivante } from '../repetition.js';
 import { suivreQuestion } from '../sous-titres.js';
 import { demoSeen, gameStats, markDemoSeen } from '../storage.js';
@@ -33,6 +34,8 @@ import { runChrono } from './chrono.js';
 import { finishSession } from './fin.js';
 import { readStory } from './histoire.js';
 import { enableCounting } from './reponses.js';
+
+auChangement.add(stopDemo); // la main qui montre le geste ne reste pas sur l'écran suivant
 
 export function startSession(game, { level, back, total, duo } = {}) {
   if (!duo && timeIsUp()) return pauseScreen(); // à deux, le temps de chacun est vérifié avant (tryDuo)

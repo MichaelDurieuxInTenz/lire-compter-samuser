@@ -4,7 +4,8 @@ import { keyButton } from '../commun.js';
 import { rng, say } from '../etat.js';
 import { markCorrect, markWrong, nudge } from '../partie/reponses.js';
 import { shuffle } from '../random.js';
-import { colorName, emojiColorName, h } from '../render.js';
+import { colorName, emojiColorName } from '../render.js';
+import { h } from '../render-base.js';
 import { playSound } from '../sounds.js';
 
 // ---- Le puzzle : toucher deux pièces pour les échanger

@@ -382,6 +382,6 @@ test('l’encart est affiché après la première erreur seulement, et ses fichi
   const main = sourceApp();
   assert.match(main, /session\.attempts === 0 && message === 'Essaie encore !' && !session\.chrono \? explain\(q\)/);
   const sw = readFileSync(new URL('../app/sw.js', import.meta.url), 'utf8');
-  for (const file of ['./js/explications.js', './js/explications-rendu.js', './css/explications.css']) assert.ok(sw.includes(`'${file}'`), file);
+  for (const file of ['js/explications.js', 'js/explications-rendu.js', 'css/explications.css']) assert.ok(sw.includes(`'${file}'`), file);
   assert.match(readFileSync(new URL('../app/index.html', import.meta.url), 'utf8'), /css\/explications\.css/);
 });

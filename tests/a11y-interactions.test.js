@@ -11,6 +11,7 @@ import {
   CAPTION_HIDDEN, DRAG_WORDS, captionPart, gameListenOnly, isListenOnly, levelListenOnly, playableQuestion, tapQuestion, tapText, withoutListenOnly,
 } from '../app/js/a11y-jeux.js';
 import { onCaption, setSpeechEnabled, speak } from '../app/js/speech.js';
+import './jeux-charges.js';
 
 const CONTEXT = { name: 'Lou', season: 'printemps' };
 const SAMPLES = 40;

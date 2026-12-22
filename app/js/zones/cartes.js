@@ -4,7 +4,8 @@ import { keyButton } from '../commun.js';
 import { zoneName } from '../data/carte-data.js';
 import { bodySvg, voiciPartie } from '../games/corps.js';
 import { markCorrect, markWrong, nudge } from '../partie/reponses.js';
-import { flagElement, h, mapElement } from '../render.js';
+import { flagElement, mapElement } from '../render.js';
+import { h } from '../render-base.js';
 import { playSound } from '../sounds.js';
 
 // ---- La carte du monde : toucher un continent, un océan, un pays, une capitale

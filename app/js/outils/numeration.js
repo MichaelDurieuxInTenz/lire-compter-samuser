@@ -5,7 +5,7 @@
 // consigne qui en contient un porte aussi `dit`, ce que la voix doit dire (« 4 mille 725 ») :
 // lue telle quelle, l'espace ferait dire « 4 » puis « 725 ».
 
-import { h } from '../render.js';
+import { h } from '../render-base.js';
 import { pick, randInt } from '../random.js';
 import { dit, ecrit } from '../games/ce2.js';
 

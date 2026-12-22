@@ -3,7 +3,7 @@
 import { CAPTION_HIDDEN, captionPart } from './a11y-jeux.js';
 import { app, frenchSpacing } from './commun.js';
 import { access, child } from './etat.js';
-import { h } from './render.js';
+import { h } from './render-base.js';
 import { onCaption } from './speech.js';
 
 // ---- Sous-titres : tout ce que dit Estelle est aussi écrit, dans un bandeau en bas de l'écran

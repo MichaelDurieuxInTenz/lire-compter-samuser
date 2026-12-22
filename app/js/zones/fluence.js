@@ -5,7 +5,8 @@ import { access, say } from '../etat.js';
 import { formatChrono, spokenChrono } from '../games/chrono.js';
 import { FLUENCE_SECONDS, fluenceScore, fluenceSeconds } from '../games/fluence.js';
 import { endFluence } from '../partie/fin.js';
-import { h, readable } from '../render.js';
+import { readable } from '../render.js';
+import { h } from '../render-base.js';
 import { playSound } from '../sounds.js';
 
 // ---- Lire à voix haute (fluence) : un adulte assis à côté de l'enfant lance la lecture d'une minute

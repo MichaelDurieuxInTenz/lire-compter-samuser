@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GAMES, DOMAINS, findGame } from '../app/js/games/index.js';
-import { CALC_PALIERS, CALC_FORMATS, equationHolds } from '../app/js/games/maths.js';
+import { CALC_FORMATS, equationHolds } from '../app/js/games/maths.js';
+import { CALC_PALIERS } from '../app/js/games/paliers.js';
 import { areNeighbours, canMove } from '../app/js/games/labyrinthes.js';
 import { clockLabel, countSolutions, solvesBySingles, sudokuAllows } from '../app/js/games/maths-extra.js';
 import { TEXT_DATA } from '../app/js/games/textes.js';

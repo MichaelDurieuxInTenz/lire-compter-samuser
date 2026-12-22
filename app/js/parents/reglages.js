@@ -7,7 +7,7 @@ import { APP } from '../config.js';
 import { show } from '../ecran.js';
 import { installSteps } from '../ecrans/installation.js';
 import { applySettings, save, say, store } from '../etat.js';
-import { avatar, h } from '../render.js';
+import { avatar, h } from '../render-base.js';
 import { dateEnClair } from '../sauvegarde.js';
 import { stopMusic } from '../sounds.js';
 import { GRADES } from '../storage.js';

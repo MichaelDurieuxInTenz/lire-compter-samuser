@@ -5,7 +5,8 @@ import { access, say } from '../etat.js';
 import { dit, ecrit } from '../games/ce2.js';
 import { equationHolds } from '../games/maths.js';
 import { markCorrect, markWrong } from '../partie/reponses.js';
-import { colorName, h, renderChoiceContent } from '../render.js';
+import { colorName, renderChoiceContent } from '../render.js';
+import { h } from '../render-base.js';
 import { playSound } from '../sounds.js';
 
 // ---- Choix multiple

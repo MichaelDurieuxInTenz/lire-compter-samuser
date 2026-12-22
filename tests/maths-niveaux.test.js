@@ -6,6 +6,7 @@ import { findGame } from '../app/js/games/index.js';
 import { equationHolds } from '../app/js/games/maths.js';
 import { PROGRAMS } from '../app/js/programs.js';
 import { createRng } from '../app/js/random.js';
+import './jeux-charges.js';
 
 const RUNS = 200;
 

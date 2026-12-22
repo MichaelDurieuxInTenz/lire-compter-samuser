@@ -7,7 +7,7 @@ import { stopStoryAudio } from './audio-histoires.js';
 import { makeCharacter } from './characters.js';
 import { programForChild } from './programs.js';
 import { createRng } from './random.js';
-import { setProfiles } from './render.js';
+import { setProfiles } from './render-base.js';
 import { setSoundsEnabled } from './sounds.js';
 import { setNaturalVoice, setSpeechEnabled, setSpeechNames, setVoicePreferences, speak } from './speech.js';
 import { loadStore, saveStore } from './storage.js';

@@ -4004,3 +4004,7 @@ body.a11y-contrast { --page-bg: #fff !important; background: #fff !important; co
 .backup-secret[hidden] { display: none; }
 .backup-secret .text-input { width: 100%; max-width: 26rem; }
 .backup-protege:empty { display: none; }
+
+/* ---- Un écran qui se charge (partie/lancer.js) ---- */
+.chargement { cursor: progress; }
+.hors-ligne { position: fixed; z-index: 50; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: min(92vw, 420px); margin: 0; padding: 14px 20px; border-radius: 18px; background: #2b2440; color: #fff; font-size: 17px; font-weight: 700; text-align: center; }

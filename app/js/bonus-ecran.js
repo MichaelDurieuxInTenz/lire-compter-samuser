@@ -3,7 +3,7 @@
 // avatar, keyButton, rng, starCounter, shuffle, calme (mode calme ou sans chrono : jeux de rapidité plus lents),
 // quitter (ce qu'il faut arrêter en quittant l'écran), back (retour après le jeu bonus).
 
-import { h } from './render.js';
+import { h } from './render-base.js';
 import { pick } from './random.js';
 import { playNote, playSound } from './sounds.js';
 import {

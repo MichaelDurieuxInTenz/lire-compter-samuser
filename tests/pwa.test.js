@@ -2,16 +2,50 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { fichiersDeLApp } from '../scripts/precache.mjs';
+import * as app from '../app/js/jeux.js';
+import { catalogue, fichiersDeLApp, modulesDuDemarrage, pageAvecModules, serviceWorker } from '../scripts/preparer.mjs';
 import { sourceApp } from './aides-source.js';
 
 const APP = new URL('../app/', import.meta.url).pathname;
-test('le service worker met en cache tous les fichiers de l’app (et seulement eux)', () => {
-  const sw = readFileSync(join(APP, 'sw.js'), 'utf8');
-  const list = sw.match(/const PRECACHE = \[([\s\S]*?)\];/)[1];
-  const cached = [...list.matchAll(/'\.\/([^']*)'/g)].map((m) => m[1]).filter(Boolean);
+const lire = (nom) => readFileSync(join(APP, nom), 'utf8');
+const relancer = 'lancer npm run preparer';
+
+test('le service worker garde tous les fichiers de l’app (et seulement eux), avec leur empreinte à jour', () => {
+  const sw = lire('sw.js');
+  const cached = [...sw.match(/const FICHIERS = \{([\s\S]*?)\n\};/)[1].matchAll(/'([^']+)': '[0-9a-f]{12}'/g)].map((m) => m[1]);
   // les sons de la voix naturelle sont téléchargés à part, en paquets (cache des voix, voir voix.test.js)
-  assert.deepEqual([...cached].sort(), fichiersDeLApp(), 'npm run precache met la liste à jour');
+  assert.deepEqual(cached.sort(), fichiersDeLApp(), relancer);
+  assert.ok(serviceWorker(sw) === sw, relancer);
+});
+
+test('une ligne changée dans sw.js change aussi la version', () => {
+  const version = (code) => serviceWorker(code).match(/const VERSION = '([^']+)'/)[1];
+  assert.notEqual(version(lire('sw.js')), version(`${lire('sw.js')}\n// autre`));
+});
+
+test('catalogue et modules du premier écran à jour ; le contenu des jeux n’est pas chargé au démarrage', async () => {
+  assert.ok(await catalogue() === lire('js/catalogue.js'), relancer);
+  assert.ok(pageAvecModules(lire('index.html')) === lire('index.html'), relancer);
+  const modules = modulesDuDemarrage();
+  assert.ok(modules.includes('js/catalogue.js') && modules.includes('js/ecrans/accueil.js'));
+  const jeux = modules.filter((f) => f.startsWith('js/games/') || f.startsWith('js/outils/') || f.startsWith('js/parents/'));
+  assert.deepEqual(jeux, ['js/games/paliers.js', 'js/parents/champs.js', 'js/parents/sauvegarde.js']);
+  assert.ok(modules.length < 60, `${modules.length} modules au démarrage`);
+});
+
+test('catalogue : mêmes jeux et mêmes fiches que games/index.js, contenu chargé à la demande', async () => {
+  const complet = await import('../app/js/games/index.js');
+  assert.deepEqual(app.GAMES.map((j) => j.id), complet.GAMES.map((j) => j.id));
+  const [a, b] = app.GAMES;
+  assert.equal(app.estCharge(a.id), false);
+  await app.chargerJeux([a.id]);
+  assert.equal(app.findGame(a.id).generate, complet.findGame(a.id).generate);
+  assert.ok(b.fichier);
+  await app.chargerJeux();
+  for (const jeu of complet.GAMES) {
+    assert.equal(app.findGame(jeu.id).generate, jeu.generate, jeu.id);
+    assert.equal(app.findGame(jeu.id).badge, jeu.badge, jeu.id);
+  }
 });
 
 test('hors ligne : un fichier de l’app est cherché dans le cache de l’app seul, un son par son adresse exacte', () => {
@@ -28,8 +62,8 @@ test('mises à jour : chaque fichier de l’app est redemandé au serveur, l’a
   const sw = readFileSync(join(APP, 'sw.js'), 'utf8');
   // sans « no-cache », le navigateur resservait sa copie (gardée jusqu'à 4 h par le serveur) : une app
   // de l'écran d'accueil restait sur l'ancienne version (scripts/smoke.mjs, checkUpdate, le vérifie aussi)
-  assert.match(sw, /fetch\(event\.request, \{ cache: 'no-cache' \}\)/);
-  assert.match(sw, /new Request\(file, \{ cache: 'reload' \}\)/, 'nouvelle version mise en cache depuis le serveur');
+  assert.match(sw, /telecharger\(fichier, essai \? 'reload' : 'no-cache'\)/);
+  assert.match(lire('js/main.js'), /register\('\.\/sw\.js', \{ updateViaCache: 'none' \}\)/);
   assert.match(sw, /self\.skipWaiting\(\)/);
   assert.match(sw, /self\.clients\.claim\(\)/);
   const main = sourceApp();

@@ -4,12 +4,11 @@ import { a11y, applyA11y } from './a11y.js';
 import { stopStoryAudio } from './audio-histoires.js';
 import { app, isStandalone } from './commun.js';
 import { APP } from './config.js';
-import { stopDemo } from './demo.js';
 import { child, rng, store } from './etat.js';
 import { ceNavigateur } from './installation.js';
 import { creerNavigation } from './navigation.js';
 import { pick, randInt } from './random.js';
-import { h } from './render.js';
+import { h } from './render-base.js';
 import { setSoundsSoft, startMusic, stopMusic } from './sounds.js';
 import { clearCaption } from './sous-titres.js';
 import { stopSpeaking } from './speech.js';
@@ -45,6 +44,9 @@ function suivreNavigation() {
   navigation.affiche([main.classList[1], title, page, game].join(' '), niveau);
 }
 
+/** À arrêter à chaque changement d'écran, quel qu'il soit : la main qui montre le geste (demo.js)… */
+export const auChangement = new Set();
+
 let leaveScreen = null; // ce qu'il faut arrêter en quittant l'écran affiché (le micro…)
 
 /** Ce qu'il faut arrêter en quittant l'écran affiché : le micro, un minuteur… */
@@ -58,6 +60,8 @@ export function quandOnQuitte(stop) {
  * l'espace parents : alors, dès qu'on revient à l'un de ces deux écrans.
  */
 let reloadPending = false;
+/** Une nouvelle version a pris la suite : les fichiers pas encore chargés viendraient d'elle, pas de celle-ci. */
+export const versionDepassee = () => reloadPending;
 const safeToReload = () => Boolean(app.querySelector(':scope > main.screen.profiles:not(.duo-pick), :scope > main.screen.home'));
 
 export function reloadWhenSafe() {
@@ -68,7 +72,7 @@ export function reloadWhenSafe() {
 export function show(...children) {
   stopSpeaking();
   stopStoryAudio();
-  stopDemo(); // la main qui montre le geste (demo.js) ne reste pas sur l'écran suivant
+  for (const arreter of auChangement) arreter();
   if (leaveScreen) {
     const leave = leaveScreen;
     leaveScreen = null;

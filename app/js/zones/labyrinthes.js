@@ -4,7 +4,7 @@ import { arrowKeys, SVG_NS } from '../commun.js';
 import { access, say } from '../etat.js';
 import { canMove, impasse, polarCell, ringOffsets, solveLinks, solveMaze } from '../games/labyrinthes.js';
 import { markCorrect, markWrong } from '../partie/reponses.js';
-import { h } from '../render.js';
+import { h } from '../render-base.js';
 import { playSound } from '../sounds.js';
 
 // ---- Labyrinthe : glisser le doigt, toucher une case, ou les flèches

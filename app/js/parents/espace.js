@@ -10,7 +10,8 @@ import { profileScreen } from '../ecrans/profils.js';
 import { applySettings, save, store } from '../etat.js';
 import { fichesScreen } from '../fiches-ecran.js';
 import { icon } from '../icones.js';
-import { avatar, h } from '../render.js';
+import { avecTousLesJeux } from '../partie/lancer.js';
+import { avatar, h } from '../render-base.js';
 import { addChild, GRADES, MAX_CHILDREN } from '../storage.js';
 import { childEditScreen } from './enfant.js';
 import { settingsTab } from './reglages.js';
@@ -35,7 +36,7 @@ export function parentsScreen({ tab = 'suivi', childId, message = '' } = {}) {
 
 /** Fiches à imprimer (fiches-ecran.js) : ouvertes depuis le Suivi d'un enfant ou les Réglages. */
 export function openFiches(childId, tab = 'suivi') {
-  fichesScreen({ store, show, topBar, childId, onBack: () => parentsScreen({ tab, childId }) });
+  avecTousLesJeux(() => fichesScreen({ store, show, topBar, childId, onBack: () => parentsScreen({ tab, childId }) }));
 }
 
 /** Le Suivi d'un enfant : les fiches à imprimer, sur une ligne. */

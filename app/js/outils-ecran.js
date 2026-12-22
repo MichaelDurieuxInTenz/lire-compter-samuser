@@ -4,7 +4,7 @@
 // show, topBar, say, me, child, frenchSpacing, onBack (retour à l'accueil), quitter (ce qu'il faut
 // arrêter en quittant l'écran).
 
-import { h } from './render.js';
+import { h } from './render-base.js';
 import { createRng, pick } from './random.js';
 import { playSound } from './sounds.js';
 import { aDesDefis, estVide, FAMILLES, outilsDeLEnfant, PHRASES_OUTILS, RUBRIQUE_OUTILS, trouverOutil } from './outils.js';

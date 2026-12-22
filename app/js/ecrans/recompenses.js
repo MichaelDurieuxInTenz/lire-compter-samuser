@@ -2,13 +2,13 @@
 
 import { a11y } from '../a11y.js';
 import { starCounter, topBar } from '../barre.js';
-import { menuBonus } from '../bonus-ecran.js';
 import { ACCESSORIES, SHIRTS } from '../characters.js';
 import { frenchSpacing, keyButton } from '../commun.js';
 import { quandOnQuitte, show } from '../ecran.js';
 import { applySettings, child, me, rng, save, say, store } from '../etat.js';
+import { menuBonus } from '../partie/lancer.js';
 import { shuffle } from '../random.js';
-import { avatar, h } from '../render.js';
+import { avatar, h } from '../render-base.js';
 import { starsToNextSticker, STICKERS, stickersUnlocked } from '../rewards.js';
 import { playSound } from '../sounds.js';
 import { speak } from '../speech.js';

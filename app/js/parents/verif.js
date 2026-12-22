@@ -6,10 +6,11 @@ import { app } from '../commun.js';
 import { APP } from '../config.js';
 import { show } from '../ecran.js';
 import { child, store } from '../etat.js';
-import { findGame } from '../games/index.js';
+import { findGame } from '../jeux.js';
+import { avecTousLesJeux } from '../partie/lancer.js';
 import { nextQuestion } from '../partie/partie.js';
 import { levelRange } from '../programs.js';
-import { h } from '../render.js';
+import { h } from '../render-base.js';
 import { historique } from '../repetition.js';
 import { GRADES } from '../storage.js';
 import { cetAppareil, ecransAVerifier, mesurerEcran, rapportTexte } from '../verif-affichage.js';
@@ -125,9 +126,9 @@ export function verifCard() {
     h('h2', {}, 'Vérifier l’affichage sur cet appareil'),
     h('p', { class: 'muted small' }, 'L’app fait défiler chaque niveau des jeux sur cet écran et signale ce qui dépasse (un texte trop large, une réponse sous le bas de l’écran). Rien n’est dit ni enregistré. Tournez l’appareil puis recommencez pour vérifier l’autre sens.'),
     h('div', { class: 'backup-actions' },
-      h('button', { class: 'big-btn primary', type: 'button', 'data-verif': 'enfants', onclick: () => verifierAffichage(classesEnfants) },
+      h('button', { class: 'big-btn primary', type: 'button', 'data-verif': 'enfants', onclick: () => avecTousLesJeux(() => verifierAffichage(classesEnfants)) },
         `Classes des enfants (${classesEnfants.map((c) => GRADES[c]).join(', ')})`),
-      h('button', { class: 'big-btn', type: 'button', 'data-verif': 'toutes', onclick: () => verifierAffichage(Object.keys(GRADES)) }, 'Toutes les classes')));
+      h('button', { class: 'big-btn', type: 'button', 'data-verif': 'toutes', onclick: () => avecTousLesJeux(() => verifierAffichage(Object.keys(GRADES))) }, 'Toutes les classes')));
 }
 
 /** Le résultat de la vérification, et le rapport à partager (sans aucun prénom). */

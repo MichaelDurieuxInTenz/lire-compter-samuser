@@ -2,7 +2,7 @@
 // connexion ; les autres viennent du réseau au moment d'être dits, ou d'avance sur demande des parents.
 
 import { store } from './etat.js';
-import { h } from './render.js';
+import { h } from './render-base.js';
 import { clipsFor, isNaturalVoiceOn, naturalVoiceFiles, naturalVoicePacks } from './speech.js';
 
 const VOICE_CACHE = 'lire-et-compter-voix-2'; // le même que dans sw.js

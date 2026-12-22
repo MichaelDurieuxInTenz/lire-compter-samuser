@@ -3,7 +3,8 @@
 import { app, frenchSpacing, keyButton, SVG_NS } from '../commun.js';
 import { access, say } from '../etat.js';
 import { markCorrect, markWrong } from '../partie/reponses.js';
-import { columnGrid, h } from '../render.js';
+import { columnGrid } from '../render.js';
+import { h } from '../render-base.js';
 import { playSound } from '../sounds.js';
 import { choiceZone, PAIR_COLORS } from './choix.js';
 

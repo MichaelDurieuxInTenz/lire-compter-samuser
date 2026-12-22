@@ -3,12 +3,13 @@
 // aperçu, « Imprimer ou PDF »). Les exercices viennent de fiches.js ; la mise en page et
 // l'impression sont dans css/fiches.css.
 
-import { clockSvg, h, objectsGrid, renderChoiceContent, renderStage, setAides } from './render.js';
+import { clockSvg, objectsGrid, renderChoiceContent, renderStage, setAides } from './render.js';
+import { h } from './render-base.js';
 import { answerText, choiceText, ficheLevels, isPrintable, isWide, makeFiche, FICHE_MIN } from './fiches.js';
 import { levelRange, nearestLevel, programFor } from './programs.js';
 import { gameStats } from './storage.js';
 import { seasonOf } from './themes.js';
-import { findGame } from './games/index.js';
+import { findGame } from './jeux.js';
 import { compte } from './texte.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';

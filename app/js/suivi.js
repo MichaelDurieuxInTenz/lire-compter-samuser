@@ -1,7 +1,7 @@
 // Le suivi dans le temps : temps joué aujourd'hui, limite des parents, révisions à venir.
 
 import { child } from './etat.js';
-import { findGame } from './games/index.js';
+import { findGame } from './jeux.js';
 import { dueReviews as reviewsDue } from './picks.js';
 
 /** Date du jour (ou d'un autre jour, en décalage), au format AAAA-MM-JJ, à l'heure locale. */

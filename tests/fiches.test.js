@@ -11,6 +11,7 @@ import { mirrorCell } from '../app/js/games/logique.js';
 import {
   FICHE_MAX, FICHE_MIN, FICHE_NIVEAUX, NON_IMPRIMABLES, answerText, exerciseFrom, ficheGames, ficheLevels, isPrintable, makeFiche, paperText,
 } from '../app/js/fiches.js';
+import './jeux-charges.js';
 
 const SEEDS = [11, 2026, 777];
 

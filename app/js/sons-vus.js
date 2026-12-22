@@ -3,7 +3,7 @@
 // alors que des mots et des textes que l'enfant sait déchiffrer (plus quelques mots-outils appris par
 // cœur). Enregistré tout de suite sur le profil (kid.sons), conservé quand on efface la progression.
 
-import { h } from './render.js';
+import { h } from './render-base.js';
 import { GROUPES_SONS, MOTS_OUTILS, SONS, SON_IDS, cleanOutils, cleanSons } from './graphemes.js';
 
 /** L'état en une ligne (fiche de l'enfant, section repliée) : « 12 sons sur 37 », ou « Rien de coché ». */

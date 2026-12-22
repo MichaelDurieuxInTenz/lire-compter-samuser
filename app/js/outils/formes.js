@@ -5,7 +5,7 @@
 // Leurs zones de jeu (planche, réglettes, ardoise) prennent la place laissée par la consigne et les
 // boutons : ce sont des conteneurs CSS (container-type: size, outils-formes.css).
 
-import { h } from '../render.js';
+import { h } from '../render-base.js';
 import { pick, randInt } from '../random.js';
 import { capitale, listeEt } from '../texte.js';
 

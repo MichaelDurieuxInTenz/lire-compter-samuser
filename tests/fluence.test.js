@@ -17,6 +17,7 @@ import {
 } from '../app/js/storage.js';
 import { fluenceCard } from '../app/js/dashboard.js';
 import { createRng } from '../app/js/random.js';
+import './jeux-charges.js';
 
 const memory = () => {
   const data = {};

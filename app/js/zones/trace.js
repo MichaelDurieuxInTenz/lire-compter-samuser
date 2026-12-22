@@ -3,7 +3,7 @@
 import { keyButton, SVG_NS } from '../commun.js';
 import { access, say } from '../etat.js';
 import { markCorrect, markWrong, nudge } from '../partie/reponses.js';
-import { h } from '../render.js';
+import { h } from '../render-base.js';
 import { playSound } from '../sounds.js';
 
 // ---- Les points à relier : glisser le doigt d'un nombre au suivant ; un dessin apparaît

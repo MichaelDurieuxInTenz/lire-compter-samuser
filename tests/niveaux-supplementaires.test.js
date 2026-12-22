@@ -9,6 +9,7 @@ import { clockLabel, SHAPE_EMOJI, SHAPE_SIDES } from '../app/js/games/maths-extr
 import { hiddenCubes, PIECES } from '../app/js/games/logique.js';
 import { PROGRAMS } from '../app/js/programs.js';
 import { createRng } from '../app/js/random.js';
+import './jeux-charges.js';
 
 // Nombre de niveaux avant l'ajout : les 3 derniers niveaux de chaque jeu sont les nouveaux.
 // (Le sudoku a depuis été réorganisé en 10 niveaux : voir sudoku-difficile.test.js.)

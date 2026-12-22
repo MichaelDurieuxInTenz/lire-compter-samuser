@@ -8,7 +8,7 @@ import { show } from '../ecran.js';
 import { homeScreen } from '../ecrans/accueil.js';
 import { profileScreen } from '../ecrans/profils.js';
 import { rng, save, store } from '../etat.js';
-import { h } from '../render.js';
+import { h } from '../render-base.js';
 import { dateEnClair } from '../sauvegarde.js';
 
 // Le verrou de la barrière (3 erreurs de suite : 30 secondes d'attente), gardé sur l'appareil :

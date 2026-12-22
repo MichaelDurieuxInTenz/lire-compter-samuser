@@ -1,7 +1,7 @@
 // Les champs des réglages : interrupteur, choix, section repliable.
 
 import { syncSoundControls } from '../barre.js';
-import { h } from '../render.js';
+import { h } from '../render-base.js';
 
 export function toggle(label, value, onChange, setting) {
   // `setting` : le réglage suivi aussi par les boutons du son et de la voix (voir syncSoundControls)

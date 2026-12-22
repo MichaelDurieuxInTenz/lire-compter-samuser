@@ -12,6 +12,7 @@ import { clockLabel } from '../app/js/games/maths-extra.js';
 import { levelRange } from '../app/js/programs.js';
 import { createRng } from '../app/js/random.js';
 import { addChild, defaultStore, loadStore, resetChild, saveStore } from '../app/js/storage.js';
+import './jeux-charges.js';
 
 const t = (h, m) => toClockMinutes({ h, m });
 const show = (time) => {

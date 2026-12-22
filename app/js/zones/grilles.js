@@ -2,7 +2,7 @@
 
 import { access } from '../etat.js';
 import { markCorrect, markWrong } from '../partie/reponses.js';
-import { h } from '../render.js';
+import { h } from '../render-base.js';
 import { playSound } from '../sounds.js';
 
 // ---- Sudoku : toucher une case vide, puis une image ou un chiffre

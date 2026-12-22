@@ -6,10 +6,10 @@ import { show } from '../ecran.js';
 import { applySettings, save, store } from '../etat.js';
 import { icon } from '../icones.js';
 import { restoreCard } from '../parents/sauvegarde.js';
-import { avatar, h } from '../render.js';
+import { avatar, h } from '../render-base.js';
 import { addChild, cleanName, GRADES, MAX_CHILDREN, NAME_MAX } from '../storage.js';
 import { profileScreen } from './profils.js';
-import { viePriveeScreen } from '../parents/vie-privee.js';
+import { viePriveeScreen } from '../partie/lancer.js';
 
 /**
  * Formulaire d'un enfant : prénom, dessin (fille ou garçon, avec le prénom sur le tee-shirt)

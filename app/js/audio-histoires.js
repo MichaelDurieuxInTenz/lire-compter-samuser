@@ -1,7 +1,7 @@
 // Lecture des histoires enregistrées par les parents (recordings.js).
 
 import * as recordings from './recordings.js';
-import { h } from './render.js';
+import { h } from './render-base.js';
 
 // ---- Histoires lues par papa ou maman (enregistrées sur l'appareil, voir recordings.js)
 

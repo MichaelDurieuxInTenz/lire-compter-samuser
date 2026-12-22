@@ -5,15 +5,13 @@ import { barActions, starCounter, topBar } from '../barre.js';
 import { frenchSpacing } from '../commun.js';
 import { navigation, quandOnQuitte, seasonDecor, show } from '../ecran.js';
 import { access, child, childProgram, me, save, say, store } from '../etat.js';
-import { findGame } from '../games/index.js';
+import { findGame } from '../jeux.js';
 import { rubriqueIcon } from '../icones.js';
-import { outilsScreen } from '../outils-ecran.js';
-import { outilsDeLEnfant, RUBRIQUE_OUTILS } from '../outils.js';
-import { parentGate } from '../parents/barriere.js';
-import { startSession } from '../partie/partie.js';
+import { outilsVisibles, RUBRIQUE_OUTILS } from '../outils-rubrique.js';
+import { outilsScreen, parentGate, startSession } from '../partie/lancer.js';
 import { dailyPicks, drawPool } from '../picks.js';
 import { featuredGames, MAX_FEATURED, nearestLevel } from '../programs.js';
-import { avatar, h } from '../render.js';
+import { avatar, h } from '../render-base.js';
 import { STICKERS, stickersUnlocked } from '../rewards.js';
 import { gameStats } from '../storage.js';
 import { dayKey, dueReviews, todayStats } from '../suivi.js';
@@ -39,7 +37,7 @@ export function homeScreen() {
   const domains = childProgram();
   const featured = featuredBlock();
   // la boîte à outils (outils.js) : une rubrique de plus, après les autres
-  const outils = outilsDeLEnfant(child()).length
+  const outils = outilsVisibles(child())
     ? h('button', { class: `domain-tile domain-${RUBRIQUE_OUTILS.id}`, 'data-domain': RUBRIQUE_OUTILS.id, onclick: () => outilsScreen(outilsDeps()) },
       rubriqueIcon(RUBRIQUE_OUTILS.id, RUBRIQUE_OUTILS.icon), h('span', { class: 'domain-name' }, RUBRIQUE_OUTILS.title))
     : null;
@@ -103,6 +101,7 @@ function dailyGame() {
   const picks = dailyPicks(child(), `${dayKey()}:${store.active}`);
   return {
     id: 'defi',
+    jeux: picks.map(({ game }) => game.id),
     domain: 'defi',
     title: 'Défi du jour',
     icon: '🔥',
@@ -123,6 +122,7 @@ function reviewGame() {
   const due = dueReviews();
   return {
     id: 'revision',
+    jeux: due.map(([gameId]) => gameId),
     domain: 'revision',
     title: 'Je révise',
     icon: '🔁',

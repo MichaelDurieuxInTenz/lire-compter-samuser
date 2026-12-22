@@ -9,6 +9,7 @@ import { homeScreen } from './ecrans/accueil.js';
 import { profileScreen } from './ecrans/profils.js';
 import { emojiCouleur } from './emoji.js';
 import { store } from './etat.js';
+import { preparerPartie } from './partie/lancer.js';
 import { playSound, stopMusic, unlockAudio } from './sounds.js';
 import { loadNaturalVoice, unlockNaturalVoice } from './speech.js';
 import { prefetchVoices, voiceDownloadChanged, voiceProgressBar } from './voix-telechargement.js';
@@ -19,11 +20,6 @@ emojiCouleur(); // emoji en couleur, même sur les navigateurs qui n'en ont qu'e
 // voix naturelle : la liste des sons, puis leur téléchargement en arrière-plan (pour le mode avion),
 // avec une barre en haut de l'écran
 voiceProgressBar();
-loadNaturalVoice().then((ok) => {
-  if (!ok) return;
-  voiceDownloadChanged();
-  setTimeout(prefetchVoices, 1500);
-});
 window.addEventListener('online', () => prefetchVoices());
 document.addEventListener('pointerdown', unlockStoryAudio, { capture: true });
 refreshRecorded(); // les histoires enregistrées par les parents sur cet appareil
@@ -39,7 +35,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     if (controlled) reloadWhenSafe();
     controlled = true;
   });
-  navigator.serviceWorker.register('./sw.js').then((registration) => {
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((registration) => {
     // une app de l'écran d'accueil reste souvent ouverte en arrière-plan, sans recharger sa page :
     // à chaque retour dans l'app, on demande au serveur s'il y a une nouvelle version
     document.addEventListener('visibilitychange', () => {
@@ -57,3 +53,10 @@ clearSessionFlag('duo');
 if (store.active && sessionFlag('playing') && !duoInterrupted) homeScreen();
 else profileScreen();
 sessionFlag('playing', true);
+
+// une fois l'écran affiché : la voix (sa liste est le plus gros fichier de l'app), puis de quoi jouer sans attendre
+loadNaturalVoice().then((ok) => {
+  if (!ok) return;
+  voiceDownloadChanged();
+  setTimeout(prefetchVoices, 1500);
+}).finally(preparerPartie);

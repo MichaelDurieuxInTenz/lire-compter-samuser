@@ -3,7 +3,7 @@
 import { isStandalone } from '../commun.js';
 import { save, store } from '../etat.js';
 import { ceNavigateur, etapesInstallation, pourquoiInstaller } from '../installation.js';
-import { h } from '../render.js';
+import { h } from '../render-base.js';
 import { profileScreen } from './profils.js';
 
 // Android et ordinateur (Chrome, Edge, Brave, Samsung Internet) : le navigateur propose lui-même

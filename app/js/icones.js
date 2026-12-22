@@ -1,6 +1,6 @@
 // Les pictogrammes de l'interface et des rubriques, dessinés en SVG.
 
-import { h } from './render.js';
+import { h } from './render-base.js';
 
 // Petits pictogrammes (traits fins, couleur du texte).
 const ICONS = {

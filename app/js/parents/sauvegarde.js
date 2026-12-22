@@ -5,7 +5,7 @@ import { save, store } from '../etat.js';
 import { icon } from '../icones.js';
 import { ceNavigateur } from '../installation.js';
 import * as recordings from '../recordings.js';
-import { h } from '../render.js';
+import { h } from '../render-base.js';
 import {
   chiffrerSauvegarde, creerSauvegarde, dateEnClair, dechiffrerSauvegarde, exporterEnregistrements, importerEnregistrements, lireSauvegarde,
   MOT_DE_PASSE_MIN, nomFichier, peutChiffrer,

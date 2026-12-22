@@ -4,10 +4,10 @@ import { topBar } from '../barre.js';
 import { clearSessionFlag, frenchSpacing, sessionFlag } from '../commun.js';
 import { confetti, show } from '../ecran.js';
 import { me, rng, save, store } from '../etat.js';
-import { startSession } from '../partie/partie.js';
+import { startSession } from '../partie/lancer.js';
 import { duoPlan, PARTY_MAX } from '../picks.js';
 import { starsFor } from '../progress.js';
-import { avatar, h } from '../render.js';
+import { avatar, h } from '../render-base.js';
 import { newStickers } from '../rewards.js';
 import { playSound } from '../sounds.js';
 import { speak } from '../speech.js';
@@ -110,6 +110,7 @@ function quitDuo() {
 function duoGame(plan, count) {
   return {
     id: 'duo',
+    jeux: plan.map(({ game }) => game.id),
     domain: 'duo',
     title: partyName(count),
     icon: '👫',

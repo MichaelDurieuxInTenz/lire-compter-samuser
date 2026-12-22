@@ -4,7 +4,8 @@
 // La logique du cadran (aiguilles, heures en minutes depuis 12 h) vient du jeu « Règle l'horloge »
 // (../games/horloge.js) ; les dessins (cadran, pièces, billets) de ../render.js.
 
-import { clockSvg, h, moneyItem } from '../render.js';
+import { clockSvg, moneyItem } from '../render.js';
+import { h } from '../render-base.js';
 import { pick, randInt } from '../random.js';
 import { playSound } from '../sounds.js';
 import { clockLabel } from '../games/maths-extra.js';

@@ -2,6 +2,7 @@
 
 import { pick, randInt, sample, shuffle } from '../random.js';
 import { numberChoices } from './helpers.js';
+import { CALC_PALIERS } from './paliers.js';
 import { capitale, compte, listeEt } from '../texte.js';
 
 const DENOMBREMENT = 'Dénombrement';
@@ -801,10 +802,6 @@ function missingNumberKeypad(rng) {
     success: { speak: numbers.join(', ') },
   };
 }
-
-/** Les 36 paliers de calcul : +5, −5, ±5, +10, −10, ±10 … +100, −100, ±100. */
-export const CALC_PALIERS = [5, 10, 15, 20, 30, 40, 50, 60, 70, 80, 90, 100]
-  .flatMap((max) => ['+', '−', '±'].map((op) => ({ id: `${op}${max}`, op, max })));
 
 const OP_NAMES = { '+': 'additions', '−': 'soustractions', '±': 'additions et soustractions' };
 const opWord = (op) => (op === '+' ? 'plus' : 'moins');

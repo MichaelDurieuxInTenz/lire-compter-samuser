@@ -8,7 +8,8 @@ import {
 import { clockLabel } from '../games/maths-extra.js';
 import { lineValueAt, lineX } from '../games/nombres-plus.js';
 import { markCorrect, markWrong, nudge } from '../partie/reponses.js';
-import { clockSvg, fractionElement, h, moneyItem, numberLineElement } from '../render.js';
+import { clockSvg, fractionElement, moneyItem, numberLineElement } from '../render.js';
+import { h } from '../render-base.js';
 import { playSound } from '../sounds.js';
 
 // ---- Règle l'horloge : déplacer les aiguilles au doigt (ou avec les boutons), puis valider

@@ -4,12 +4,12 @@ import { starCounter, topBar } from '../barre.js';
 import { app } from '../commun.js';
 import { show } from '../ecran.js';
 import { child, domainById, me, say } from '../etat.js';
-import { findGame } from '../games/index.js';
-import { CALC_PALIERS } from '../games/maths.js';
-import { startSession } from '../partie/partie.js';
+import { findGame } from '../jeux.js';
+import { CALC_PALIERS } from '../games/paliers.js';
+import { startSession } from '../partie/lancer.js';
 import { featuredGames, levelRange, nearestLevel } from '../programs.js';
 import { PALIER_MAX_STARS } from '../progress.js';
-import { h } from '../render.js';
+import { h } from '../render-base.js';
 import { gameStats } from '../storage.js';
 import { homeScreen } from './accueil.js';
 

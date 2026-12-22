@@ -4,7 +4,7 @@
 // Un outil se manipule librement ; ses défis, sans note, sont tirés selon la classe. Le contrat
 // d'un outil est décrit dans ../outils.js.
 
-import { h } from '../render.js';
+import { h } from '../render-base.js';
 import { createRng, pick, randInt, sample } from '../random.js';
 
 const COULEURS = { rouge: 'rouge', jaune: 'jaune' };

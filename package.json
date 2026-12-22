@@ -10,7 +10,7 @@
     "test": "eslint . && node --test \"tests/*.test.js\"",
     "test:e2e": "node scripts/smoke.mjs",
     "test:ios": "node scripts/ios.mjs",
-    "precache": "node scripts/precache.mjs",
+    "preparer": "node scripts/preparer.mjs",
     "icons": "node scripts/make-icons.mjs"
   },
   "devDependencies": {

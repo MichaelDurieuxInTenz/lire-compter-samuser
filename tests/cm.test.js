@@ -8,6 +8,7 @@ import { FAUX_PATRONS, PATRONS } from '../app/js/games/cm-mesures.js';
 import { PROGRAMS } from '../app/js/programs.js';
 import { createRng } from '../app/js/random.js';
 import { spoken } from '../scripts/voix/phrases.mjs';
+import './jeux-charges.js';
 
 const CM_MATHS = ['nombres-cm', 'decimaux', 'fractions-cm', 'calcul-cm', 'operations-cm', 'problemes-cm', 'donnees-cm', 'mesures-cm', 'geometrie-cm'];
 

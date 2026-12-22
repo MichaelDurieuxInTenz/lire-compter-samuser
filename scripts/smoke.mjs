@@ -24,13 +24,14 @@
 //         PORT=8124 pour lancer plusieurs tests en même temps
 //         CHROMIUM_PATH=/chemin/vers/chrome pour un Chromium déjà installé
 
+import { createHash } from 'node:crypto';
 import { chromium } from 'playwright';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { auditSource } from './a11y-audit.mjs';
 import { startServer } from './serve.mjs';
 import { DOMAINS, GAMES, findGame } from '../app/js/games/index.js';
-import { CALC_PALIERS } from '../app/js/games/maths.js';
+import { CALC_PALIERS } from '../app/js/games/paliers.js';
 import { formatChrono } from '../app/js/games/chrono.js';
 import { lineX, NL } from '../app/js/games/nombres-plus.js';
 import { STORY_DATA } from '../app/js/games/histoires.js';
@@ -2406,8 +2407,10 @@ async function checkUpdate() {
   const publish = (tag, version) => {
     const sw = readFileSync(new URL('../app/sw.js', import.meta.url), 'utf8');
     const config = readFileSync(new URL('../app/js/config.js', import.meta.url), 'utf8');
-    replaced.set('/sw.js', sw.replace(/const VERSION = '[^']+';/, `const VERSION = '${tag}';`));
-    replaced.set('/js/config.js', config.replace(`version: '${APP.version}',`, `version: '${version}',`));
+    const nouveau = config.replace(`version: '${APP.version}',`, `version: '${version}',`);
+    const empreinte = createHash('sha256').update(nouveau).digest('hex').slice(0, 12);
+    replaced.set('/js/config.js', nouveau);
+    replaced.set('/sw.js', sw.replace(/const VERSION = '[^']+';/, `const VERSION = '${tag}';`).replace(/'js\/config\.js': '[^']+'/, `'js/config.js': '${empreinte}'`));
   };
   const context = await newContext({ width: 390, height: 844 });
   const page = await context.newPage();

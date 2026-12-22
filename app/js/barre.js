@@ -5,7 +5,7 @@ import { app, SVG_NS } from './commun.js';
 import { APP, CHANGELOG } from './config.js';
 import { musicForScreen, navigation } from './ecran.js';
 import { applySettings, child, me, save, say, store } from './etat.js';
-import { h } from './render.js';
+import { h } from './render-base.js';
 
 export function starCounter() {
   return h('div', { class: 'star-counter', 'aria-label': `${child().stars} étoiles` }, '⭐ ', child().stars);

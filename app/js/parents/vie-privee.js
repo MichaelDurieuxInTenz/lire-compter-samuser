@@ -8,7 +8,7 @@ import { APP } from '../config.js';
 import { show } from '../ecran.js';
 import { effacerTout } from '../effacement.js';
 import { store } from '../etat.js';
-import { h } from '../render.js';
+import { h } from '../render-base.js';
 
 const carte = (titre, ...contenu) => h('section', { class: 'card texte-suivi' }, h('h2', {}, titre), ...contenu);
 const p = (...contenu) => h('p', {}, ...contenu.map((c) => (typeof c === 'string' ? frenchSpacing(c) : c)));

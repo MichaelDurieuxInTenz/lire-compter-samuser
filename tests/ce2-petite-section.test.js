@@ -10,6 +10,7 @@ import { addChild, defaultStore, GRADES } from '../app/js/storage.js';
 import { dailyPicks, drawPool } from '../app/js/picks.js';
 import { isListenOnly } from '../app/js/a11y-jeux.js';
 import { createRng } from '../app/js/random.js';
+import './jeux-charges.js';
 
 const CONTEXT = { name: 'Zoé', season: 'printemps' };
 const RUNS = 120;

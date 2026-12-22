@@ -1,11 +1,11 @@
 // Tableau de bord des parents : activité de la semaine, compétences, points à retravailler.
 
-import { findGame } from './games/index.js';
-import { CALC_PALIERS } from './games/maths.js';
+import { findGame } from './jeux.js';
+import { CALC_PALIERS } from './games/paliers.js';
 import { fluenceBenchmark, fluenceSummary, fluenceWeeks, wordReadings } from './games/fluence.js';
 import { GRADE_GOALS, nearestLevel, programFor } from './programs.js';
 import { GRADES, gameStats } from './storage.js';
-import { h } from './render.js';
+import { h } from './render-base.js';
 import { resumeSons } from './graphemes.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
