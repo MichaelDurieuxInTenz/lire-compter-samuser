@@ -18,6 +18,7 @@ export const CHANGELOG = [
     changes: [
       'Toute première visite : Estelle parle dès la première consigne, sans attendre la fin de l’installation.',
       'Si un fichier n’arrive pas au démarrage, l’app se recharge toute seule au lieu de laisser une page vide.',
+      '« Relie en anglais » avec les très grands caractères, téléphone en paysage : les mots longs ne sont plus coupés et tout tient dans l’écran.',
     ],
   },
   {
