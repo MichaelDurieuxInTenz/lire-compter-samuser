@@ -1066,7 +1066,7 @@ export const phraseAnglais = {
   skill: 'Remettre les mots d’une petite phrase anglaise dans l’ordre',
   levels: ['Phrases de 3 mots', 'Phrases de 4 mots', 'Phrases de 5 mots', 'Les questions', 'Écoute, sans image',
     'Réponds à la question', 'D’après le français'],
-  generate(level, rng, index = 0, context = {}) {
+  generate(level, rng, _index = 0, context = {}) {
     if (level >= 4) return morePhrases(level, rng, context.name || 'Lou');
     // les phrases de 4 et 5 mots des niveaux 5 et 7 servent aussi ici
     const sentence = pick(rng, [...SENTENCES, ...MORE_SENTENCES].filter((st) => st.words.length === level + 2));

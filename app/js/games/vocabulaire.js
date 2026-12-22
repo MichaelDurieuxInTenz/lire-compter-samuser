@@ -3,10 +3,10 @@
 
 import { pick, sample, shuffle } from '../random.js';
 import { textChoices } from './helpers.js';
+import { capitale } from '../texte.js';
 
 /** Typographie française pour ce qui est écrit tel quel (scène, étiquettes) : espace insécable avant ? ! : et dans « ». */
 export const nb = (text) => text.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ');
-const capitalize = (w) => w.charAt(0).toUpperCase() + w.slice(1);
 const lowerFirst = (w) => w.charAt(0).toLowerCase() + w.slice(1);
 
 // ================================================================ Ponctuation et majuscules
@@ -72,7 +72,7 @@ function capitalStart(rng) {
   const words = wordsOf(item.text);
   const lower = [lowerFirst(words[0]), ...words.slice(1)];
   const inner = 1 + Math.floor(rng() * (words.length - 1));
-  const misplaced = lower.map((w, i) => (i === inner ? capitalize(w) : w));
+  const misplaced = lower.map((w, i) => (i === inner ? capitale(w) : w));
   const wrong = [lower, misplaced].map((ws) => `${ws.join(' ')}.`);
   return {
     key: `ponctuation:majuscule:${item.text}`,
@@ -295,7 +295,7 @@ const plainWords = (s) => wordsOf(s).map((w, i) => (i === 0 && !NAMES.has(w) ? l
 /** Le texte coupé après `cut` mots : majuscule au début de chaque phrase, signe à la fin. */
 export function splitAt([first, second], cut) {
   const words = [...plainWords(first), ...plainWords(second)];
-  const sentence = (ws, mark) => withMark([capitalize(ws[0]), ...ws.slice(1)].join(' '), mark);
+  const sentence = (ws, mark) => withMark([capitale(ws[0]), ...ws.slice(1)].join(' '), mark);
   return nb(`${sentence(words.slice(0, cut), markOf(first))} ${sentence(words.slice(cut), markOf(second))}`);
 }
 
@@ -381,7 +381,7 @@ const signsLabel = (signs) => signs.join(' … ');
 export function listSentence([start, items, end], signs = listSigns(items.length)) {
   const body = items.reduce((acc, it, i) => (i === 0 ? it : `${acc}${signs[i - 1] === ',' ? ',' : ` ${signs[i - 1]}`} ${it}`), '');
   const text = [start, body, end].filter(Boolean).join(' ');
-  return `${capitalize(text)}.`;
+  return `${capitale(text)}.`;
 }
 
 function enumeration(rng) {
@@ -391,7 +391,7 @@ function enumeration(rng) {
   const right = listSigns(n);
   // deux mauvaises façons : « et » au début (puis des virgules), ou un point à la place des virgules
   const wrongs = [['et', ...Array(n - 2).fill(',')], [...Array(n - 2).fill('.'), 'et']];
-  const shown = `${capitalize([start, items.join(' □ '), end].filter(Boolean).join(' '))}.`;
+  const shown = `${capitale([start, items.join(' □ '), end].filter(Boolean).join(' '))}.`;
   const full = listSentence(item);
   return {
     key: `ponctuation:virgule:${full}`,

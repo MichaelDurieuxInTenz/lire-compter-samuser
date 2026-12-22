@@ -86,10 +86,6 @@ export function setVoicePreferences(prefs = {}) {
   chooseVoices();
 }
 
-export function isSpeechSupported() {
-  return Boolean(synth) || Boolean(natural.clips);
-}
-
 // ---- Voix naturelle : sons enregistrés à l'avance
 
 const VOICE_BASE = 'voix/';
@@ -311,7 +307,7 @@ export function stopSpeaking() {
 function saySynth(part, id) {
   return new Promise((resolve) => {
     if (id !== queueId || !synth) return resolve();
-    const { text, rate = 0.95, pitch = 1, voice, lang = 'fr-FR' } = part;
+    const { text, rate = 0.95, pitch = 1, lang = 'fr-FR' } = part;
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = lang;
     const chosen = lang.startsWith('en')

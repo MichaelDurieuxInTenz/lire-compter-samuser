@@ -3,6 +3,7 @@
 import { pick, randInt, sample, shuffle } from '../random.js';
 import { numberChoices, similarWords } from './helpers.js';
 import { COLOUR_PHRASES, ENGLISH_THEMES } from '../data/anglais-data.js';
+import { capitale } from '../texte.js';
 
 const EN = 'en-GB';
 const theme = (title) => ENGLISH_THEMES.find((t) => t.title === title);
@@ -421,8 +422,6 @@ function ouEstPlus(level, rng) {
   };
 }
 
-const capital = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
-
 /**
  * Niveaux 7 et 8 : une petite histoire entendue, puis la question « Who is under the table? »
  * (on touche l'animal), ou, au niveau 8, une histoire de trois phrases suivie de
@@ -436,7 +435,7 @@ function ouEstHistoire(level, rng) {
   const story = { text: shuffle(rng, told.map(({ pet, place }) => `The ${pet.en} is ${place.en}.`)).join(' '), lang: EN, rate: 0.85 };
   const { pet, place } = pick(rng, told);
   const sentence = `The ${pet.en} is ${place.en}.`;
-  const success = { speak: [{ text: sentence, lang: EN }, `${capital(pet.fr)} est ${place.fr} !`] };
+  const success = { speak: [{ text: sentence, lang: EN }, `${capitale(pet.fr)} est ${place.fr} !`] };
   const where = long && rng() < 0.5;
   const question = { text: where ? `Where is the ${pet.en}?` : `Who is ${place.en}?`, lang: EN, rate: 0.85 };
   const base = {
@@ -767,7 +766,7 @@ function pictureTalk(rng) {
   }
   const n = randInt(rng, 2, 6);
   const thing = pick(rng, COUNT_THINGS);
-  const say = (v) => `${capital(NUMBER_WORDS[v - 1])} ${thing.many}.`;
+  const say = (v) => `${capitale(NUMBER_WORDS[v - 1])} ${thing.many}.`;
   return {
     q: `How many ${thing.many}?`,
     a: say(n),
@@ -883,7 +882,7 @@ export const parleAnglais = {
     'Les consignes de classe', 'Trouve la question', 'Le mot qui manque',
     'Être poli en anglais', 'Réponds selon l’image',
   ],
-  generate(level, rng, index = 0, context = {}) {
+  generate(level, rng, _index = 0, context = {}) {
     const name = context.name || 'Lou';
     if (level >= 4) return parlePlus(level, rng, name);
     if (level === 1) {

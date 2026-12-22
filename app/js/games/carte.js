@@ -3,7 +3,7 @@
 // (mapZone). Deux cartes : le monde entier, et l'Europe agrandie (les petits pays d'une carte
 // ont un point touchable, assez grand pour un doigt).
 
-import { pick, sample, shuffle } from '../random.js';
+import { pick, shuffle } from '../random.js';
 import { FLAGS } from './drapeaux.js';
 import {
   CONTINENTS, COUNTRIES, EUROPE_DRAWN, EUROPE_TARGETS, OCEANS, SEAS, WORLD_TARGETS, atIn, toXY,

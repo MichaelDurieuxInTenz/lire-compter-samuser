@@ -59,7 +59,6 @@ test('CM : les calculs au pavé numérique tombent juste', () => {
     // l'égalité, la case à remplir remplacée par la réponse : les deux côtés sont égaux
     const texte = parts.map((p) => String(p)).join(' ').replace(/[  ]/g, '').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
     const [gauche, droite] = texte.split('=');
-    // eslint-disable-next-line no-new-func
     return [Function(`return ${gauche}`)(), Function(`return ${droite}`)()];
   };
   for (const id of ['calcul-cm']) {

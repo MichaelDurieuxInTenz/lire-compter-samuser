@@ -818,7 +818,6 @@ function drawingElement(d, cls, label) {
   return el;
 }
 
-
 /**
  * Le mot révélé après une bonne réponse, son initial souligné et en couleur (`highlight` : nombre
  * de lettres du début), ou les lettres ajoutées d'un accord (liste de tranches [début, fin]).

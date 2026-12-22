@@ -7,6 +7,7 @@
 
 import { h } from '../render.js';
 import { pick, randInt } from '../random.js';
+import { capitale, listeEt } from '../texte.js';
 
 // ===================================================================== le géoplan
 
@@ -403,14 +404,11 @@ const LARGEUR = 8;
 const MIN_HAUTEUR = 4;
 
 const taille = (sorte) => [Math.max(...BLOCS[sorte].points.map((p) => p[0])), Math.max(...BLOCS[sorte].points.map((p) => p[1]))];
-const majuscule = (texte) => texte[0].toUpperCase() + texte.slice(1);
 /** « 3 triangles verts », « 1 carré ». */
 function quantite(sorte, n, avecCouleur) {
   const b = BLOCS[sorte];
   return `${n} ${n > 1 ? b.noms : b.nom}${avecCouleur ? ` ${n > 1 ? b.couleurs : b.couleur}` : ''}`;
 }
-/** « a », « a et b », « a, b et c ». */
-const enumerer = (parts) => (parts.length > 1 ? `${parts.slice(0, -1).join(', ')} et ${parts.at(-1)}` : parts[0]);
 
 /** Le dessin d'un bloc (la palette, la planche). */
 function blocSvg(sorte) {
@@ -469,7 +467,7 @@ export const blocsFormes = {
     const compte = (sortes, min, max) => {
       const choisies = typeof sortes[0] === 'string' ? [pick(rng, sortes)] : pick(rng, sortes);
       const blocs = Object.fromEntries(choisies.map((s) => [s, randInt(rng, min, max)]));
-      return { blocs, consigne: `Pose ${enumerer(choisies.map((s) => quantite(s, blocs[s], petits || choisies.length === 1)))}.` };
+      return { blocs, consigne: `Pose ${listeEt(choisies.map((s) => quantite(s, blocs[s], petits || choisies.length === 1)))}.` };
     };
     const recouvrir = () => {
       const [grand, petit, n] = pick(rng, RECOUVRIR);
@@ -518,7 +516,7 @@ export const blocsFormes = {
       if (b) dessinBloc.innerHTML = blocSvg(s);
       else dessinBloc.textContent = '✋';
       return h('button', {
-        class: `bf-choix bf-choix-${s}`, 'data-choix': s, 'aria-label': b ? `${majuscule(b.nom)} ${b.couleur}` : 'Main : choisir et déplacer un bloc posé',
+        class: `bf-choix bf-choix-${s}`, 'data-choix': s, 'aria-label': b ? `${capitale(b.nom)} ${b.couleur}` : 'Main : choisir et déplacer un bloc posé',
         onclick: () => choisir(s),
       }, dessinBloc, h('span', { class: 'bf-nom' }, b ? b.nom : 'déplacer'));
     });
@@ -554,7 +552,7 @@ export const blocsFormes = {
         const [w, ht] = taille(b.sorte);
         const el = h('button', {
           class: 'bf-bloc', 'data-bloc': i, 'aria-pressed': String(i === choisi),
-          'aria-label': `${majuscule(nomBloc(b))}${b.angle ? `, tourné de ${b.angle} degrés` : ''}`,
+          'aria-label': `${capitale(nomBloc(b))}${b.angle ? `, tourné de ${b.angle} degrés` : ''}`,
           style: {
             left: `calc(var(--u) * ${b.x - w / 2})`, top: `calc(var(--u) * ${b.y - ht / 2})`,
             width: `calc(var(--u) * ${w})`, height: `calc(var(--u) * ${ht})`, transform: `rotate(${b.angle}deg)`,
@@ -855,7 +853,7 @@ export const ardoise = {
 
     const feutres = FEUTRES.map((f) => h('button', {
       class: 'outil-btn ardoise-feutre', 'data-feutre': f.id, onclick: () => { feutre = f.id; gomme = false; dessinerBoutons(); },
-    }, h('span', { class: 'ardoise-pastille', style: { background: f.couleur }, 'aria-hidden': 'true' }), ` ${majuscule(f.id)}`));
+    }, h('span', { class: 'ardoise-pastille', style: { background: f.couleur }, 'aria-hidden': 'true' }), ` ${capitale(f.id)}`));
     const epaisseurs = Object.entries({ fin: 'Fin', epais: 'Épais' }).map(([id, nom]) => h('button', {
       class: 'outil-btn ardoise-epaisseur', 'data-epaisseur': id, onclick: () => { epaisseur = id; gomme = false; dessinerBoutons(); },
     }, h('span', { class: `ardoise-trait ${id}`, 'aria-hidden': 'true' }), ` ${nom}`));

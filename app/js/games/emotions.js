@@ -6,11 +6,9 @@
 // Estelle les dit d'un seul son.
 
 import { pick, sample, shuffle } from '../random.js';
+import { capitale, listeOu } from '../texte.js';
 
 const NB = ' '; // espace insécable avant « ? », « ! » et « : » dans les boutons
-
-const capitalize = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
-const spokenList = (labels) => (labels.length === 1 ? labels[0] : `${labels.slice(0, -1).join(', ')} ou ${labels.at(-1)}`);
 
 /** Les six émotions : le visage, son nom, la consigne, la phrase dite quand on l'a trouvé. */
 export const FACES = {
@@ -50,7 +48,7 @@ function textQuestion({ key, text, stage = { type: 'none' }, answer, wrong, succ
   return {
     key,
     text,
-    instruction: [text, `${capitalize(spokenList(options))} ?`],
+    instruction: [text, `${capitale(listeOu(options))} ?`],
     stage,
     choices: options.map((o) => ({ value: o, label: o })),
     choiceStyle: 'sentences',
@@ -217,7 +215,7 @@ function emotionsLevel(level, rng) {
     return textQuestion({
       key: `emotions:echelle:${item.emotion}:${big}`, text: big ? item.big : item.small,
       stage: { type: 'picture', emoji: item.emoji },
-      answer: capitalize(answer), wrong: item.words.filter((w) => w !== answer).map(capitalize),
+      answer: capitale(answer), wrong: item.words.filter((w) => w !== answer).map(capitale),
       success: `Oui : ${item.words.join(', puis ')}.`, rng,
     });
   }
@@ -227,7 +225,7 @@ function emotionsLevel(level, rng) {
     const question = `Comment se sent ${item.who} ?`;
     return textQuestion({
       key: `emotions:nuance:${item.who}`, text: `${item.text} ${question}`,
-      answer: capitalize(item.answer), wrong: item.wrong.map(capitalize),
+      answer: capitale(item.answer), wrong: item.wrong.map(capitale),
       success: `Oui, ${item.who} se sent ${item.answer}.`, rng,
     });
   }

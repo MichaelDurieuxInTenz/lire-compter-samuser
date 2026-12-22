@@ -7,16 +7,12 @@
 // en haut, le vert marche et est en bas ; les panneaux se distinguent aussi par leur forme.
 
 import { pick, sample, shuffle } from '../random.js';
+import { listeOu } from '../texte.js';
 
 const NB = ' '; // espace insécable avant « ? », « ! » et « : » dans les boutons
 
 function capitalize(text) {
   return `${text[0].toUpperCase()}${text.slice(1)}`;
-}
-
-/** « Bonjour, Merci ou Pardon » : les réponses lues à voix haute. */
-function spokenList(labels) {
-  return labels.length === 1 ? labels[0] : `${labels.slice(0, -1).join(', ')} ou ${labels.at(-1)}`;
 }
 
 /** « le chat » → « du chat », « la souris » → « de la souris », « l’os » → « de l’os » */
@@ -30,7 +26,7 @@ function textQuestion({ key, text, stage, answer, wrong, style = 'sentences', su
   return {
     key,
     text,
-    instruction: [text, `${capitalize(spokenList(options))} ?`],
+    instruction: [text, `${capitalize(listeOu(options))} ?`],
     stage,
     choices: options.map((o) => ({ value: o, label: o })),
     choiceStyle: style,
@@ -542,7 +538,7 @@ function vivreLevel(level, rng) {
     return {
       key: `vivre:panneau:${sign}`,
       text,
-      instruction: [text, `${capitalize(spokenList(options.map((s) => SIGNS[s].label)))} ?`],
+      instruction: [text, `${capitalize(listeOu(options.map((s) => SIGNS[s].label)))} ?`],
       stage: drawing({ kind: 'panneau', sign }, 'Un panneau'),
       choices: options.map((s) => ({ value: s, label: SIGNS[s].label })),
       choiceStyle: 'sentences',
@@ -610,7 +606,7 @@ function emergency(rng) {
     return {
       key: `vivre:urgence:qui:${n}`,
       text,
-      instruction: [text, `${capitalize(spokenList(options))} ?`],
+      instruction: [text, `${capitalize(listeOu(options))} ?`],
       stage: { type: 'word', text: `☎️ ${n}` },
       choices: options.map((o) => ({ value: o, label: o })),
       choiceStyle: 'answers',

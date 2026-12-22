@@ -3,6 +3,7 @@
 
 import { pick, randInt, sample, shuffle } from '../random.js';
 import { PICTURES, READING_WORDS } from '../data/lecture-data.js';
+import { capitale } from '../texte.js';
 
 const N = 1;
 const E = 2;
@@ -424,8 +425,6 @@ const ROUND_LEVELS = [
 ];
 export const ROUND_MAZE_LEVELS = ROUND_LEVELS;
 
-const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
-
 export const labyrintheRond = {
   id: 'labyrinthe-rond',
   domain: 'maths',
@@ -457,15 +456,15 @@ export const labyrintheRond = {
     const texts = {
       centre: {
         text: `Aide ${who} à trouver ${what}, au centre.`,
-        instruction: `${capitalize(what)} est au centre du labyrinthe. Glisse ton doigt le long du chemin pour guider ${who}.`,
+        instruction: `${capitale(what)} est au centre du labyrinthe. Glisse ton doigt le long du chemin pour guider ${who}.`,
       },
       long: {
         text: `Aide ${who} à trouver ${what}, au centre.`,
-        instruction: `${capitalize(what)} est au centre du labyrinthe. Glisse ton doigt le long du chemin pour guider ${who}.`,
+        instruction: `${capitale(what)} est au centre du labyrinthe. Glisse ton doigt le long du chemin pour guider ${who}.`,
       },
       sortie: {
         text: `Aide ${who} à sortir du labyrinthe.`,
-        instruction: `${capitalize(who)} est au centre du labyrinthe. Glisse ton doigt pour l’aider à sortir et à trouver ${what}.`,
+        instruction: `${capitale(who)} est au centre du labyrinthe. Glisse ton doigt pour l’aider à sortir et à trouver ${what}.`,
       },
       cle: {
         text: `Ramasse la clé, puis trouve ${what}.`,

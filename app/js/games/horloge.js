@@ -6,6 +6,7 @@
 
 import { pick, randInt } from '../random.js';
 import { clockLabel, clockSpeech } from './maths-extra.js';
+import { capitale } from '../texte.js';
 
 export const HALF_DAY = 12 * 60;
 const wrap = (t) => ((t % HALF_DAY) + HALF_DAY) % HALF_DAY;
@@ -130,7 +131,6 @@ export function minusLabel(h, m) {
   };
 }
 
-const capitalize = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
 /** « 15 heures 30 » (l'après-midi, on dit l'heure de 13 à 23). */
 const hours24 = (h, m) => `${h} heures${m ? ` ${m}` : ''}`;
 
@@ -211,10 +211,10 @@ export const regleHorloge = {
         key: `regle-horloge:moins:${target.h}:${target.m}`,
         text: `Règle l’horloge sur ${minus.text}.`,
         instruction: `Mets l’horloge à ${minus.speech}. La grande aiguille s’arrête ${60 - target.m} minutes avant le 12.`,
-        short: { key: 'regle-horloge:moins', text: `Règle l’horloge sur ${minus.text}.`, speak: `${capitalize(minus.speech)}.` },
+        short: { key: 'regle-horloge:moins', text: `Règle l’horloge sur ${minus.text}.`, speak: `${capitale(minus.speech)}.` },
         start: startTime(rng, level, target),
         target,
-        success: `${capitalize(minus.speech)}, c’est ${clockSpeech(target.h, target.m)}.`,
+        success: `${capitale(minus.speech)}, c’est ${clockSpeech(target.h, target.m)}.`,
         extra: { minus: minus.text },
       });
     }
@@ -225,7 +225,7 @@ export const regleHorloge = {
       key: `regle-horloge:${level}:${target.h}:${target.m}`,
       text: `Règle l’horloge sur ${label}.`,
       instruction: `Déplace les aiguilles pour mettre l’horloge à ${spoken}. La petite aiguille montre les heures, la grande aiguille montre les minutes.`,
-      short: { key: 'regle-horloge:poser', text: `Règle l’horloge sur ${label}.`, speak: `${capitalize(spoken)}.` },
+      short: { key: 'regle-horloge:poser', text: `Règle l’horloge sur ${label}.`, speak: `${capitale(spoken)}.` },
       start: startTime(rng, level, target),
       target,
       success: `L’horloge montre ${spoken}.`,

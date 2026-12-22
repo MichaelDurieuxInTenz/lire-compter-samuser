@@ -1,26 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { fichiersDeLApp } from '../scripts/precache.mjs';
+import { sourceApp } from './aides-source.js';
 
 const APP = new URL('../app/', import.meta.url).pathname;
-// _headers : les en-têtes de sécurité, lus par Cloudflare Pages (ce n'est pas un fichier de l'app)
-const NOT_CACHED = new Set(['sw.js', '_headers', 'robots.txt', '404.html', 'fonts/OFL.txt', 'fonts/TWEMOJI.txt']);
-
-function listFiles(dir) {
-  return readdirSync(dir).flatMap((name) => {
-    const path = join(dir, name);
-    return statSync(path).isDirectory() ? listFiles(path) : [relative(APP, path)];
-  });
-}
-
 test('le service worker met en cache tous les fichiers de l’app (et seulement eux)', () => {
   const sw = readFileSync(join(APP, 'sw.js'), 'utf8');
   const list = sw.match(/const PRECACHE = \[([\s\S]*?)\];/)[1];
   const cached = [...list.matchAll(/'\.\/([^']*)'/g)].map((m) => m[1]).filter(Boolean);
   // les sons de la voix naturelle sont téléchargés à part, en paquets (cache des voix, voir voix.test.js)
-  const files = listFiles(APP).filter((f) => !NOT_CACHED.has(f) && !/^voix\/((fr|en)\/|paquet-)/.test(f));
-  assert.deepEqual([...cached].sort(), [...files].sort());
+  assert.deepEqual([...cached].sort(), fichiersDeLApp(), 'npm run precache met la liste à jour');
 });
 
 test('hors ligne : un fichier de l’app est cherché dans le cache de l’app seul, un son par son adresse exacte', () => {
@@ -41,7 +32,7 @@ test('mises à jour : chaque fichier de l’app est redemandé au serveur, l’a
   assert.match(sw, /new Request\(file, \{ cache: 'reload' \}\)/, 'nouvelle version mise en cache depuis le serveur');
   assert.match(sw, /self\.skipWaiting\(\)/);
   assert.match(sw, /self\.clients\.claim\(\)/);
-  const main = readFileSync(new URL('../app/js/main.js', import.meta.url), 'utf8');
+  const main = sourceApp();
   assert.match(main, /registration\.update\(\)/, 'au retour dans l’app, une nouvelle version est cherchée');
   assert.match(main, /'controllerchange'/);
   // rechargée seulement sur « Qui joue ? » ou l'accueil d'un enfant, jamais pendant une partie

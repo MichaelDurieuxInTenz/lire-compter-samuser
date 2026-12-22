@@ -16,6 +16,7 @@
 
 import { GRAMMAR_DATA } from './games/francais-extra.js';
 import { conjugate, GRAMMAIRE_DATA, personOf, subjectOf } from './games/grammaire.js';
+import { compte } from './texte.js';
 
 /** Tout ce que l'explication peut faire dire à Estelle (une liste fermée, enregistrée à l'avance). */
 export const SAY = Object.freeze({
@@ -105,7 +106,6 @@ export const SAY = Object.freeze({
 export const EXPLAIN_SENTENCES = Object.freeze(Object.values(SAY));
 
 const q2 = (text) => `« ${text} »`;
-const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
 
 // ---------------------------------------------------------------- additions et soustractions
 
@@ -135,7 +135,7 @@ function explainAddition(a, b) {
     if (!bU) {
       // 34 + 20 : 30 + 20 = 50, puis 50 + 4 = 54
       const steps = aU ? [`${aT} + ${b} = ${aT + b}`, `${aT + b} + ${aU} = ${r}`]
-        : [`${plural(aT / 10, 'dizaine')} + ${plural(b / 10, 'dizaine')} = ${plural((aT + b) / 10, 'dizaine')}`, `${a} + ${b} = ${r}`];
+        : [`${compte(aT / 10, 'dizaine')} + ${compte(b / 10, 'dizaine')} = ${compte((aT + b) / 10, 'dizaine')}`, `${a} + ${b} = ${r}`];
       return { say: SAY.addTens, steps };
     }
     return { say: SAY.addTensUnits, steps: [`${a} + ${bT} = ${a + bT}`, `${a + bT} + ${bU} = ${r}`] };
@@ -152,7 +152,7 @@ function explainAddition(a, b) {
     return out;
   }
   // 30 + 7 : 3 dizaines et 7 unités
-  if (!aU) return { say: SAY.places, steps: [`${plural(a / 10, 'dizaine')} + ${plural(b, 'unité')} = ${r}`], visual: placesVisual([r]) };
+  if (!aU) return { say: SAY.places, steps: [`${compte(a / 10, 'dizaine')} + ${compte(b, 'unité')} = ${r}`], visual: placesVisual([r]) };
   // 23 + 4 : 3 + 4 = 7, puis 20 + 7 = 27 (aussi 27 + 3 : 7 + 3 = 10, puis 20 + 10 = 30)
   const out = { say: SAY.addUnits, steps: [`${aU} + ${b} = ${aU + b}`, `${aT} + ${aU + b} = ${r}`] };
   if (r <= 20) out.visual = { type: 'frames', frames: [frame(many(10, 'a')), frame([...many(aU, 'a'), ...many(b, 'b')])] };
@@ -168,7 +168,7 @@ function explainSubtraction(a, b) {
     const bU = b % 10;
     if (!bU) {
       const steps = aU ? [`${aT} − ${b} = ${aT - b}`, `${aT - b} + ${aU} = ${r}`]
-        : [`${plural(a / 10, 'dizaine')} − ${plural(b / 10, 'dizaine')} = ${plural(r / 10, 'dizaine')}`, `${a} − ${b} = ${r}`];
+        : [`${compte(a / 10, 'dizaine')} − ${compte(b / 10, 'dizaine')} = ${compte(r / 10, 'dizaine')}`, `${a} − ${b} = ${r}`];
       return { say: SAY.subTens, steps };
     }
     return { say: SAY.subTensUnits, steps: [`${a} − ${bT} = ${a - bT}`, `${a - bT} − ${bU} = ${r}`] };
@@ -213,7 +213,7 @@ function explainComplement(n, total) {
   }
   if (total === 100) {
     if (n % 10 === 0) {
-      return { say: SAY.compTens, steps: [`${plural(n / 10, 'dizaine')} + ${plural(answer / 10, 'dizaine')} = 10 dizaines`, `${n} + ${answer} = 100`] };
+      return { say: SAY.compTens, steps: [`${compte(n / 10, 'dizaine')} + ${compte(answer / 10, 'dizaine')} = 10 dizaines`, `${n} + ${answer} = 100`] };
     }
     // 47 + ? = 100 : 47 + 3 = 50, puis 50 + 50 = 100, et 3 + 50 = 53
     const c = 10 - (n % 10);
@@ -230,7 +230,7 @@ function explainComplement(n, total) {
 function explainTable(n, t) {
   const sum = Array(n).fill(t).join(' + ');
   const steps = n === 1 ? [`1 × ${t} = ${t}`]
-    : t === 10 ? [`${n} × 10 = ${plural(n, 'dizaine')} = ${n * 10}`]
+    : t === 10 ? [`${n} × 10 = ${compte(n, 'dizaine')} = ${n * 10}`]
       : [`${n} × ${t} = ${sum} = ${n * t}`];
   const out = { say: SAY.tables, steps };
   if (n >= 2 && n <= 5 && t <= 10) out.visual = { type: 'groups', rows: Array(n).fill(t) };
@@ -244,7 +244,7 @@ function explainDouble(n) {
     return { say: SAY.doubleSplit, steps: [`${t} + ${t} = ${2 * t}`, `${u} + ${u} = ${2 * u}`, `${2 * t} + ${2 * u} = ${2 * n}`] };
   }
   const out = { say: SAY.double, steps: [`${n} + ${n} = ${2 * n}`] };
-  if (n % 10 === 0 && n >= 10) out.steps.unshift(`${plural(n / 10, 'dizaine')} + ${plural(n / 10, 'dizaine')} = ${plural(n / 5, 'dizaine')}`);
+  if (n % 10 === 0 && n >= 10) out.steps.unshift(`${compte(n / 10, 'dizaine')} + ${compte(n / 10, 'dizaine')} = ${compte(n / 5, 'dizaine')}`);
   if (n <= 10) out.visual = { type: 'groups', rows: [n, n] };
   return out;
 }
@@ -295,7 +295,7 @@ function comparison(lo, hi) {
   const place = PLACE_NAMES[3 - sl.length + i];
   return {
     say: SAY.compareLeft,
-    steps: [`${plural(Number(sl[i]), place)} < ${plural(Number(sh[i]), place)}`, `${lo} < ${hi}`],
+    steps: [`${compte(Number(sl[i]), place)} < ${compte(Number(sh[i]), place)}`, `${lo} < ${hi}`],
     visual: placesVisual([lo, hi], 3 - sl.length + i),
   };
 }
@@ -303,9 +303,9 @@ function comparison(lo, hi) {
 /** Une barre, des cubes, des plaques : « 4 barres = 40 », « 7 cubes = 7 », « 40 + 7 = 47 ». */
 function blocksSteps(hundreds, tens, units) {
   const parts = [];
-  if (hundreds) parts.push([`${plural(hundreds, 'plaque')}`, hundreds * 100]);
-  if (tens) parts.push([`${plural(tens, 'barre')}`, tens * 10]);
-  if (units) parts.push([`${plural(units, 'cube')}`, units]);
+  if (hundreds) parts.push([`${compte(hundreds, 'plaque')}`, hundreds * 100]);
+  if (tens) parts.push([`${compte(tens, 'barre')}`, tens * 10]);
+  if (units) parts.push([`${compte(units, 'cube')}`, units]);
   const steps = parts.map(([label, value]) => `${label} = ${value}`);
   if (parts.length > 1) steps.push(`${parts.map(([, v]) => v).join(' + ')} = ${hundreds * 100 + tens * 10 + units}`);
   return steps;
@@ -495,7 +495,7 @@ function conjugationGrid(verb, tense, person) {
   };
 }
 
-function explainConjugation(rest, q) {
+function explainConjugation(rest) {
   const level = Number(rest.split(':')[0]);
   const template = rest.slice(rest.indexOf(':') + 1);
   const def = GRAMMAIRE_DATA.CONJ_LEVELS[level];
@@ -606,7 +606,7 @@ function explainMaths(game, rest, q) {
       const [c, d, u] = String(rest.split(':')[1]).split('').map(Number);
       return {
         say: SAY.places,
-        steps: [`${rest.split(':')[1]} = ${plural(c, 'centaine')} + ${plural(d, 'dizaine')} + ${plural(u, 'unité')}`],
+        steps: [`${rest.split(':')[1]} = ${compte(c, 'centaine')} + ${compte(d, 'dizaine')} + ${compte(u, 'unité')}`],
         visual: placesVisual([Number(rest.split(':')[1])], i),
       };
     }
@@ -614,7 +614,7 @@ function explainMaths(game, rest, q) {
       const [c, d, u] = String(n).split('').map(Number);
       // les parties dans l'ordre des places (un zéro là où il n'y a rien)
       const parts = [[c, 'centaine'], [d, 'dizaine'], [u, 'unité']].filter(([v]) => v > 0);
-      return { say: SAY.places, steps: [`${parts.map(([v, word]) => plural(v, word)).join(' + ')} = ${n}`], visual: placesVisual([n]) };
+      return { say: SAY.places, steps: [`${parts.map(([v, word]) => compte(v, word)).join(' + ')} = ${n}`], visual: placesVisual([n]) };
     }
     return null;
   }
@@ -643,12 +643,12 @@ export function explain(q) {
   if (colon < 0) return null;
   const game = key.slice(0, colon);
   const rest = key.slice(colon + 1);
-  let out = null;
+  let out;
   try {
     if (game === 'homophones') out = explainHomophone(rest, q);
     else if (game === 'genre') out = explainGenre(rest, q);
     else if (game === 'accords') out = explainAccord(rest, q);
-    else if (game === 'conjugaison') out = explainConjugation(rest, q);
+    else if (game === 'conjugaison') out = explainConjugation(rest);
     else out = explainMaths(game, rest, q);
   } catch {
     out = null; // une question d'une forme inattendue : on garde « Essaie encore ! » tout seul

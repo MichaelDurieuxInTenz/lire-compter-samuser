@@ -1,0 +1,226 @@
+// La barrière de l'espace parents : code parental, calcul d'adulte, code oublié (règles dans code-parental.js).
+
+import { topBar } from '../barre.js';
+import {
+  apresErreur, attente, ATTENTE_OUBLI_MS, calculDifficile, calculOubli, CODE_LENGTH, dureeEnClair, etapeOubli, problemeCode,
+} from '../code-parental.js';
+import { show } from '../ecran.js';
+import { homeScreen } from '../ecrans/accueil.js';
+import { profileScreen } from '../ecrans/profils.js';
+import { rng, save, store } from '../etat.js';
+import { h } from '../render.js';
+import { dateEnClair } from '../sauvegarde.js';
+
+// Le verrou de la barrière (3 erreurs de suite : 30 secondes d'attente), gardé sur l'appareil :
+// relancer l'app ne le lève pas
+const GATE_KEY = 'lire-et-compter:barriere';
+function gateState() {
+  try {
+    return JSON.parse(localStorage.getItem(GATE_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+function setGateState(state) {
+  try {
+    localStorage.setItem(GATE_KEY, JSON.stringify(state));
+  } catch {
+    // navigation privée : le verrou ne dure que le temps de l'écran
+  }
+}
+
+/**
+ * La barrière de l'espace parents (et du temps de jeu en plus) : le code parental, à chaque fois.
+ * Pas encore de code : d'abord un calcul d'adulte, pour qu'un enfant ne puisse pas choisir le code ;
+ * puis on choisit le code (deux fois). Code oublié : un calcul plus dur, puis 5 minutes d'attente avant
+ * de choisir le nouveau. Trois erreurs de suite : une attente (30 s, puis 2 min, 10 min, 30 min).
+ * `mode` : 'code', 'calcul' ou 'nouveau' ; `why` : 'premier' (pas encore de code) ou 'oubli'.
+ */
+export function parentGate(next, mode = store.settings.parentCode ? 'code' : 'calcul', why = 'premier', onCancel = null) {
+  const back = onCancel || (() => (store.active ? homeScreen() : profileScreen()));
+  const again = (m = mode, w = why) => parentGate(next, m, w, onCancel);
+  const error = h('p', { class: 'gate-error', role: 'alert' });
+  const codeInput = (label) => h('input', {
+    type: 'text', inputmode: 'numeric', pattern: '[0-9]*', maxlength: CODE_LENGTH, class: 'gate-input gate-code',
+    'aria-label': label, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
+  });
+  // chaque écran a son titre (le titre de la page, lu par les lecteurs d'écran)
+  const titles = {
+    code: 'Espace parents : code parental', calcul: 'Espace parents : calcul', nouveau: 'Espace parents : choix du code',
+    attente: 'Espace parents : attente', patience: 'Espace parents : code oublié',
+  };
+  // le code oublié abandonné (retour, ou « J'ai retrouvé le code ») : tout sera à refaire
+  const cancelOubli = () => setGateState({ ...gateState(), oubli: 0 });
+  const screen = (state, ...content) => show(h('main', { class: 'screen gate', 'data-gate': state, 'data-title': titles[state] },
+    topBar({ onBack: state === 'patience' ? () => { cancelOubli(); back(); } : back, title: 'Espace parents' }), ...content));
+  // une erreur : un essai de moins avant l'attente
+  const wrong = (message, retry) => {
+    const state = apresErreur(gateState(), Date.now());
+    setGateState(state);
+    if (attente(state, Date.now())) return again();
+    error.textContent = message;
+    retry();
+    return null;
+  };
+
+  // trop d'erreurs : on attend, puis on peut réessayer
+  const wait = attente(gateState(), Date.now());
+  if (wait) {
+    const left = h('b', {}, dureeEnClair(wait));
+    screen('attente', h('div', { class: 'gate-form' },
+      h('p', {}, 'Trop d’erreurs.'),
+      h('p', {}, 'Réessayez dans ', left, '.')));
+    const timer = setInterval(() => {
+      const ms = attente(gateState(), Date.now());
+      if (!left.isConnected) clearInterval(timer);
+      else if (!ms) {
+        clearInterval(timer);
+        again();
+      } else left.textContent = dureeEnClair(ms);
+    }, 500);
+    return;
+  }
+
+  // code oublié : le nouveau code se choisit 5 minutes après le calcul. L'attente est gardée sur
+  // l'appareil (relancer l'app ne la raccourcit pas) ; le retour l'annule.
+  const oubli = etapeOubli(gateState(), Date.now());
+  if (!oubli && gateState().oubli) cancelOubli(); // trop tard pour choisir : tout est à refaire
+  if (oubli === 'choix' && mode !== 'nouveau') return again('nouveau', 'oubli');
+  if (oubli === 'attente') {
+    const left = h('b', {}, dureeEnClair(gateState().oubli - Date.now()));
+    screen('patience', h('div', { class: 'gate-form' },
+      h('p', { class: 'gate-intro' }, 'Calcul juste. Par sécurité, le nouveau code se choisit 5 minutes plus tard : restez sur cet écran.'),
+      h('p', {}, 'Encore ', left, '.'),
+      h('button', { type: 'button', class: 'link-action gate-found', onclick: () => { cancelOubli(); again('code'); } }, 'J’ai retrouvé le code')));
+    const timer = setInterval(() => {
+      if (!left.isConnected) clearInterval(timer);
+      else if (etapeOubli(gateState(), Date.now()) !== 'attente') {
+        clearInterval(timer);
+        again();
+      } else left.textContent = dureeEnClair(gateState().oubli - Date.now());
+    }, 500);
+    return;
+  }
+
+  if (mode === 'code') {
+    const input = codeInput('Code parental');
+    const check = (e) => {
+      e.preventDefault();
+      if (input.value === store.settings.parentCode) {
+        setGateState({});
+        next();
+      } else {
+        wrong('Ce n’est pas le bon code.', () => { input.value = ''; input.focus(); });
+      }
+    };
+    screen('code', h('form', { class: 'gate-form', onsubmit: check },
+      h('p', {}, 'Pour entrer, tapez le code parental :'),
+      input,
+      h('button', { class: 'big-btn primary', type: 'submit' }, 'Entrer'),
+      error,
+      h('button', { type: 'button', class: 'link-action gate-forgot', onclick: () => again('calcul', 'oubli') }, 'Code oublié ?')));
+    setTimeout(() => input.focus(), 50);
+    return;
+  }
+
+  if (mode === 'calcul') {
+    const newCalc = () => (why === 'oubli' ? calculOubli(rng) : calculDifficile(rng));
+    let calc = newCalc();
+    const question = h('p', { class: 'gate-question' }, calc.texte);
+    const input = h('input', { type: 'text', inputmode: 'numeric', pattern: '[0-9]*', class: 'gate-input', 'aria-label': 'Réponse', autocomplete: 'off' });
+    const check = (e) => {
+      e.preventDefault();
+      if (input.value.trim() !== '' && Number(input.value) === calc.reponse) {
+        // code oublié : d'abord l'attente ; la première fois, le code tout de suite
+        setGateState(why === 'oubli' ? { oubli: Date.now() + ATTENTE_OUBLI_MS } : {});
+        again(why === 'oubli' ? 'code' : 'nouveau', why);
+      } else {
+        // un autre calcul à chaque erreur : on ne devine pas la réponse en essayant
+        wrong('Ce n’est pas la bonne réponse. Voici un autre calcul.', () => {
+          calc = newCalc();
+          question.textContent = calc.texte;
+          input.value = '';
+          input.focus();
+        });
+      }
+    };
+    screen('calcul', h('form', { class: 'gate-form', onsubmit: check },
+      h('p', {}, why === 'oubli' ? 'Code oublié : pour en choisir un nouveau, calculez :' : 'Pour choisir le code parental, calculez d’abord :'),
+      question,
+      input,
+      h('button', { class: 'big-btn primary', type: 'submit' }, 'Valider'),
+      error));
+    setTimeout(() => input.focus(), 50);
+    return;
+  }
+
+  // mode 'nouveau' : on choisit le code, deux fois
+  const form = parentCodeForm({
+    submitLabel: 'Enregistrer le code',
+    onSaved: () => {
+      setGateState({}); // le code oublié est réglé
+      next();
+    },
+  });
+  screen('nouveau', h('div', { class: 'gate-form' },
+    h('p', { class: 'gate-intro' }, 'Choisissez un code parental à 4 chiffres. Il sera demandé pour entrer dans l’espace parents et pour donner du temps de jeu en plus.'),
+    form));
+  setTimeout(() => form.querySelector('input')?.focus(), 50);
+}
+
+/**
+ * Le choix du code parental : le code, puis encore une fois. Enregistre le code (et sa date) quand
+ * il convient. `onCancel` : un bouton « Annuler » (dans les Réglages).
+ */
+function parentCodeForm({ submitLabel, onSaved, onCancel = null }) {
+  const field = (label) => {
+    const input = h('input', {
+      type: 'text', inputmode: 'numeric', pattern: '[0-9]*', maxlength: CODE_LENGTH, class: 'gate-input gate-code',
+      autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
+    });
+    return [h('label', { class: 'gate-field' }, h('span', {}, label), input), input];
+  };
+  const [first, code] = field('Code (4 chiffres)');
+  const [second, confirmation] = field('Encore une fois');
+  const error = h('p', { class: 'gate-error', role: 'alert' });
+  const submit = (e) => {
+    e.preventDefault();
+    const problem = problemeCode(code.value, confirmation.value);
+    if (problem) {
+      error.textContent = problem;
+      code.value = '';
+      confirmation.value = '';
+      code.focus();
+      return;
+    }
+    store.settings.parentCode = code.value;
+    store.settings.parentCodeDate = new Date().toISOString();
+    save();
+    onSaved();
+  };
+  return h('form', { class: 'gate-new-code', onsubmit: submit },
+    first, second,
+    h('div', { class: 'gate-actions' },
+      h('button', { class: 'big-btn primary', type: 'submit', 'data-save-code': '' }, submitLabel),
+      onCancel ? h('button', { class: 'big-btn', type: 'button', onclick: onCancel }, 'Annuler') : null),
+    error);
+}
+
+/** Réglages, Cet appareil : le code parental (changer le code ; la date où il a été choisi). */
+export function parentCodeCard() {
+  const card = h('section', { class: 'card parent-code-card', 'data-parent-code': '' });
+  const draw = (editing = false, message = '') => {
+    const when = dateEnClair(store.settings.parentCodeDate);
+    card.replaceChildren(...[
+      h('h2', {}, '🔒 Code parental'),
+      h('p', { class: 'muted small' }, `Il est demandé pour entrer dans l’espace parents et pour donner du temps de jeu en plus.${when ? ` Choisi le ${when}.` : ''}`),
+      editing
+        ? parentCodeForm({ submitLabel: 'Enregistrer', onSaved: () => draw(false, 'Le nouveau code est enregistré.'), onCancel: () => draw(false) })
+        : h('button', { class: 'pill-btn', 'data-change-code': '', onclick: () => draw(true) }, 'Changer le code'),
+      message ? h('p', { class: 'toast', role: 'status' }, message) : null,
+    ].filter(Boolean));
+    if (editing) card.querySelector('input')?.focus();
+  };
+  draw();
+  return card;
+}

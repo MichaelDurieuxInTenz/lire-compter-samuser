@@ -608,7 +608,7 @@ export const problemesCm = {
     'Ajouter ou retirer', 'En deux étapes', 'Multiplier', 'Fois plus, fois moins', 'Partager, grouper',
     'Les prix', 'Proportionnalité', 'Avec des fractions', 'Durées et horaires', 'Plusieurs étapes',
   ],
-  generate(level, rng, index = 0, context = {}) {
+  generate(level, rng, _index = 0, context = {}) {
     return questionProblemes(level, rng, context.name || 'Lou');
   },
 };

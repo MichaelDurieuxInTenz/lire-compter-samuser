@@ -40,7 +40,7 @@ import { STORAGE_KEY } from '../app/js/storage.js';
 import { canMove } from '../app/js/games/labyrinthes.js';
 import { APP } from '../app/js/config.js';
 import { seasonOf } from '../app/js/themes.js';
-import { cle, planLecture } from '../app/js/voix-cles.js';
+import { planLecture } from '../app/js/voix-cles.js';
 import { DRAG_WORDS } from '../app/js/a11y-jeux.js';
 import { explain } from '../app/js/explications.js';
 import { OUTILS, trouverOutil } from '../app/js/outils.js';
@@ -176,7 +176,6 @@ async function setStore(page, code) {
     store.profiles = store.profiles || {};
     store.profiles['alice'] = store.profiles['alice'] || {};
     store.profiles['alice'].games = store.profiles['alice'].games || {};
-    // eslint-disable-next-line no-new-func
     new Function('store', body)(store);
     // A11Y : le profil d'accessibilité est posé sur chaque enfant avant chaque vérification
     if (a11y) for (const kid of Object.values(store.profiles)) kid.a11y = a11y;
@@ -2935,7 +2934,7 @@ async function a11yChecks() {
   await page.setViewportSize({ width: 375, height: 667 });
   // une bonne réponse : les félicitations sont écrites
   await openGame(page, findGame('compter'));
-  zone = await page.waitForSelector('.choices:not(.answered)');
+  await page.waitForSelector('.choices:not(.answered)');
   q = await page.evaluate(() => globalThis.__lc.question);
   await page.click(`.choice[data-value="${q.answer}"]`);
   await page.waitForFunction(() => document.querySelector('.feedback .praise'));
@@ -3022,17 +3021,17 @@ async function demoChecks() {
   if (overlap) fail('démonstration : le bouton « ? » cache la consigne');
   // 2. La deuxième fois : pas de main ; le bouton « ? » la remontre ; un toucher la fait partir et joue
   await openGame(page, findGame('labyrinthe'));
-  let zone = await page.waitForSelector('.choices:not(.answered)');
+  const zone = await page.waitForSelector('.choices:not(.answered)');
   if (await demoShown(1800)) fail('démonstration : la main revient au deuxième lancement');
   await page.click('.demo-btn');
   if (!(await demoShown(1000))) fail('démonstration : le bouton « ? » ne remontre pas la main');
-  let q = await page.evaluate(() => globalThis.__lc.question);
+  const q = await page.evaluate(() => globalThis.__lc.question);
   await answer(page, q, false); // on joue pendant que la main montre : elle s'en va, la question est réussie
   if (!(await demoGone(300))) fail('démonstration : la main reste après un toucher');
   await page.waitForFunction((el) => !el.isConnected, zone, { timeout: 15000 })
     .catch(() => fail('démonstration : la main empêche de jouer (labyrinthe)'));
   // au clavier : le bouton « ? » est atteint avec Tab et a un nom ; une touche fait partir la main
-  zone = await page.waitForSelector('.choices:not(.answered)');
+  await page.waitForSelector('.choices:not(.answered)');
   await tabTo(page, '.demo-btn', 'bouton « ? »');
   await assertFocusVisible(page, 'bouton « ? »');
   if (!(await page.getAttribute('.demo-btn', 'aria-label'))?.includes('Montre-moi')) fail('démonstration : le bouton « ? » n’a pas de nom');

@@ -193,7 +193,7 @@ function select(utterances) {
   const considered = new Map(); // tous les candidats, choisis ou non
   const pick = (candidates, limit, type) => {
     for (const [key, { text, opts }] of candidates) if (!considered.has(key)) considered.set(key, { text, opts, type });
-    for (const [key, { w, text, opts }] of [...candidates].sort((a, b) => score(b[1].w, b[1].text) - score(a[1].w, a[1].text))) {
+    for (const [key, { text, opts }] of [...candidates].sort((a, b) => score(b[1].w, b[1].text) - score(a[1].w, a[1].text))) {
       if (spent >= limit) break;
       if (units.has(key)) continue;
       addUnit(text, opts, type);

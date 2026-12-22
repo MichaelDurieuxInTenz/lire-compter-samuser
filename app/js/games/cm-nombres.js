@@ -17,11 +17,11 @@
 import { pick, randInt, sample, shuffle } from '../random.js';
 import { dit, ecrit, enLettres, withTraps } from './ce2.js';
 import { readChoices } from './nombres-plus.js';
+import { capitale } from '../texte.js';
 
 const CALCUL = 'Nombres et calcul';
 const SANS_MAX = 1e12;
 
-const cap = (text) => text[0].toUpperCase() + text.slice(1);
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
 /** Une question à toucher : consigne fixe, scène, réponses ; `dire` : ce que la voix ajoute au bravo. */
@@ -764,7 +764,7 @@ function fractionQuantite(rng, unitaire) {
   const k = d === 10 || d === 4 ? pick(rng, [2, 3, 5, 10, 25].filter((v) => v * d <= 100)) : randInt(rng, 2, 12);
   const total = d * k;
   const answer = num * k;
-  const part = d === 2 ? 'La moitié' : cap(fractionEnMots(1, d));
+  const part = d === 2 ? 'La moitié' : capitale(fractionEnMots(1, d));
   return aTaper({
     key: `fractions-cm:quantite:${num}/${d}:${total}`,
     consigne: unitaire ? 'Calcule cette part de la quantité, puis tape le résultat.' : 'Calcule d’abord une part, puis tape le résultat.',

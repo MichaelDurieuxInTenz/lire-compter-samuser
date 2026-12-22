@@ -192,8 +192,6 @@ input { -webkit-user-select: text; user-select: text; }
 .duo-results { gap: 14px; }
 .duo-results .avatar:nth-child(2) { animation-delay: 0.3s; }
 .avatar.cheer { animation: cheer 0.6s ease-in-out 2; }
-.guide-row { display: flex; align-items: center; gap: 10px; margin: 4px 0 2px; }
-.guide-row .bubble { margin: 0; }
 .bubble-left { position: relative; }
 .bubble-left::before {
   content: ''; position: absolute; left: -8px; top: 50%; margin-top: -8px;
@@ -508,7 +506,6 @@ mark.hl { background: none; color: var(--accent-dark, var(--ink)); font-weight: 
 .game-row { padding: 10px 0; border-top: 1px solid var(--line); }
 .game-row-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .game-row-title { font-weight: 700; }
-.level-ctrl { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .mini-btn { width: 34px; height: 34px; border-radius: 10px; background: var(--bg); font-size: 1.3rem; font-weight: 700; }
 .muted { color: var(--muted); margin: 4px 0 0; }
 .small { font-size: 0.9rem; }
@@ -948,8 +945,6 @@ mark.hl { background: none; color: var(--accent-dark, var(--ink)); font-weight: 
 /* =====================================================================
    Réglages
    ===================================================================== */
-.grown-up-btns { display: flex; gap: 6px; }
-.settings-btn { font-size: 1.5rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* « Aller au contenu » : invisible, il apparaît en haut de l'écran quand on y arrive au clavier (Tab) */
 .skip-link {

@@ -6,13 +6,18 @@
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "test": "node --test \"tests/*.test.js\"",
+    "lint": "eslint .",
+    "test": "eslint . && node --test \"tests/*.test.js\"",
     "test:e2e": "node scripts/smoke.mjs",
     "test:ios": "node scripts/ios.mjs",
+    "precache": "node scripts/precache.mjs",
     "icons": "node scripts/make-icons.mjs"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "axe-core": "4.14.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
     "playwright": "1.65.1",
     "twemoji-colr-font": "15.0.3"
   }
