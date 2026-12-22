@@ -166,6 +166,9 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   .a11y-text-large .play:has(> .choices-sentences) .accord-line { font-size: 1.1rem; padding: 6px 12px; }
   /* et la consigne au-dessus, sur deux lignes plutôt que trois */
   .a11y-text-large .play:has(> .choices-sentences:is(.n3, .n4)) .instruction .bubble { font-size: 1rem; line-height: 1.3; }
+  /* de même pour l'histoire à relire, l'image à colorier d'après les nombres et l'aire d'une figure (avec le pavé) */
+  .a11y-text-large .play:has(.stage-karaoke, .picross, .drawing-cm-aire) .instruction .bubble { font-size: 1rem; line-height: 1.3; }
+  .a11y-text-large .play .drawing-cm-aire svg { max-height: 160px; }
 }
 
 /* de même sur un téléphone étroit (Android de 360 × 800) : trois longues phrases (« The museum is between… ») */
@@ -321,6 +324,19 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   .a11y-text-large .screen.play:has(> .choices-schemas):has(> .stage) {
     grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "top top" "instr zone" "stage zone";
   }
+}
+
+/* très grand texte sur un téléphone de 375 points de haut, couché (iPhone SE) : le dessin prend la hauteur
+   qui reste sous la consigne, et les réponses ne passent pas à la ligne */
+@media (orientation: landscape) and (max-height: 400px) {
+  .a11y-text-large .play:has(> .choices-sentences) .stage-drawing svg { height: calc(100dvh - 180px); }
+  .a11y-text-large .screen.play:has(> .stage > .stage-drawing) .drawing-cm-aire svg { height: calc(100dvh - 200px); }
+  .a11y-text-large .screen.play:has(> .stage > .stage-drawing):has(> .instruction .bubble.long) .drawing-ombre svg { max-height: calc(100dvh - 190px); }
+  .a11y-text-large .play[data-game="operations-cm"] .instruction .bubble { font-size: 0.85rem; line-height: 1.25; }
+  .a11y-text-large .play[data-game="syllabes-rythme"] .choices.n4 .choice { font-size: 1.4rem; min-height: 64px; }
+  .a11y-text-large .play[data-game="problemes-cm"]:has(.stage-text) .choice { font-size: 1.2rem; }
+  .a11y-text-large .play .stage-scales.n3 { gap: 0; }
+  .a11y-text-large .play .stage-scales.n3 .scale svg { height: calc((100dvh - 156px) / 3); }
 }
 
 /* fort contraste : texte noir sur blanc (ou blanc sur noir), bordures épaisses, ni dégradés ni ombres */

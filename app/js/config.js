@@ -15,7 +15,10 @@ export const CHANGELOG = [
   {
     version: '1.27.1',
     date: '2026-12-22',
-    changes: ['Mise à jour plus sûre : une app ouverte au moment où une nouvelle version est publiée ne peut plus garder des morceaux de l’ancienne.'],
+    changes: [
+      'Mise à jour plus sûre : une app ouverte au moment où une nouvelle version est publiée ne peut plus garder des morceaux de l’ancienne.',
+      'Très grands caractères sur petit téléphone : dans une dizaine de niveaux, les réponses ou le dessin ne sortent plus de l’écran.',
+    ],
   },
   {
     version: '1.27.0',
