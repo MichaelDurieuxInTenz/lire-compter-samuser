@@ -9,6 +9,7 @@
 //         PLAY=memory,points npm run test:e2e   (seulement une partie de ces jeux, sur iPhone)
 //         PLAY=compter,sauvegarde npm run test:e2e   (… puis la sauvegarde : fichier, effacement, restauration)
 //         PLAY=compter,retour npm run test:e2e   (… puis le bouton Retour du navigateur, écran par écran)
+//         PLAY=compter,apres-jeux npm run test:e2e   (… puis tout ce qui suit les jeux : album, défis, à deux, espace parents, voix, hors ligne)
 //         PLAY=compter,verif npm run test:e2e   (… puis « Vérifier l'affichage » de l'espace parents, sur iPhone)
 //         PARTS=scenario | PARTS=layout SHARD=1/4 | PARTS=a11y   (une partie du test, comme dans la CI)
 //         A11Y=1 PARTS=layout npm run test:e2e   (mise en page avec un profil d'accessibilité : texte très grand,
@@ -1716,7 +1717,7 @@ if (!PLAY || PLAY.includes('panier')) {
 }
 if (deadEndsSeen.size) console.log(`✔ impasses : branche fausse marquée, croix et « Impasse ! Reviens en arrière. » (${[...deadEndsSeen].join(', ')})`);
 
-if (PLAY) {
+if (PLAY && !PLAY.includes('apres-jeux')) {
   if (PLAY.includes('histoires')) await checkRecordings(page);
   if (PLAY.includes('sauvegarde')) await checkBackup(page);
   if (PLAY.includes('verif')) await checkVerif(page);
@@ -1724,6 +1725,7 @@ if (PLAY) {
   return;
 }
 
+if (PLAY) await setStore(page, "store.profiles['alice'].stars = 400; store.profiles['alice'].history.push({ ...store.profiles['alice'].history.at(-1), seconds: 300 });"); // les parties qu'on n'a pas jouées
 // choisir directement son niveau
 await setStore(page, "store.profiles['alice'].grade = 'CP';");
 await goProfile(page);
@@ -2223,7 +2225,7 @@ await page.waitForSelector('.settings');
 await shot('07-reglages');
 // une ligne par rubrique, avec son état ; chacune ouvre son écran, d'où l'on revient à la liste
 const settingsRows = await page.$$eval('.settings-row', (els) => els.map((el) => [el.dataset.settingsPage, el.querySelector('.settings-row-sub')?.textContent]));
-if (settingsRows.map(([id]) => id).join() !== 'son,acces,fiches,sauvegarde,appareil,apropos') fail(`réglages : rubriques ${settingsRows.map(([id]) => id).join()}`);
+if (settingsRows.map(([id]) => id).join() !== 'son,acces,fiches,sauvegarde,appareil,vieprivee,apropos') fail(`réglages : rubriques ${settingsRows.map(([id]) => id).join()}`);
 if (settingsRows.some(([, sub]) => !sub?.trim())) fail('réglages : une rubrique sans son état');
 // Cet appareil : le code parental (la date où il a été choisi ; on le change, deux fois le nouveau)
 await page.click('[data-settings-page="appareil"]');
