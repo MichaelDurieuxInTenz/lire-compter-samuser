@@ -413,6 +413,13 @@ body.a11y-contrast { --page-bg: #fff !important; background: #fff !important; co
   .a11y-big-targets .order-items { gap: 10px; }
   /* dictée de mots longs : 7 à 9 lettres sur deux lignes */
   .a11y-big-targets .order-items.n7, .a11y-big-targets .order-items.n8, .a11y-big-targets .order-items.n9 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  /* relier des mots : quatre étiquettes côte à côte ; un mot long (« le pantalon », « strawberry ») n'est pas
+     coupé, et les deux rangées tiennent dans l'écran */
+  .a11y-text-large .match:not(.pairs-6, .pairs-8) .match-item:not(.has-emoji, .has-objects) {
+    font-size: 1.15rem; line-height: 1.2; overflow-wrap: normal; hyphens: manual;
+  }
+  .a11y-big-targets .match-col { gap: 10px; }
+  .a11y-big-targets .match:not(.pairs-6, .pairs-8) { row-gap: 36px; } /* la place des traits entre les deux rangées */
   .a11y-big-targets .fill.rows-5 .fill-rows { gap: 2px; }
   .a11y-big-targets .fill.rows-5 .fill-row { padding: 0 10px; }
   .a11y-big-targets .fill.rows-5 .fill-box { height: 44px; }

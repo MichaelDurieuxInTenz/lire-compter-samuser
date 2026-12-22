@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import {
   autourDesPrenoms, cle, enMots, morceaux, mots, normaliser, phrases, planLecture, propositions, qualitePlan, vitesse,
 } from '../app/js/voix-cles.js';
-import { clipsFor, pauseBetween } from '../app/js/speech.js';
+import { clipsFor, fetchBlob, loadNaturalVoice, pauseBetween } from '../app/js/speech.js';
 import { GAMES } from '../app/js/games/index.js';
 import { createRng } from '../app/js/random.js';
 import { spoken } from '../scripts/voix/phrases.mjs';
@@ -163,4 +163,25 @@ test('voix naturelle : la boîte à outils est dite par Estelle, presque toujour
   // les phrases fixes sont dites entières ; les consignes, au pire autour de leurs nombres
   for (const text of phrasesFixesOutils()) assert.equal(qualitePlan(planLecture(text, available, { names: [] })), 'entier', text);
   assert.ok((counts.mot || 0) / textes.length < 0.03, JSON.stringify(counts));
+});
+
+test('première visite, sans service worker : un son est pris dans son paquet, au bon endroit', async (t) => {
+  const paquet = new Uint8Array([1, 1, 2, 2, 2, 3]);
+  const manifeste = { clips: { a: 'fr/a.mp3', b: 'fr/b.mp3' }, paquets: [{ nom: 'paquet-x.mp3', sons: [['fr/a.mp3', 2], ['fr/b.mp3', 3], ['fr/c.mp3', 1]] }] };
+  const demandes = [];
+  let morceaux = true;
+  t.mock.method(globalThis, 'fetch', async (url, { headers } = {}) => {
+    demandes.push(`${url} ${headers?.Range || ''}`.trim());
+    if (url.endsWith('manifest.json')) return Response.json(manifeste);
+    if (!url.endsWith('paquet-x.mp3')) return new Response(null, { status: 404 }); // comme le vrai site
+    const [, d, f] = /bytes=(\d+)-(\d+)/.exec(headers.Range).map(Number);
+    return morceaux ? new Response(paquet.slice(d, f + 1), { status: 206 }) : new Response(paquet);
+  });
+  assert.equal(await loadNaturalVoice(), true);
+  const octets = async (f) => [...new Uint8Array(await (await fetchBlob(f)).arrayBuffer())];
+  assert.deepEqual(await octets('fr/b.mp3'), [2, 2, 2]);
+  assert.ok(demandes.includes('voix/paquet-x.mp3 bytes=2-4'));
+  morceaux = false;
+  assert.deepEqual(await octets('fr/b.mp3'), [2, 2, 2]);
+  await assert.rejects(fetchBlob('fr/inconnu.mp3'), /son absent/);
 });

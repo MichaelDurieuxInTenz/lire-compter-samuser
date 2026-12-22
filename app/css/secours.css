@@ -1,0 +1,5 @@
+/* L'app n'a pas pu s'ouvrir (js/secours.js) */
+.secours { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; text-align: center; }
+.secours h1 { margin: 0; font-size: 26px; }
+.secours p { margin: 0; max-width: 32em; font-size: 18px; }
+.secours button { min-height: 52px; padding: 12px 28px; border: 0; border-radius: var(--r-l); background: #5b3fd6; color: #fff; font: inherit; font-size: 20px; font-weight: 700; }

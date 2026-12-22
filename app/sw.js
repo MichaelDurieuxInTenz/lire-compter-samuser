@@ -4,7 +4,7 @@
 // VERSION et FICHIERS (chaque fichier de l'app et son empreinte) sont écrits par « npm run preparer » : dès
 // qu'un fichier change, ce fichier-ci change aussi, et les navigateurs voient qu'il y a une mise à jour.
 
-const VERSION = '6d3185b3c357';
+const VERSION = '50638854590c';
 const CACHE = `lire-et-compter-${VERSION}`;
 // Sons de la voix naturelle (voix/fr/…, voix/en/…) : leurs noms changent avec leur contenu, on les
 // garde donc d'une version à l'autre (seuls ceux qui ne sont plus dans voix/manifest.json sont retirés).
@@ -18,7 +18,7 @@ const isVoiceClip = (url) => /\/voix\/(fr|en)\/[0-9a-f]+\.mp3$/.test(url.pathnam
 const isVoicePack = (url) => /\/voix\/paquet-[0-9a-f]+\.mp3$/.test(url.pathname);
 
 const FICHIERS = {
-  'css/a11y.css': '4501eaf16b3a',
+  'css/a11y.css': '910272d8a25d',
   'css/acces.css': 'dfb303805d86',
   'css/accueil.css': 'c992540a26e1',
   'css/aides.css': 'c70f0a9b1e72',
@@ -43,6 +43,7 @@ const FICHIERS = {
   'css/paysage.css': 'e58a5d93557c',
   'css/profils.css': '346ed8bebb5a',
   'css/reponses.css': '427d1ae4eccd',
+  'css/secours.css': 'e654c39c32d4',
   'css/socle.css': 'da27eda895d7',
   'css/tablettes.css': 'facba80aabf6',
   'css/vie-privee.css': '22430ad3b285',
@@ -52,7 +53,7 @@ const FICHIERS = {
   'icons/apple-touch-icon.png': 'c30c6f1a4f65',
   'icons/icon-192.png': '4a399a42aa38',
   'icons/icon-512.png': '927cfa11ee2b',
-  'index.html': '06578c0c771b',
+  'index.html': '16d9db09fe44',
   'js/a11y-jeux.js': 'adb79530ee83',
   'js/a11y.js': '213733f98352',
   'js/audio-histoires.js': 'c61bdc912915',
@@ -63,7 +64,7 @@ const FICHIERS = {
   'js/characters.js': '440039dba2be',
   'js/code-parental.js': '0b5db95cb31e',
   'js/commun.js': 'aef15320005a',
-  'js/config.js': 'c8f18e8e3d07',
+  'js/config.js': 'a04c49b11d37',
   'js/couleurs.js': '9459fec7535f',
   'js/dashboard.js': 'b95af180abb5',
   'js/data/anglais-data.js': 'fd0d376b75cf',
@@ -159,7 +160,7 @@ const FICHIERS = {
   'js/partie/chrono.js': '57c577d109c2',
   'js/partie/fin.js': 'b9d27f9438f0',
   'js/partie/histoire.js': '338592541934',
-  'js/partie/lancer.js': '22a51cb44557',
+  'js/partie/lancer.js': '5e917db1fe36',
   'js/partie/partie.js': 'b508ec46b854',
   'js/partie/reponses.js': 'b8e18d9129a4',
   'js/photo.js': 'd65fcfcff3ef',
@@ -173,10 +174,11 @@ const FICHIERS = {
   'js/repetition.js': 'a776dd28c221',
   'js/rewards.js': '3a720bd41ff6',
   'js/sauvegarde.js': '7989c16d27ea',
+  'js/secours.js': '5f29f3f384da',
   'js/sons-vus.js': 'abb992a0d525',
   'js/sounds.js': '03fc626a27c2',
   'js/sous-titres.js': '2fc23a0988df',
-  'js/speech.js': 'e80258cf0185',
+  'js/speech.js': '287806ab300b',
   'js/storage.js': 'f9e9dc7033c4',
   'js/suivi.js': 'a1dc7d3164e3',
   'js/syllabes.js': 'cf840aca71f4',
@@ -327,6 +329,22 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+/**
+ * Un fichier de l'app gardé sur l'appareil, lu en entier avant d'être donné : une lecture interrompue en route
+ * laisserait la page vide (vu dans Chrome, rarement). Ici, elle est refaite, puis le réseau prend le relais.
+ */
+async function depuisLAppareil(request) {
+  for (let essai = 0; essai < 2; essai++) {
+    try {
+      // seulement dans le cache de l'app (petit), jamais dans celui des voix, trop long à parcourir
+      const copie = await (await caches.open(CACHE)).match(request, { ignoreSearch: true });
+      if (!copie) return null;
+      return new Response(await copie.arrayBuffer(), { status: copie.status, headers: copie.headers });
+    } catch { /* on relit */ }
+  }
+  return null;
+}
+
 // L'app vient de l'appareil (toute d'une même version) ; ce qui n'en fait pas partie vient du réseau.
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
@@ -342,8 +360,5 @@ self.addEventListener('fetch', (event) => {
     }));
     return;
   }
-  event.respondWith(caches.open(CACHE)
-    // seulement dans le cache de l'app (petit), jamais dans celui des voix, trop long à parcourir
-    .then((cache) => cache.match(event.request, { ignoreSearch: true }))
-    .then((hit) => hit || fetch(event.request)));
+  event.respondWith(depuisLAppareil(event.request).then((copie) => copie || fetch(event.request)));
 });
