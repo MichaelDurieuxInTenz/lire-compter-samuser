@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import { emojiDeLApp } from '../scripts/emoji/liste.mjs';
+import { stylesApp } from './aides-source.js';
 
 test('emoji en couleur de secours : la police Twemoji contient tous les emoji de l’app', () => {
   const liste = readFileSync(new URL('../scripts/emoji/emoji.txt', import.meta.url), 'utf8').trim().split('\n');
@@ -12,7 +13,7 @@ test('emoji en couleur de secours : la police Twemoji contient tous les emoji de
 });
 
 test('emoji en couleur de secours : seulement pour les emoji, et seulement si l’appareil n’en a pas', () => {
-  const css = readFileSync(new URL('../app/css/style.css', import.meta.url), 'utf8');
+  const css = stylesApp();
   assert.match(css, /\.emoji-secours \*[^{]*\{\s*font-family: 'Emoji couleur', 'Andika'/);
   const js = readFileSync(new URL('../app/js/emoji.js', import.meta.url), 'utf8');
   // ni les lettres, ni les chiffres, ni la ponctuation ne sont pris dans la police des emoji

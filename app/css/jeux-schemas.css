@@ -1,0 +1,505 @@
+/* =====================================================================
+   Logique pour aller plus loin : le tableau logique, les balances,
+   le dessin caché (picross)
+   ===================================================================== */
+/* le tableau logique : une grille 3 × 3, la case vide en pointillés */
+.matrix {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 6px;
+  width: min(100%, 300px, calc(100vh / var(--zoom, 1) - 410px));
+  width: min(100%, 300px, calc(100dvh / var(--zoom, 1) - 410px));
+  aspect-ratio: 1; padding: 6px; border-radius: var(--r-l); background: var(--line); box-shadow: 0 4px 0 #d9cdb4;
+}
+.play:has(.choices-figures.n4) .matrix { width: min(100%, 300px, calc(100dvh / var(--zoom, 1) - 350px)); }
+.matrix-cell { display: grid; place-items: center; min-width: 0; min-height: 0; background: #fff; border-radius: var(--r-s); }
+.matrix-cell .figure { display: block; width: 90%; height: 90%; }
+.matrix-cell.gap { padding: 0; border-radius: var(--r-s); font-size: 2.2rem; font-weight: 700; color: var(--accent-dark); }
+.figure svg { display: block; width: 100%; height: 100%; }
+.choices-figures.n5, .choices-figures.n6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.choices-figures .choice { min-height: 0; padding: 6px; }
+.figure-choice { display: block; width: min(64px, 15vw); aspect-ratio: 1; }
+
+/* les balances : en équilibre, le signe = sur le pied */
+.stage-scales { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; }
+.scale { display: block; max-width: 100%; }
+.scale svg {
+  display: block; width: auto; max-width: 100%;
+  height: min(160px, calc((100vh / var(--zoom, 1) - 420px) / var(--n)));
+  height: min(160px, calc((100dvh / var(--zoom, 1) - 420px) / var(--n)));
+}
+.scale-base { fill: var(--bois-ink); }
+.scale-post { fill: var(--bois-dark); }
+.scale-beam { fill: var(--bois); }
+.scale-pivot { fill: var(--ink); }
+.scale-equal { fill: #fff; font-size: 13px; font-weight: 700; text-anchor: middle; }
+.scale-animal { font-size: 22px; text-anchor: middle; font-family: 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoji', sans-serif; }
+.scale-weight path { fill: #4a4e69; }
+.scale-weight text { fill: #fff; font-size: 10.5px; font-weight: 700; text-anchor: middle; }
+.scale-weight .scale-kg { font-size: 6.5px; }
+.scales-ask { display: flex; align-items: center; gap: 6px; font-size: 1.7rem; font-weight: 700; }
+.scales-animal { font-size: 2.5rem; font-family: 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoji', sans-serif; }
+.scales-ask .gap { min-width: 1.6em; border-radius: var(--r-m); }
+
+/* le dessin caché : les nombres à gauche et en haut, les cases à colorier */
+.stage-picross { padding: 4px 0; min-height: 0; }
+.picross {
+  --k: 0.62; /* place d'un nombre, en cases */
+  --cell: min(46px,
+    calc((min(100vw / var(--zoom, 1), 600px) - 36px) / (var(--cols) + var(--rw) * var(--k))),
+    calc((100dvh / var(--zoom, 1) - 290px) / (var(--rows) + var(--ch) * var(--k))));
+  display: grid;
+  grid-template-columns: calc(var(--cell) * var(--rw) * var(--k)) repeat(var(--cols), var(--cell));
+  grid-template-rows: calc(var(--cell) * var(--ch) * var(--k)) repeat(var(--rows), var(--cell));
+  font-size: calc(var(--cell) * 0.5); touch-action: none;
+}
+.pc-clue { display: flex; align-items: center; justify-content: flex-end; gap: calc(var(--cell) * 0.14); font-weight: 700; line-height: 1; min-width: 0; }
+.pc-row { padding-right: calc(var(--cell) * 0.16); }
+.pc-col { flex-direction: column; padding-bottom: 4px; }
+.pc-clue b { min-width: 0.65em; text-align: center; }
+.pc-clue.done { opacity: 0.4; }
+.pc-clue.done b { text-decoration: line-through; text-decoration-thickness: 2px; }
+.pc-cell {
+  position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; margin: 1px;
+  border-radius: 4px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-dark);
+}
+.pc-cell.on { background: var(--ink); box-shadow: none; }
+.pc-cell.given::after { content: ''; width: 28%; aspect-ratio: 1; border-radius: 50%; background: #fff; opacity: 0.75; }
+.pc-cell.crossed::after { content: '✕'; color: var(--muted); font-weight: 700; font-size: calc(var(--cell) * 0.55); }
+.pc-clue.over { color: #b3261e; }
+.pc-clue.over::before { content: '!'; margin-right: 2px; font-weight: 800; }
+.pc-col.over::before { margin: 0 0 2px; }
+/* coloriée en trop (après « Vérifier ») : un « ! » blanc sur rouge, jusqu'à ce qu'on y touche ;
+   pas une croix, qui veut dire « case vide » */
+.pc-cell.wrong { background: var(--bad); box-shadow: none; }
+.pc-cell.wrong::after { content: '!'; color: #fff; font-weight: 800; font-size: calc(var(--cell) * 0.6); }
+.pc-cell.hint { outline: 3px dashed var(--accent-dark); outline-offset: -4px; }
+/* l'exemple des petites grilles : « 3 → ■■■ » et « 1 1 → ■□■ » */
+.stage-picross:has(.pc-legend) { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.stage-picross:has(.pc-legend) .picross {
+  --cell: min(46px,
+    calc((min(100vw / var(--zoom, 1), 600px) - 36px) / (var(--cols) + var(--rw) * var(--k))),
+    calc((100dvh / var(--zoom, 1) - 326px) / (var(--rows) + var(--ch) * var(--k))));
+}
+.pc-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 1.05rem; color: var(--muted); }
+.pc-example { display: inline-flex; align-items: center; gap: 6px; }
+.pc-example b { color: var(--ink); }
+.pc-squares { display: inline-flex; gap: 2px; }
+.pc-squares i { width: 16px; height: 16px; border-radius: 3px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--field-line); }
+.pc-squares i.on { background: var(--ink); box-shadow: none; }
+.picross.finished .pc-cell { margin: 0; border-radius: 0; box-shadow: none; animation: pop 0.4s ease-out; }
+.picross.finished .pc-cell::after { content: none; }
+.picross-zone { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
+.pc-tools { display: flex; gap: 4px; padding: 4px; border-radius: var(--r-l); background: var(--card); box-shadow: 0 3px 0 var(--line), 0 0 0 2px var(--line) inset; }
+.pc-tool { min-height: 48px; padding: 0 10px; border-radius: var(--r-m); font-size: 1rem; font-weight: 700; }
+.pc-tool.on { background: var(--accent-soft); color: var(--accent-dark); box-shadow: inset 0 0 0 3px var(--accent); }
+.picross-zone .validate-btn { min-height: 56px; padding: 0 14px; font-size: 1.2rem; }
+.play-picross .feedback { min-height: 56px; }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .matrix, .play:has(.choices-figures.n4) .matrix { width: min(100%, calc(100dvh - 70px)); }
+  /* texte agrandi ou grandes cibles : la barre du haut est plus haute (boutons de 64 px) */
+  :is(.a11y-text-large, .a11y-big-targets) :is(.matrix, .play:has(.choices-figures.n4) .matrix) { width: min(100%, calc(100dvh - 84px)); }
+  .figure-choice { width: 52px; }
+  .scale svg { height: min(110px, calc((100dvh - 120px) / var(--n))); }
+  .scales-ask { font-size: 1.3rem; }
+  .scales-animal { font-size: 1.9rem; }
+  .picross {
+    --cell: min(40px,
+      calc((50vw - 44px) / (var(--cols) + var(--rw) * var(--k))),
+      calc((100dvh - 64px) / (var(--rows) + var(--ch) * var(--k))));
+  }
+  .stage-picross:has(.pc-legend) .picross {
+    --cell: min(40px,
+      calc((50vw - 44px) / (var(--cols) + var(--rw) * var(--k))),
+      calc((100dvh - 96px) / (var(--rows) + var(--ch) * var(--k))));
+  }
+  /* texte agrandi ou grandes cibles : la barre du haut est plus haute (boutons de 64 px) */
+  :is(.a11y-text-large, .a11y-big-targets) .picross {
+    --cell: min(40px,
+      calc((50vw - 44px) / (var(--cols) + var(--rw) * var(--k))),
+      calc((100dvh - 84px) / (var(--rows) + var(--ch) * var(--k))));
+  }
+  :is(.a11y-text-large, .a11y-big-targets) .stage-picross:has(.pc-legend) .picross {
+    --cell: min(40px,
+      calc((50vw - 44px) / (var(--cols) + var(--rw) * var(--k))),
+      calc((100dvh - 116px) / (var(--rows) + var(--ch) * var(--k))));
+  }
+  .pc-legend { font-size: 0.95rem; }
+  /* le message ne cache pas la grille : en haut de la colonne de droite, sur la consigne */
+  .play-picross > .feedback { left: auto; right: max(16px, env(safe-area-inset-right)); transform: none; max-width: calc(50vw - 28px); }
+  .picross-zone { flex-direction: column; }
+}
+
+/* « Dans l'ordre » : les images d'une histoire, avec leur phrase écrite dessous (CP, CE1) */
+.order-emoji { white-space: nowrap; }
+.order.captions .order-item {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 4px;
+}
+.order-caption { font-size: min(0.9rem, 3.4vw); line-height: 1.15; font-weight: 700; text-align: center; overflow-wrap: break-word; }
+/* 5 images légendées : sur deux rangées (3 + 2) en portrait */
+.order.captions .order-items.n5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.order.captions .order-items.n5 .order-item { grid-column: span 2; }
+.order.captions .order-items.n5 .order-item:nth-child(4) { grid-column: 2 / span 2; }
+.order.captions .order-items.n5 .order-caption { font-size: min(0.95rem, 3.6vw); }
+.choices-steps.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.choices-steps .choice {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 96px; padding: 8px 6px; font-size: min(1rem, 3.8vw); line-height: 1.15;
+}
+.step-emoji { font-size: calc(var(--scale, 1) * min(40px, 10vw)); line-height: 1; white-space: nowrap; }
+.step-caption { font-weight: 700; text-align: center; overflow-wrap: break-word; }
+@media (max-height: 700px) {
+  .choices-steps .choice { min-height: 84px; }
+  .choices-steps.n4 .choice { min-height: 76px; }
+  .step-emoji { font-size: calc(var(--scale, 1) * min(34px, 9vw)); }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  /* en paysage, les 5 images tiennent sur une rangée */
+  .order.captions .order-items.n5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .order.captions .order-items.n5 .order-item, .order.captions .order-items.n5 .order-item:nth-child(4) { grid-column: auto; }
+  .order.captions .order-item.order-picture { min-height: 80px; }
+  .order-caption, .order.captions .order-items.n5 .order-caption { font-size: 0.85rem; }
+  .choices-steps .choice, .choices-steps.n4 .choice { min-height: 64px; padding: 4px; }
+  .choices-steps .choice { font-size: 0.9rem; }
+  .step-emoji { font-size: calc(var(--scale, 1) * 30px); }
+}
+/* =====================================================================
+   Vivre ensemble et se repérer : dessins en SVG (games/vivre.js)
+   ===================================================================== */
+.stage-drawing { display: flex; justify-content: center; max-width: 100%; line-height: 0; }
+.stage-drawing svg { display: block; width: auto; max-width: 100%; height: min(210px, 30vh); height: min(210px, 30dvh); }
+.drawing-quadrillage svg { height: min(250px, 34vh); height: min(250px, 34dvh); }
+.drawing-panneau svg { height: min(170px, 26vh); height: min(170px, 26dvh); filter: drop-shadow(0 4px 0 var(--line)); }
+.drawing-choice { display: block; width: 100%; line-height: 0; }
+.drawing-choice svg { display: block; margin: 0 auto; width: auto; max-width: 100%; height: min(92px, 14vh); height: min(92px, 14dvh); }
+.drawing-choice .dr-emoji, .stage-drawing .dr-emoji { font-family: 'Andika', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoji', sans-serif; }
+.choices-drawings .choice { min-height: 0; padding: 8px 6px; }
+.choices-drawings.n2 .drawing-choice svg { height: min(130px, 18vh); height: min(130px, 18dvh); }
+/* des dessins en réponse sans scène au-dessus (deux mains, trois carrefours, quatre robots) : plus grands */
+.choices-drawings.center .drawing-choice svg { height: min(140px, 18vh); height: min(140px, 18dvh); }
+@media (orientation: portrait) and (max-width: 600px) {
+  /* sur un téléphone, deux par ligne : trois ou quatre côte à côte seraient minuscules */
+  .choices-drawings.center.n3, .choices-drawings.center.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .choices-drawings.center.n3 .choice:last-child { grid-column: 1 / -1; }
+  .choices-drawings.center .drawing-choice svg { height: min(150px, 20vh); height: min(150px, 20dvh); }
+}
+.choices-arrows { grid-template-columns: minmax(0, 1fr) !important; }
+.choices-arrows .choice { min-height: 52px; padding: 6px; }
+.choices-arrows .drawing-choice svg { height: 38px; }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .stage-drawing svg, .drawing-quadrillage svg { height: min(260px, calc(100dvh - 96px)); }
+  .drawing-panneau svg { height: min(170px, calc(100dvh - 120px)); }
+  .drawing-choice svg { height: min(84px, calc((100dvh - 150px) / 2)); }
+  .choices-arrows .choice { min-height: 44px; padding: 4px; }
+  .choices-arrows .drawing-choice svg { height: 32px; }
+  .pattern.few .pattern-item { width: min(72px, 17dvh); height: min(72px, 17dvh); font-size: min(45px, 11dvh); }
+  .choices-drawings.center .drawing-choice svg { height: min(96px, calc((100dvh - 150px) / 2)); }
+  .choices-drawings.n2 .drawing-choice svg { height: min(110px, calc(100dvh - 170px)); }
+}
+
+/* Le ciel et la météo (games/ciel.js) : les dessins en largeur (phases de la Lune, planètes,
+   bulletin de la semaine…) prennent toute la largeur, sans dépasser la hauteur des autres dessins */
+.stage-drawing.drawing-phases svg, .stage-drawing.drawing-systeme svg, .stage-drawing.drawing-semaine svg,
+.stage-drawing.drawing-terre svg, .stage-drawing.drawing-chemin-soleil svg, .stage-drawing.drawing-constellation svg,
+.stage-drawing.drawing-ombre svg {
+  width: min(100%, 420px); height: auto; max-height: min(210px, 30vh); max-height: min(210px, 30dvh);
+}
+.stage-drawing.drawing-semaine svg { width: min(100%, 460px); }
+.stage-drawing.drawing-thermo svg { height: min(240px, 34vh); height: min(240px, 34dvh); }
+.drawing-choice.drawing-thermo svg, .drawing-choice.drawing-manche svg, .drawing-choice.drawing-eolienne svg { height: min(100px, 15vh); height: min(100px, 15dvh); }
+@media (orientation: landscape) and (max-height: 520px) {
+  .stage-drawing.drawing-phases svg, .stage-drawing.drawing-systeme svg, .stage-drawing.drawing-semaine svg,
+  .stage-drawing.drawing-terre svg, .stage-drawing.drawing-chemin-soleil svg, .stage-drawing.drawing-constellation svg,
+  .stage-drawing.drawing-ombre svg { width: 100%; max-height: calc(100dvh - 96px); }
+  .stage-drawing.drawing-thermo svg { height: min(260px, calc(100dvh - 96px)); }
+  .drawing-choice.drawing-thermo svg, .drawing-choice.drawing-manche svg, .drawing-choice.drawing-eolienne svg { height: min(84px, calc((100dvh - 150px) / 2)); }
+}
+
+/* =====================================================================
+   L'électricité : le bon circuit parmi trois, les uns sous les autres et assez grands pour bien
+   voir les fils (games/techno.js)
+   ===================================================================== */
+.choices-circuits { grid-template-columns: minmax(0, 1fr) !important; gap: 10px; }
+.choices-circuits .choice { min-height: 0; padding: 4px 6px; }
+.choices-circuits .drawing-choice svg { height: clamp(70px, calc((100vh - 300px) / 3), 160px); height: clamp(70px, calc((100dvh - 300px) / 3), 160px); }
+@media (orientation: landscape) and (max-height: 520px) {
+  .choices-circuits { gap: 6px; }
+  .choices-circuits .choice { padding: 2px 6px; }
+  .choices-circuits .drawing-choice svg { height: calc((100dvh - 90px) / 3); }
+  /* texte agrandi ou grandes cibles : la barre du haut est plus haute (boutons de 64 px) */
+  :is(.a11y-text-large, .a11y-big-targets) .choices-circuits .drawing-choice svg { height: calc((100dvh - 116px) / 3); }
+}
+
+/* =====================================================================
+   Le partage : le tas d'objets, les enfants et leurs assiettes, les paquets
+   (les tailles suivent la largeur du dessin : cqi, conteneur .share-scene)
+   ===================================================================== */
+.share-object, .share-item, .share-who, .share-ghost {
+  font-family: 'Andika', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoji', sans-serif;
+}
+.stage.stage-share { padding: 4px 0; min-height: 0; }
+.share-scene { container-type: inline-size; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.share-pile {
+  --obj: min(30px, 9cqi);
+  display: grid; grid-template-columns: repeat(5, calc(var(--obj) * 1.2)); justify-content: center; align-content: center; gap: 2px 3px;
+  min-height: calc(var(--rows, 1) * var(--obj) * 1.25 + 16px); padding: 8px 12px; max-width: 100%;
+  border-radius: var(--radius); background: var(--card); box-shadow: 0 4px 0 var(--line);
+}
+.share-pile.per-10 { --obj: min(26px, 6.2cqi); grid-template-columns: repeat(10, calc(var(--obj) * 1.2)); }
+.share-pile .share-object { font-size: var(--obj); line-height: 1.25; text-align: center; }
+button.share-object { touch-action: none; border-radius: var(--r-s); }
+.share-object.selected { outline: 3px dashed var(--accent-dark); outline-offset: 0; background: var(--accent-soft); }
+.share-object.dragging { opacity: 0.3; }
+.share-ghost {
+  position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none;
+  display: grid; place-items: center; font-size: 34px; line-height: 1;
+}
+
+.share-plates {
+  --n: 2; --per-row: 6; --item: min(20px, 5.8cqi);
+  display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; width: 100%;
+}
+.share-plates.n3 { --n: 3; --per-row: 5; --item: min(20px, 4.3cqi); }
+.share-plates.n4 { --n: 4; --per-row: 4; --item: min(20px, 3.7cqi); }
+.share-plates.n5 { --n: 5; --per-row: 3; --item: min(20px, 3.6cqi); gap: 6px; }
+.share-plate {
+  position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 4px 4px 6px; border-radius: var(--radius); background: var(--card);
+  box-shadow: 0 5px 0 var(--accent-soft), 0 0 0 3px var(--accent-soft) inset;
+}
+button.share-give {
+  width: 100%; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; border-radius: var(--r-l);
+}
+button.share-give:active { transform: translateY(3px); }
+.share-foot { display: flex; align-items: center; justify-content: center; gap: 2px; min-height: 30px; }
+.share-back {
+  width: 30px; height: 30px; flex: none; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.1rem; font-weight: 700; line-height: 1;
+  background: var(--card); color: var(--accent-dark); box-shadow: 0 2px 0 var(--line), 0 0 0 2px var(--accent) inset;
+}
+.share-back[hidden] { display: grid; visibility: hidden; }
+.share-plates.n4 .share-back, .share-plates.n5 .share-back { width: 24px; height: 24px; font-size: 0.9rem; }
+.share-plates.n5 .share-foot { gap: 1px; }
+.share-plates.n4 .share-count, .share-plates.n5 .share-count { min-width: 1.3em; padding: 0 3px; }
+.share-who { font-size: min(34px, calc(46cqi / var(--n))); line-height: 1.15; }
+.share-dish {
+  display: grid; grid-template-columns: repeat(var(--per-row), calc(var(--item) * 1.2)); justify-content: center; align-content: start;
+  width: 100%; min-height: calc(var(--rows, 1) * var(--item) * 1.25 + 10px); padding: 4px 0;
+  border-radius: 999px / 45%; background: var(--bg); border: 3px solid var(--line);
+}
+.share-item { font-size: var(--item); line-height: 1.25; text-align: center; }
+.share-count {
+  min-width: 2em; padding: 0 6px; border-radius: 999px; font-size: 1rem; font-weight: 700; line-height: 1.5;
+  background: var(--accent-soft); color: var(--accent-dark);
+}
+.share-plate.hint { outline: 4px dashed var(--accent-dark); outline-offset: 2px; background: var(--hint-soft); }
+.share-plate.drop-target, .share-bag.drop-target { box-shadow: 0 0 0 4px var(--hint); background: var(--hint-soft); }
+.share-plates.done .share-plate { box-shadow: 0 5px 0 var(--good-dark), 0 0 0 3px var(--good) inset; }
+
+/* les paquets : pleins (trait plein), le paquet ouvert (pointillés, cases vides à remplir) */
+.share-bags {
+  --item: min(22px, 6.4cqi);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%;
+  min-height: calc(var(--rows, 1) * (var(--item) * 1.25 + 20px) + (var(--rows, 1) - 1) * 8px);
+}
+.share-bag {
+  display: grid; grid-template-columns: repeat(5, calc(var(--item) * 1.2)); justify-content: center; align-items: center;
+  min-width: 0; padding: 7px 2px; border-radius: var(--r-l); background: var(--card); border: 3px solid var(--accent-dark);
+}
+.share-bag.open { border-style: dashed; background: var(--accent-soft); }
+.share-bag.open:active { transform: translateY(2px); }
+.share-bag .share-item { font-size: var(--item); line-height: 1.25; }
+.share-slot { justify-self: center; width: calc(var(--item) * 0.7); aspect-ratio: 1; border-radius: 50%; border: 2px dashed #b9a684; }
+
+.share-zone { display: flex; flex-direction: column; gap: 8px; }
+.share-help { margin: 0; text-align: center; font-size: 1.1rem; font-weight: 700; color: var(--muted); }
+.share-summary { margin: 0; text-align: center; font-size: 1.3rem; font-weight: 700; }
+
+/* « Combien chacun ? » : le même dessin, assiettes vides */
+.share-scene .share-plate:not(:has(.share-give)) .share-dish { min-height: calc(var(--item) * 1.25 + 10px); }
+
+/* =====================================================================
+   L'addition posée : les colonnes (u, d, c), les retenues, le résultat
+   ===================================================================== */
+.stage.stage-column { padding: 4px 0; min-height: 0; }
+.column-sum {
+  --cell: min(48px, 12vw, 7dvh);
+  display: grid; grid-template-columns: calc(var(--cell) * 0.7) repeat(var(--width), var(--cell));
+  justify-content: center; align-items: center; max-width: 100%;
+  padding: 6px 16px 12px; border-radius: var(--radius); background: var(--card); box-shadow: 0 5px 0 var(--line);
+  font-weight: 700; color: var(--ink);
+}
+.col-head { font-size: calc(var(--cell) * 0.36); line-height: 1.3; text-align: center; color: var(--muted); }
+.col-sign, .col-digit { font-size: calc(var(--cell) * 0.78); line-height: 1.15; text-align: center; }
+.col-sign { color: var(--accent-dark); }
+.col-line { grid-column: 1 / -1; height: 4px; margin: 4px 0 6px; border-radius: 2px; background: var(--ink); }
+.col-carry, .col-result {
+  justify-self: center; display: grid; place-items: center; padding: 0; line-height: 1;
+  border: 3px dashed #b9a684; background: #fffdf8; color: var(--ink);
+}
+.col-carry {
+  width: calc(var(--cell) * 0.56); height: calc(var(--cell) * 0.56); margin-bottom: 2px;
+  border-radius: var(--r-s); font-size: calc(var(--cell) * 0.42);
+}
+.col-result { width: calc(var(--cell) * 0.9); height: calc(var(--cell) * 1.05); border-radius: var(--r-m); font-size: calc(var(--cell) * 0.75); }
+/* la case à remplir : bordure pleine et épaisse, qui brille (pas seulement une couleur) */
+.col-carry.active, .col-result.active {
+  border: 4px solid var(--accent-dark); background: var(--accent-soft);
+  box-shadow: 0 0 0 4px var(--hint); animation: glow 1.2s ease-in-out infinite;
+}
+.col-carry.filled, .col-result.filled { border-style: solid; border-color: var(--good); background: var(--good-pale); animation: pop 0.3s ease-out; }
+.col-carry.filled { color: var(--accent-dark); }
+/* « Bien poser » : les trois dispositions l'une sous l'autre */
+.choices.choices-columns { grid-template-columns: minmax(0, 1fr); }
+.column-sum.mini { --cell: min(32px, 9vw, 5dvh); padding: 0 6px 2px; background: none; box-shadow: none; }
+.column-sum.mini .col-line { height: 3px; margin: 2px 0 0; }
+.choices-columns .choice { min-height: 0; padding: 6px 4px; }
+
+.column-zone { display: flex; flex-direction: column; gap: 6px; }
+.column-step { margin: 0; min-height: 1.5em; text-align: center; font-size: 1.2rem; font-weight: 700; color: var(--accent-dark); }
+.column-keys { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.column-keys .key { min-height: 56px; }
+.column-zone.answered .key { opacity: 0.5; }
+.key.hint { animation: glow 1s ease-in-out infinite; box-shadow: 0 5px 0 var(--hint-dark), 0 0 0 4px var(--hint) inset; }
+.play-column .feedback, .play-share .feedback { min-height: 64px; }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .column-sum { --cell: min(48px, 11dvh); padding: 4px 14px 8px; }
+  .column-sum.mini { --cell: min(26px, 6.4dvh); }
+  .choices-columns { gap: 8px; }
+  .column-keys .key { min-height: 46px; }
+  .column-step { font-size: 1.05rem; }
+  .share-scene { gap: 6px; }
+  .share-help { font-size: 1rem; }
+}
+
+/* =====================================================================
+   Tableaux et graphiques, problèmes en schémas (games/donnees.js)
+   ===================================================================== */
+.stage-chart {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  width: min(100%, 400px); background: var(--card); border-radius: var(--r-l); padding: 8px 10px 10px;
+  box-shadow: 0 4px 0 var(--line);
+}
+.chart-title { margin: 0; font-weight: 700; font-size: 1rem; color: var(--accent-dark); text-align: center; }
+.chart-emoji, .chart-bar-emoji, .picto .object { font-family: 'Andika', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoji', sans-serif; }
+/* le graphique en barres : il rétrécit sur les petits écrans pour laisser la place aux réponses */
+.chart-svg {
+  display: block; width: 100%; height: auto;
+  max-height: min(300px, calc(100vh / var(--zoom, 1) - 420px));
+  max-height: min(300px, calc(100dvh / var(--zoom, 1) - 420px));
+}
+.play:has(.choices-answers.n4) .chart-svg { max-height: min(300px, calc(100dvh / var(--zoom, 1) - 480px)); }
+.chart-grid { stroke: #e3d8c3; stroke-width: 1; }
+.chart-axis { stroke: var(--ink); stroke-width: 1.6; }
+.chart-tick { font-size: 11px; font-weight: 700; text-anchor: end; fill: var(--ink); font-family: inherit; }
+.chart-bar { stroke: var(--ink); stroke-width: 1.4; }
+.chart-bar-emoji { font-size: 19px; text-anchor: middle; }
+.chart-bar-label { font-weight: 700; text-anchor: middle; fill: var(--ink); font-family: inherit; }
+/* pictogramme : une rangée de dessins par catégorie (on peut les toucher pour compter) */
+.picto { display: grid; gap: 4px; width: 100%; container-type: inline-size; }
+.picto-row { display: flex; align-items: center; gap: 8px; min-height: 40px; border-bottom: 2px solid var(--line); }
+.picto-row:last-child { border-bottom: 0; }
+/* le nom sous son dessin, dans une colonne étroite : 8 dessins tiennent à côté, même sur 360 points */
+.picto-label {
+  flex: 0 0 76px; display: flex; flex-direction: column; align-items: center; line-height: 1.1;
+  font-weight: 700; font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.picto-label .chart-emoji { font-size: 1.15rem; }
+.picto-items { display: flex; gap: 2px; min-width: 0; }
+/* la taille des dessins suit la largeur du pictogramme (8 dessins au plus) */
+.picto .object { font-size: 20px; font-size: clamp(14px, calc((100cqw - 84px) / 11), 26px); }
+/* tableaux */
+.chart-table { border-collapse: collapse; font-size: 1.1rem; }
+.chart-table th, .chart-table td { border: 2px solid var(--line-dark); padding: 4px 12px; }
+.chart-table thead th { background: var(--accent-soft); color: var(--accent-dark); font-size: 0.95rem; }
+.chart-table tbody th { text-align: left; white-space: nowrap; }
+.chart-table td { text-align: center; font-weight: 700; font-size: 1.3rem; min-width: 2.4em; }
+.chart-table.double td { min-width: 2em; }
+/* texte agrandi ou espacé : le tableau garde sa place (carte plus large, cases plus serrées) */
+:is(.a11y-text-large, .a11y-spacing) .stage-chart:has(.chart-table) { width: min(100%, 560px); padding-inline: 6px; }
+:is(.a11y-text-large, .a11y-spacing) .chart-table th, :is(.a11y-text-large, .a11y-spacing) .chart-table td { padding: 2px 6px; }
+:is(.a11y-text-large, .a11y-spacing) .chart-table td { font-size: 1.1rem; min-width: 0; }
+
+/* problèmes en schémas : l'histoire, puis le schéma en barres */
+.stage:has(> .stage-schema) { min-height: 0; }
+.stage-schema { display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: 100%; }
+.schema-text { font-size: 1.15rem; padding: 10px 14px; }
+.stage-schema.with-model .schema-text { font-size: 1.02rem; line-height: 1.3; padding: 8px 12px; }
+.stage-schema > .bm { background: var(--card); border-radius: var(--r-l); padding: 8px 10px; box-shadow: 0 4px 0 var(--line); }
+.bm { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 6px; column-gap: 8px; align-items: center; width: 100%; font-weight: 700; }
+.bm.bm-names { grid-template-columns: auto minmax(0, 1fr); }
+.bm.bm-total { grid-template-columns: minmax(0, 1fr) auto; }
+.bm.bm-names.bm-total { grid-template-columns: auto minmax(0, 1fr) auto; }
+.bm-name { max-width: 5.6em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.85em; color: var(--muted); text-align: right; }
+.bm-track { display: flex; min-width: 0; }
+.bm-seg {
+  flex: none; height: 2em; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  border: 2px solid var(--ink); background: #ffe3b8; font-size: 1.05em; color: var(--ink);
+}
+.bm-seg + .bm-seg { border-left-width: 0; }
+.bm-seg:first-child { border-radius: 6px 0 0 6px; }
+.bm-seg:last-child { border-radius: 0 6px 6px 0; }
+.bm-seg:only-child { border-radius: var(--r-xs); }
+.bm-whole { background: #ffd59e; }
+.bm-p0 { background: #cfe8ff; }
+.bm-p1 { background: #d6f5c9; }
+.bm-p2 { background: #f1dcff; }
+.bm-row0 { background: #ffe39a; }
+.bm-row1 { background: #c9e6ff; }
+/* l'écart : une case vide en pointillés au bout de la plus petite barre */
+.bm-diff { background: transparent; border-style: dashed; }
+.bm-q { color: var(--accent-dark); }
+.bm .gap { border-width: 2px; border-radius: var(--r-s); min-width: 1.6em; padding: 0 3px; line-height: 1.3; }
+/* l'accolade : les deux barres ensemble */
+.bm-brace { grid-row: span 2; align-self: stretch; display: flex; align-items: center; gap: 4px; }
+.bm-brace::before { content: ''; align-self: stretch; width: 10px; border: 2px solid var(--ink); border-left: 0; border-radius: 0 12px 12px 0; }
+.choices-schemas { grid-template-columns: minmax(0, 1fr) !important; gap: 10px; }
+.choices-schemas .choice { font-size: 0.95rem; min-height: 0; padding: 8px 12px; }
+.bm-choice { display: block; width: 100%; }
+.bm-choice .bm-seg { height: 1.8em; }
+.play[data-game="schemas"] .key { min-height: 54px; }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .chart-svg { max-height: calc(100dvh - 104px); }
+  .stage-chart { padding: 6px 8px 8px; }
+  .chart-table td { font-size: 1.15rem; }
+  .chart-table th, .chart-table td { padding: 2px 10px; }
+  .picto-row { min-height: 34px; }
+  .stage-schema { align-self: center; }
+  .schema-text, .stage-schema.with-model .schema-text { font-size: 1rem; padding: 8px 12px; }
+  .choices-schemas .choice { padding: 6px 10px; }
+  .bm-choice .bm-seg { height: 1.6em; }
+  .play[data-game="schemas"] .key { min-height: 46px; }
+}
+
+/* =====================================================================
+   Le corps humain : on touche un os, une articulation ou un organe sur le dessin (games/corps.js).
+   Une partie trouvée se remplit de vert ET reçoit une coche ou son numéro ; l'aide : pointillés qui brillent.
+   ===================================================================== */
+.stage-body { padding: 4px 0; min-height: 0; }
+.body-drawing { line-height: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.body-svg {
+  display: block; width: auto; max-width: 100%; aspect-ratio: 120 / 250;
+  height: min(380px, calc(100vh / var(--zoom, 1) - 300px)); height: min(380px, calc(100dvh / var(--zoom, 1) - 300px));
+}
+.body-zone { cursor: pointer; outline: none; }
+.body-hit { pointer-events: all; }
+.body-zone:focus-visible .bz, .body-zone:focus-visible .body-hit { stroke: var(--accent-dark); stroke-width: 2px; }
+.body-zone.found .bz { fill: var(--good-line); stroke-width: 2px; }
+.body-zone.found .bz-line { stroke: var(--good-line); }
+.body-zone.missed { animation: map-blink 0.5s 2; }
+.body-zone.hint .bz { animation: body-glow 1s ease-in-out infinite; stroke-width: 2.4px; stroke-dasharray: 3 2; }
+.body-zone.hint .bz-line { animation: body-glow-line 1s ease-in-out infinite; }
+@keyframes body-glow { 50% { fill: var(--hint); } }
+@keyframes body-glow-line { 50% { stroke: var(--hint); } }
+.body-badge { opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.body-badge.show { opacity: 1; }
+.body-badge circle { fill: #fff; stroke: #1b6b3a; stroke-width: 1.6px; }
+.body-badge text { fill: #1b6b3a; font-size: 9px; font-weight: 700; text-anchor: middle; }
+.body-clue .body-clue-text { overflow-wrap: anywhere; }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .body-svg { height: min(380px, calc(100dvh - 76px)); }
+}
+

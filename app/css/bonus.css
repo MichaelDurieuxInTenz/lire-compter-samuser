@@ -44,7 +44,7 @@
 
 /* ---------- les bulles ---------- */
 .bubble-field {
-  position: relative; flex: 1; min-height: 60vh; overflow: hidden; border-radius: 24px;
+  position: relative; flex: 1; min-height: 60vh; overflow: hidden; border-radius: var(--radius);
   background: linear-gradient(180deg, #d6f0ff, #eaf7ff); touch-action: manipulation;
 }
 .pop-bubble {
@@ -64,7 +64,7 @@
   width: min(100%, 560px, calc(var(--libre) * var(--cols) / var(--rows)));
 }
 .paire-card {
-  aspect-ratio: 1; border-radius: 16px; display: grid; place-items: center;
+  aspect-ratio: 1; border-radius: var(--r-l); display: grid; place-items: center;
   background: var(--lecture-dark); box-shadow: 0 4px 0 #3d2aa8; font-size: clamp(1.6rem, 7vmin, 3rem);
 }
 .paire-card::before { content: '?'; color: #fff; font-weight: 700; }
@@ -77,7 +77,7 @@
 /* ---------- les taupes ---------- */
 .taupes-grid {
   display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 10px; margin: auto;
-  width: min(100%, 460px, var(--libre)); padding: 12px; border-radius: 24px; background: #8fd16a; box-shadow: 0 5px 0 #5f9e3c;
+  width: min(100%, 460px, var(--libre)); padding: 12px; border-radius: var(--radius); background: #8fd16a; box-shadow: 0 5px 0 #5f9e3c;
 }
 .taupe-hole {
   aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; overflow: hidden;
@@ -94,7 +94,7 @@
   display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px;
   width: min(100%, 380px, var(--libre)); aspect-ratio: 1; margin: auto;
 }
-.puzzle-tile { position: relative; overflow: hidden; border-radius: 10px; background: var(--card); padding: 0; box-shadow: 0 3px 0 var(--line); }
+.puzzle-tile { position: relative; overflow: hidden; border-radius: var(--r-s); background: var(--card); padding: 0; box-shadow: 0 3px 0 var(--line); }
 .puzzle-tile.selected { outline: 4px solid var(--ink); outline-offset: -4px; z-index: 1; }
 .puzzle-img {
   position: absolute; width: calc(var(--n) * 100%); height: calc(var(--n) * 100%);
@@ -106,10 +106,10 @@
 /* ---------- le taquin ---------- */
 .taquin-board {
   display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; margin: auto;
-  width: min(100%, 400px, var(--libre)); aspect-ratio: 1; padding: 8px; border-radius: 20px; background: var(--line);
+  width: min(100%, 400px, var(--libre)); aspect-ratio: 1; padding: 8px; border-radius: var(--radius); background: var(--line);
 }
 .taquin-tile {
-  border-radius: 14px; background: var(--card); box-shadow: 0 4px 0 #cdbf9f;
+  border-radius: var(--r-m); background: var(--card); box-shadow: 0 4px 0 #cdbf9f;
   font-weight: 700; font-size: clamp(1.4rem, 8vmin, 2.6rem); color: var(--ink);
 }
 .taquin-tile.placed { color: var(--good-dark); box-shadow: 0 4px 0 #cdbf9f, 0 0 0 3px var(--good) inset; }
@@ -121,7 +121,7 @@
   width: min(100%, 380px, calc(var(--libre) - 40px));
 }
 .musique-pad {
-  aspect-ratio: 1; border-radius: 28px; background: var(--pad); display: grid; place-items: center;
+  aspect-ratio: 1; border-radius: var(--r-xl); background: var(--pad); display: grid; place-items: center;
   font-size: clamp(2.4rem, 14vmin, 5rem); box-shadow: 0 6px 0 rgba(0, 0, 0, 0.22);
   transition: transform 0.1s, opacity 0.1s;
 }
@@ -133,28 +133,28 @@
 /* ---------- le morpion ---------- */
 .morpion-board {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
-  width: min(100%, 360px, calc(var(--libre) - 40px)); aspect-ratio: 1; padding: 8px; border-radius: 20px; background: var(--line);
+  width: min(100%, 360px, calc(var(--libre) - 40px)); aspect-ratio: 1; padding: 8px; border-radius: var(--radius); background: var(--line);
 }
-.morpion-cell { border-radius: 14px; background: var(--card); font-size: clamp(2rem, 12vmin, 4rem); font-weight: 700; line-height: 1; }
+.morpion-cell { border-radius: var(--r-m); background: var(--card); font-size: clamp(2rem, 12vmin, 4rem); font-weight: 700; line-height: 1; }
 .morpion-cell.p1 { color: #b3261e; }
 .morpion-cell.p2 { color: #1d4ed8; }
 .morpion-cell.win { background: #fff3b0; box-shadow: 0 0 0 4px var(--ink) inset; }
 
 /* ---------- aligne 4 ---------- */
 .c4-board {
-  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; padding: 6px; border-radius: 18px;
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; padding: 6px; border-radius: var(--r-l);
   width: min(100%, 520px, calc((var(--libre) - 40px) * 7 / 6)); background: #1d4ed8; box-shadow: 0 5px 0 #153a9e;
 }
-.c4-col { display: grid; grid-template-rows: repeat(6, minmax(0, 1fr)); gap: 4px; padding: 2px; border-radius: 12px; }
+.c4-col { display: grid; grid-template-rows: repeat(6, minmax(0, 1fr)); gap: 4px; padding: 2px; border-radius: var(--r-m); }
 .c4-col:active, .c4-col:hover { background: rgba(255, 255, 255, 0.18); }
 .c4-cell {
   aspect-ratio: 1; border-radius: 50%; background: #fff; display: grid; place-items: center;
   font-size: clamp(0.8rem, 4.2vmin, 1.6rem); font-weight: 700; line-height: 1;
 }
 .c4-cell.p1, .c4-mini.p1 { background: #d62828; color: #fff; }
-.c4-cell.p2, .c4-mini.p2 { background: #ffd23f; color: #2b2d42; }
+.c4-cell.p2, .c4-mini.p2 { background: var(--hint); color: var(--ink); }
 .c4-cell.drop { animation: c4-drop 0.25s ease-in both; }
-.c4-cell.win { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #2b2d42; }
+.c4-cell.win { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ink); }
 .c4-mini { display: inline-grid; place-items: center; width: 1.4em; height: 1.4em; border-radius: 50%; font-size: 0.9em; }
 @keyframes c4-drop { from { transform: translateY(-160%); opacity: 0.3; } }
 
@@ -162,7 +162,7 @@
 .coloring-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .coloring-side { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .coloring { display: flex; justify-content: center; }
-.coloring svg { width: min(100%, 340px, calc(var(--libre) - 120px)); height: auto; background: #fff; border-radius: 22px; box-shadow: 0 5px 0 var(--line); }
+.coloring svg { width: min(100%, 340px, calc(var(--libre) - 120px)); height: auto; background: #fff; border-radius: var(--radius); box-shadow: 0 5px 0 var(--line); }
 .coloring [data-zone] { stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; cursor: pointer; }
 .coloring path:not([data-zone]) { stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; }
 .palette { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }

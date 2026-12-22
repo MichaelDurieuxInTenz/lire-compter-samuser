@@ -1,0 +1,237 @@
+/* =====================================================================
+   Version 1.4 : défi du jour, le monde, symétrie, cubes
+   ===================================================================== */
+.daily-result { margin: 4px 0 0; font-weight: 700; font-size: 1.2rem; color: var(--defi); }
+.choices-answers.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sequence.words .seq-item { font-size: 1.4rem; padding: 0 14px; }
+
+.stage-sym { padding: 4px 0; }
+.sym-grid {
+  position: relative; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 3px;
+  width: min(100%, 340px, calc(100vh / var(--zoom, 1) - 380px));
+  width: min(100%, 340px, calc(100dvh / var(--zoom, 1) - 380px));
+  aspect-ratio: var(--cols) / var(--rows); padding: 3px; border-radius: var(--r-m); background: var(--line);
+}
+.sym-grid::after { content: ''; position: absolute; background: var(--ink); border-radius: 3px; pointer-events: none; }
+.sym-grid.axis-v::after { top: -8px; bottom: -8px; left: calc(50% - 2px); width: 4px; }
+.sym-grid.axis-h::after { left: 0; right: 0; top: calc(50% - 2px); height: 4px; }
+.sym-cell { position: relative; min-width: 0; min-height: 0; border-radius: 4px; background: #fff; }
+.sym-cell.model { background: #f1ebde; }
+.sym-cell.on { background: var(--accent); }
+.sym-cell.model.on { background: var(--accent-dark); }
+.sym-cell.target:active { transform: scale(0.94); }
+.sym-cell.wrong::after { content: '✕'; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 1.1rem; background: var(--bad); border-radius: 4px; }
+.sym-cell.hint { outline: 3px dashed var(--accent-dark); outline-offset: -4px; }
+.sym-zone { display: flex; justify-content: center; }
+
+.stage-cubes svg {
+  display: block; width: auto; max-width: 100%;
+  height: min(250px, 34vh); height: min(250px, 34dvh);
+  filter: drop-shadow(0 4px 0 var(--line));
+}
+.stage-cubes polygon { stroke: var(--bois-ink); stroke-width: 0.035; stroke-linejoin: round; }
+.cube-top { fill: #ffd35c; }
+.cube-left { fill: #f2a43a; }
+.cube-right { fill: #d97f27; }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .sym-grid { width: min(100%, calc((100dvh - 90px) * var(--cols) / var(--rows))); }
+  .choices-answers .choice { font-size: 1.05rem; }
+  /* trois réponses côte à côte (94 points chacune sur iPhone SE) : un mot de 9 lettres (« Amsterdam »,
+     « mammifère ») y tient ; un mot plus long n'y est pas agrandi */
+  .choices-answers.n3 .choice, .choices-answers.long-words .choice { font-size: 0.95rem; }
+  .stage-cubes svg { height: calc(100dvh - 110px); }
+}
+
+/* monnaie : pièces et billets (le montant est toujours écrit) */
+.stage-money { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; max-width: 420px; }
+/* le montant et « € » ensemble, au milieu de la pièce */
+.coin {
+  display: inline-flex; align-items: baseline; justify-content: center; gap: 1px; line-height: 1; padding-top: 0.1em;
+  align-content: center; flex-wrap: wrap;
+  width: 54px; height: 54px; border-radius: 50%; font-weight: 700; font-size: 0.85rem; color: #3b2a05;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18), inset 0 0 0 5px var(--ring);
+}
+.coin b { font-size: 1.35rem; }
+.coin-1 { background: #ffd34d; --ring: var(--gris); }
+.coin-2 { background: var(--gris); --ring: #f2c230; }
+.note {
+  display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+  width: 84px; height: 46px; border-radius: var(--r-s); font-weight: 700; color: #1d1d27;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18), inset 0 0 0 3px rgba(255, 255, 255, 0.55);
+}
+.note b { font-size: 1.3rem; }
+.note-5 { background: var(--gris); }
+.note-10 { background: #f4a7a0; }
+.note-20 { background: #9ec5f0; }
+.note-50 { background: #f6c27a; }
+/* à compter : des pièces et des billets bien visibles */
+.stage-money .coin, .price-paid .coin { width: 78px; height: 78px; font-size: 1.15rem; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18), inset 0 0 0 7px var(--ring); }
+.stage-money .coin b, .price-paid .coin b { font-size: 2.1rem; }
+.stage-money .note, .price-paid .note { width: 116px; height: 62px; border-radius: var(--r-s); font-size: 1.15rem; }
+.stage-money .note b, .price-paid .note b { font-size: 1.8rem; }
+.stage-price { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.price-item { font-size: min(90px, 22vw); line-height: 1.1; }
+.price-tag {
+  background: #fff; border: 3px solid var(--ink); border-radius: 10px 22px 22px 10px; padding: 2px 18px;
+  font-size: 1.7rem; font-weight: 700; box-shadow: 0 3px 0 var(--line);
+}
+.price-paid { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.pay { display: flex; flex-direction: column; gap: 10px; }
+.pay-tray {
+  min-height: 70px; padding: 8px; border-radius: var(--r-l); border: 3px dashed #e9c98f; background: var(--sable);
+  display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center;
+}
+.pay-empty { color: var(--muted); font-weight: 700; }
+.pay-coin { border-radius: var(--r-m); }
+.pay-coin .coin, .pay-coin .note { transform: scale(0.85); }
+.pay-buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.pay-add { border-radius: var(--r-m); padding: 4px; }
+.pay-add:active { transform: translateY(3px); }
+/* téléphone en paysage : la caisse, les pièces et le bouton tiennent à côté du dessin */
+@media (orientation: landscape) and (max-height: 520px) {
+  .pay { gap: 6px; }
+  .pay-tray { min-height: 48px; padding: 4px; }
+  .pay-buttons { gap: 6px; }
+  .pay-add { padding: 2px; }
+  .pay-add .coin { width: 44px; height: 44px; }
+  .pay-add .coin b { font-size: 1.1rem; }
+  .pay-add .note { width: 70px; height: 38px; }
+  .pay .validate-btn { min-height: 48px; padding-top: 6px; padding-bottom: 6px; }
+}
+
+/* mesures : règle, crayons, balance */
+.stage-ruler svg { display: block; width: min(100%, 420px); height: auto; }
+.ruler-body { fill: #ffe9a8; stroke: #c99a2e; stroke-width: 0.8; }
+.ruler-ticks line { stroke: #6b4a10; stroke-width: 0.6; }
+.ruler-ticks text { font-size: 6px; text-anchor: middle; fill: #4a330b; font-weight: 700; font-family: inherit; }
+.pencil-body { fill: #3d7dff; }
+.pencil-tip { fill: #f2c17a; stroke: #b07a2a; stroke-width: 0.4; }
+.pencil-end { fill: #ff8fab; }
+.choices-bars.n3 { grid-template-columns: minmax(0, 1fr); }
+.choices-bars .choice { min-height: 56px; justify-items: start; padding: 8px 12px; }
+.pencil-choice {
+  display: block; height: 16px; border-radius: 3px 10px 10px 3px; background: var(--pencil);
+  box-shadow: inset -12px 0 0 #f2c17a;
+}
+.stage-balance svg { display: block; width: min(100%, 300px); height: auto; }
+.balance-foot { fill: var(--bois-dark); }
+.balance-beam { fill: var(--bois); }
+.balance-rope { stroke: var(--bois-ink); stroke-width: 1; }
+.balance-pan { fill: var(--gris); stroke: #8a8f99; stroke-width: 0.8; }
+.balance-pivot { fill: var(--ink); }
+.balance-emoji { font-size: 14px; text-anchor: middle; }
+
+/* calendrier */
+.stage-calendar { background: var(--card); border-radius: var(--r-l); padding: 8px 10px 10px; box-shadow: 0 4px 0 var(--line); width: min(100%, 330px); }
+.cal-month { text-align: center; font-weight: 700; font-size: 1.15rem; color: var(--accent-dark); text-transform: capitalize; margin-bottom: 4px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; text-align: center; }
+.cal-head { font-weight: 700; color: var(--muted); font-size: 0.85rem; }
+.cal-day { font-weight: 700; font-size: 0.95rem; padding: 3px 0; border-radius: var(--r-s); }
+.cal-day.mark { outline: 3px solid var(--accent); background: var(--accent-soft); }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .price-item { font-size: min(80px, 20dvh); }
+  .stage-money { max-width: 100%; }
+  .cal-day { padding: 1px 0; font-size: 0.85rem; }
+}
+
+/* les pièces du carré */
+.stage-tangram svg { display: block; width: min(220px, 56vw); height: auto; }
+.tangram-piece { stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+.tangram-hole { fill: #fff; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 4 3; }
+.tangram-choice svg { display: block; width: min(56px, 13vw); height: auto; }
+.choice-piece { fill: var(--accent); stroke: var(--accent-dark); stroke-width: 2; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .stage-tangram svg { width: min(220px, calc(100dvh - 110px)); }
+}
+
+/* =====================================================================
+   Version 1.5 : révisions, objectifs, pause, personnage, jeux bonus,
+   histoires en karaoké, lecture facilitée, décors de saison
+   ===================================================================== */
+.domain-revision { background: #6741d9; box-shadow: 0 6px 0 #4c2fb0; font-size: 1.5rem; min-height: 64px; }
+.domain-theme-revision { --accent: #6741d9; --accent-dark: #4c2fb0; --accent-soft: var(--lecture-soft); }
+.goal-bar { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 4px; font-weight: 700; color: var(--muted); }
+.goal-bar.reached { color: var(--good-dark); }
+.goal-track { display: flex; gap: 6px; }
+.goal-step { width: 26px; height: 10px; border-radius: var(--r-xs); background: var(--line); }
+.goal-step.on { background: var(--good); }
+.pause { justify-content: flex-start; }
+.pause-card {
+  margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;
+  background: var(--card); border-radius: var(--r-xl); padding: 22px 18px; box-shadow: 0 5px 0 var(--line);
+}
+.pause-card h1 { margin: 0; font-size: 1.7rem; }
+.pause-card p { margin: 0; color: var(--muted); }
+.pause-ideas { font-size: 2rem; letter-spacing: 0.3em; }
+.setting-choice { flex-wrap: wrap; }
+.setting-choice .segmented { flex-wrap: wrap; }
+
+/* habiller son personnage */
+.dress { gap: 12px; }
+.dress-btn { margin-bottom: 10px; }
+.dress-preview { display: flex; justify-content: center; }
+.dress-note { text-align: center; margin: 0; }
+.shirt-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.shirt-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 52px; }
+.shirt-swatch {
+  width: 46px; height: 46px; border-radius: var(--r-m); display: grid; place-items: center;
+  color: #fff; font-weight: 700; font-size: 1.3rem; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+}
+.shirt-btn.on .shirt-swatch { outline: 4px solid var(--ink); outline-offset: 2px; }
+.shirt-btn:disabled .shirt-swatch { opacity: 0.35; }
+.lock { font-size: 0.75rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.accessory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; }
+.accessory-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; min-height: 84px;
+  border-radius: var(--r-l); background: var(--bg); font-weight: 700; font-size: 0.85rem; box-shadow: 0 0 0 2px var(--line) inset;
+}
+.accessory-btn.on { background: #fff; box-shadow: 0 0 0 3px var(--lecture) inset; }
+.accessory-btn:disabled { opacity: 0.6; }
+.accessory-emoji { font-size: 2rem; line-height: 1.1; }
+.avatar-extra { position: absolute; top: -4%; left: 50%; transform: translateX(-50%); font-size: 38%; line-height: 1; }
+.avatar-xl .avatar-extra { font-size: 2.6rem; }
+.avatar-md .avatar-extra { font-size: 1.8rem; }
+.avatar-sm .avatar-extra, .avatar-xs .avatar-extra { font-size: 1rem; }
+
+/* jeux bonus : voir bonus.css */
+.bonus-btn { background: var(--hint-soft); }
+
+/* histoires en karaoké */
+.stage-karaoke {
+  width: 100%; background: var(--card); border-radius: var(--radius); padding: 10px 16px; box-shadow: 0 5px 0 var(--line);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.karaoke-head { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.karaoke-emoji { font-size: 2.2rem; line-height: 1; }
+.karaoke-text { margin: 0; font-size: 1.3rem; line-height: 1.55; font-weight: 700; }
+.w { border-radius: var(--r-xs); transition: background 0.15s; }
+.w.on { background: #ffe066; box-shadow: 0 0 0 3px #ffe066; }
+/* histoire lue par un parent (enregistrement) : toute la phrase lue s'allume */
+.k-sentence { border-radius: var(--r-xs); transition: background 0.2s; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.k-sentence.on { background: #ffe066; box-shadow: 0 0 0 3px #ffe066; }
+@media (max-height: 700px) {
+  .karaoke-text { font-size: 1.1rem; line-height: 1.4; }
+}
+
+/* lecture facilitée (dyslexie) : plus d'espace, mots en couleurs alternées */
+.easy-read .bubble, .easy-read .text-body, .easy-read .karaoke-text, .easy-read .stage-sentence, .easy-read .story-text,
+.easy-read .choices-answers .choice, .easy-read .choices-sentences .choice, .easy-read .choices-words .choice {
+  letter-spacing: 0.06em; word-spacing: 0.22em; line-height: 1.6;
+}
+.easy-read .text-body .w:nth-of-type(even), .easy-read .karaoke-text .w:nth-of-type(even),
+.easy-read .stage-sentence .w:nth-of-type(even), .easy-read .story-text .w:nth-of-type(even) { color: #1d4ed8; }
+
+/* décors de saison */
+.season-decor { display: flex; justify-content: center; gap: 14px; font-size: 1.5rem; }
+.season-decor span { animation: bob 3s ease-in-out infinite; }
+.season-decor span:nth-child(2) { animation-delay: 0.4s; }
+.season-decor span:nth-child(3) { animation-delay: 0.8s; }
+.season-decor span:nth-child(4) { animation-delay: 1.2s; }
+/* --page-bg : le fond de la page, repris par la barre du haut d'un jeu quand elle reste en haut */
+body[data-season="noel"] { --page-bg: #f4f8ff; background: var(--page-bg); }
+body[data-season="halloween"] { --page-bg: var(--bg); background: var(--page-bg); }
+body[data-season="printemps"] { --page-bg: #fbfff1; background: var(--page-bg); }
+body[data-season="ete"] { --page-bg: var(--bg); background: var(--page-bg); }
+

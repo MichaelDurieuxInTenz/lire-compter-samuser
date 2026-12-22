@@ -1,0 +1,170 @@
+/* =====================================================================
+   Téléphone en paysage : le dessin à gauche, la consigne et les réponses
+   à droite ; « Bravo ! » s'affiche en bulle flottante en haut.
+   ===================================================================== */
+@media (orientation: landscape) and (max-height: 520px) {
+  .choices-seek { width: min(100%, calc((100dvh - 120px) * var(--cols) / var(--rows))); margin-top: 4px; }
+  .screen {
+    max-width: 1000px;
+    padding: calc(var(--safe-top) + 2px) max(16px, env(safe-area-inset-right)) calc(var(--safe-bottom) + 6px) max(16px, env(safe-area-inset-left));
+  }
+  .top-bar { min-height: 46px; }
+  .icon-btn { width: 42px; height: 42px; font-size: 1.3rem; }
+  .sound-toggle { width: 40px; height: 40px; font-size: 1.2rem; }
+
+  /* écran de jeu en deux colonnes */
+  .screen.play {
+    display: grid; column-gap: 24px; row-gap: 6px; align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas: "top top" "instr zone" "instr zone";
+  }
+  .screen.play:has(> .stage) { grid-template-areas: "top top" "stage instr" "stage zone"; }
+  .screen.play.play-match:not(:has(> .stage)),
+  .screen.play.play-fill:not(:has(> .stage)),
+  .screen.play.play-order:not(:has(> .stage)) { grid-template-areas: "top top" "instr instr" "zone zone"; }
+  .play > .top-bar { grid-area: top; }
+  .play > .instruction { grid-area: instr; margin: 0; }
+  .play > .stage { grid-area: stage; min-height: 0; padding: 0; align-self: stretch; }
+  .play > .choices { grid-area: zone; margin: 0; min-height: 0; align-self: center; }
+  .play > .feedback {
+    position: fixed; z-index: 30; top: calc(var(--safe-top) + 4px); left: 50%; transform: translateX(-50%);
+    min-height: 0; max-width: min(70vw, 560px); padding: 2px 18px; border-radius: var(--r-l);
+    background: rgba(255, 255, 255, 0.97); box-shadow: 0 4px 16px rgba(43, 45, 66, 0.2); pointer-events: none;
+  }
+  .play > .feedback:empty { display: none; }
+  .play-keypad .feedback, .play-fill .feedback, .play-match .feedback { min-height: 0; }
+  .instruction { gap: 10px; }
+  .instruction .avatar-sm { width: 48px; height: 48px; }
+  .instruction .bubble { font-size: 1rem; padding: 8px 12px; }
+  .instruction .bubble.long { font-size: 0.9rem; line-height: 1.25; }
+
+  /* dessins : à la hauteur de l'écran */
+  .stage-picture { font-size: min(110px, 28dvh); padding: 2px 20px; }
+  .stage-listen { width: 104px; height: 104px; font-size: 50px; }
+  .object { font-size: min(40px, 9dvh); }
+  .objects.per-10 .object { font-size: min(26px, 6.4dvh); }
+  .operation-visual .objects.small .object { font-size: min(34px, 8dvh, calc((50vw - 110px) / var(--cols, 11) / 1.2)); }
+  .scatter { width: min(100%, calc((100dvh - 80px) * 1.25)); }
+  .maze, .sudoku { width: min(100%, calc(100dvh - 80px)); }
+  .rmaze { width: min(100%, calc(100dvh - 68px)); }
+  /* texte agrandi ou grandes cibles : la barre du haut est plus haute (boutons de 64 px) */
+  :is(.a11y-text-large, .a11y-big-targets) .rmaze { width: min(100%, calc(100dvh - 92px)); }
+  .lasso-field, .path-grid, .path-grid.spell { width: min(100%, calc((100dvh - 80px) * var(--cols) / var(--rows))); }
+  .stage-clock { width: min(220px, calc(100dvh - 90px)); }
+  .equation { font-size: 2.4rem; }
+  .equation.big { font-size: 2.8rem; }
+  .equation.fit { font-size: min(2.8rem, calc((min(100vw, 1000px) - 80px) / 2 / var(--len) / 0.6)); }
+  .stage-word { font-size: 2.6rem; padding: 10px 24px; }
+  .stage-sentence, .story-text { font-size: 1.2rem; padding: 12px 16px; }
+  .accord-line { font-size: 1.2rem; padding: 10px 14px; }
+  /* accords, niveau 9 : trois phrases entières à droite, sur 375 px de haut */
+  .play[data-game="accords"] .choices-sentences .choice { min-height: 48px; padding: 6px 12px; font-size: 1.05rem; }
+  .text-body { font-size: 1.05rem; line-height: 1.4; }
+  .stage-text { padding: 8px 14px 6px; gap: 4px; }
+  /* un long texte (lecture du CM) : la boîte tient dans l'écran, le texte défile dedans */
+  .stage-text { max-height: calc(100dvh - 92px); min-height: 0; }
+  .stage-text .text-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .stage-text.long .text-body { font-size: 0.98rem; line-height: 1.38; }
+  /* réponses en phrases (jeux du CM) : plus serrées, et sur deux colonnes à partir de quatre */
+  .choices-sentences .choice { min-height: 46px; padding: 6px 12px; font-size: 1.05rem; }
+  /* un nombre à lire, et trois réponses de plus de 60 signes l'une sous l'autre (ce nombre écrit en
+     lettres) : les réponses prennent les trois cinquièmes de la largeur, le nombre rapetisse d'autant */
+  .screen.play:has(> .stage .equation):has(> .choices-sentences .choice.long-text) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .screen.play:has(> .stage .equation):has(> .choices-sentences .choice.long-text) .equation.fit {
+    font-size: min(2.8rem, calc((min(100vw, 1000px) - 80px) * 0.4 / var(--len) / 0.6));
+  }
+  .choices-sentences:has(.choice.long-text) .choice { font-size: 0.95rem; line-height: 1.2; } /* toutes à la même taille */
+  .choices-sentences.n4, .choices-sentences.n5, .choices-sentences.n6 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  /* anglais du CM : des réponses en phrases à côté d'une phrase, d'une horloge ou du bouton d'écoute.
+     Elles prennent les trois cinquièmes de la largeur, en lignes plus serrées : sur iPhone SE, « The
+     stadium is in front of the swimming pool. » tient en trois lignes au lieu de quatre */
+  .screen.play[data-game="anglais-cm"]:has(> .stage):has(> .choices-sentences) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .play[data-game="anglais-cm"] .choices-sentences .choice { line-height: 1.2; }
+  .spell-picture { font-size: 52px; }
+
+  /* réponses */
+  .choice { min-height: 64px; }
+  .choices-objects .choice { min-height: 100px; }
+  .choices-pictures .choice { min-height: 80px; }
+  .key { min-height: 48px; }
+  .keypad { gap: 8px; }
+  .maze-controls {
+    display: grid; grid-template-columns: repeat(3, 58px); grid-template-areas: ". up hint" "left . right" ". down .";
+    gap: 8px; justify-content: center;
+  }
+  .maze-controls .maze-arrow:nth-child(1) { grid-area: left; }
+  .maze-controls .maze-arrow:nth-child(2) { grid-area: up; }
+  .maze-controls .maze-arrow:nth-child(3) { grid-area: down; }
+  .maze-controls .maze-arrow:nth-child(4) { grid-area: right; }
+  .maze-controls .maze-arrow:nth-child(5) { grid-area: hint; }
+  .sudoku-palette { grid-template-columns: repeat(min(var(--n), 3), minmax(0, 1fr)); }
+  .sudoku.size-9 { width: min(100%, calc(100dvh - 62px)); }
+  .sudoku-palette.size-9 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .sudoku-palette.size-9 .sudoku-symbol { min-height: 56px; }
+
+  /* relier : les étiquettes sur deux lignes, les traits vont de haut en bas */
+  .match { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; row-gap: 64px; width: 100%; }
+  .match-col { flex-direction: row; justify-content: center; gap: 8px; }
+  .match-col .match-item { flex: 1 1 0; min-width: 0; max-width: 180px; min-height: 52px; }
+  .match.pairs-8 .match-item, .match.pairs-6 .match-item { min-height: 48px; font-size: 1.2rem; }
+
+  /* calculs à trous : les calculs à gauche, les étiquettes à droite */
+  .fill { flex-direction: row; align-items: center; gap: 24px; width: 100%; }
+  .fill-rows { flex: 1.2; gap: 6px; }
+  .tile-tray { flex: 1; }
+  .fill-row, .fill.rows-4 .fill-row, .fill.rows-5 .fill-row { padding: 2px 10px; font-size: 1.4rem; }
+  .fill-box, .fill.rows-4 .fill-box, .fill.rows-5 .fill-box { height: 40px; width: 56px; font-size: 1.4rem; }
+  .tile, .tile-tray.tiles-8 .tile, .tile-tray.tiles-10 .tile { min-height: 46px; font-size: 1.5rem; }
+
+  /* ranger */
+  .order { gap: 14px; width: 100%; }
+  .order-item.order-picture { min-height: 92px; }
+  /* deux emoji côte à côte (« 🐔🥚 ») tiennent dans une case de la colonne de droite */
+  .order-emoji { font-size: calc(var(--scale, 1) * min(44px, 11dvh)); }
+  .order-slots .order-slot .order-emoji { font-size: calc(var(--scale, 1) * 30px); }
+  .order-items.n4 .order-emoji { font-size: calc(var(--scale, 1) * 28px); }
+  .order-items.n5 .order-emoji { font-size: calc(var(--scale, 1) * 24px); }
+  /* une phrase à remettre dans l'ordre : 5 mots tiennent dans la colonne de droite */
+  .order.words .order-items { gap: 6px; }
+  .order.words .order-item, .order.words .order-slot { font-size: 0.9rem; }
+
+  /* accueil, profils, liste des jeux */
+  .home-hero { margin: 0 0 10px; }
+  .home-title { font-size: 1.8rem; }
+  .home-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .domain-btn { min-height: 64px; padding: 8px 16px; font-size: 1.5rem; }
+  .domain-icon { font-size: 1.9rem; }
+  .profiles-title { font-size: 1.8rem; margin: 0 0 10px; }
+  .profile-list { grid-template-columns: repeat(auto-fit, minmax(150px, 220px)); justify-content: center; }
+  .profile-card { padding: 10px 8px; }
+  .avatar-xl, .profile-list.n3 .avatar-xl, .profile-list.n4 .avatar-xl, .profile-list.n5 .avatar-xl, .profile-list.n6 .avatar-xl {
+    width: min(104px, 27dvh); height: min(104px, 27dvh);
+  }
+  .game-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  /* en paysage, la colonne des réponses est étroite : tailles fixes (pas en vw) */
+  .choices-numbers .choice { font-size: 1.9rem; }
+  .choices .choice.digits-3 { font-size: 1.55rem; }
+  .choices .choice.digits-4 { font-size: 1.3rem; }
+  .choices-letters .choice { font-size: 2.2rem; }
+  .choices-letters.n4 .choice { font-size: 1.7rem; }
+  .choices-words .choice { font-size: 1.45rem; min-height: 60px; }
+  .choices-words .choice.long { font-size: 1.15rem; }
+  .choices-pictures .choice { font-size: 2.1rem; }
+  .choices-objects .objects .object { font-size: min(30px, 7dvh, calc((100cqw - 10px) / 6.4)); }
+  /* trois groupes l'un sous l'autre, chacun sur une ligne (rangées de 5 côte à côte) */
+  .choices-objects.n3 { grid-template-columns: minmax(0, 1fr); }
+  .choices-objects.n3 .choice { min-height: 44px; padding: 4px; }
+  .choices-objects.n3 .objects { flex-flow: row wrap; justify-content: center; column-gap: 14px; }
+  .choices-objects.n3 .objects .object { font-size: min(34px, 9dvh, calc((100cqw - 24px) / var(--most, 10) / 1.35)); }
+  .choice .swatch { width: 44px; height: 44px; }
+  .choices-scenes.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .choices-scenes .scene, .choices-scenes.n4 .scene { max-width: 96px; }
+  .cell { width: min(40px, 10dvh); }
+  .frame { gap: 4px; padding: 6px; }
+  .seq-item { min-width: 48px; height: 58px; font-size: 1.7rem; }
+  .screen.play:has(> .stage) .path-grid { width: min(100%, calc((100dvh - 150px) * var(--cols) / var(--rows))); }
+}
+
+

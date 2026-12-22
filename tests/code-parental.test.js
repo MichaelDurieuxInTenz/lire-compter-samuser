@@ -1,13 +1,12 @@
 // Code parental (espace parents) : le code choisi, le calcul d'adulte, le verrou après des erreurs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { createRng } from '../app/js/random.js';
 import {
   apresErreur, ATTENTE_OUBLI_MS, attente, calculDifficile, calculOubli, CHOIX_OUBLI_MS, codeTropFacile, dureeEnClair, etapeOubli,
   MAX_ERREURS, PALIERS_VERROU, problemeCode,
 } from '../app/js/code-parental.js';
-import { sourceApp } from './aides-source.js';
+import { sourceApp, stylesApp } from './aides-source.js';
 
 test('code parental : 4 chiffres, pas trop facile à deviner, tapé deux fois pareil', () => {
   for (const code of ['0000', '7777', '1234', '2345', '6789', '0123', '9876', '4321', '3210']) {
@@ -107,6 +106,6 @@ test('code parental : demandé à chaque entrée (plus de passage valable toute 
   assert.doesNotMatch(main, /parent-ok/, 'la barrière ne doit plus être franchie pour toute la séance');
   // l'espace parents et le temps de jeu en plus passent tous deux par la barrière
   assert.ok((main.match(/parentGate\(/g) || []).length >= 3);
-  const css = readFileSync(new URL('../app/css/style.css', import.meta.url), 'utf8');
+  const css = stylesApp();
   assert.match(css, /\.gate-code\s*\{[^}]*-webkit-text-security:\s*disc/);
 });

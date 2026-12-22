@@ -3,7 +3,7 @@
 // tournées, et plus elles se ressemblent (le chat au milieu des tigres et des lions). Un niveau
 // cherche un visage (les émotions), un autre l'image qui n'est pas comme les autres.
 // `generate` ne renvoie que des données : chaque image a sa place sur la carte, en pourcentage
-// (place.x, place.y), son angle (place.r) et sa taille (place.s) ; main.js et style.css la posent.
+// (place.x, place.y), son angle (place.r) et sa taille (place.s) ; main.js et css/reponses.css la posent.
 
 import { pick, sample, shuffle } from '../random.js';
 

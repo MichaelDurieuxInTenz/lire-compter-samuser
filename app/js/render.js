@@ -71,7 +71,7 @@ function operationStage({ a, b, op, emoji, hideEquation = false }) {
     h('span', { class: 'num' }, b), h('span', { class: 'op' }, '='),
     h('span', { class: 'num gap' }, '?'));
   if (!emoji) return h('div', { class: 'stage-operation' }, eq);
-  // --cols : le nombre d'objets sur la ligne la plus large ; moins il y en a, plus ils sont grands (style.css)
+  // --cols : le nombre d'objets sur la ligne la plus large ; moins il y en a, plus ils sont grands (css/)
   let visual;
   if (op === '+') {
     visual = h('div', { class: 'operation-visual', style: { '--cols': Math.min(a, 5) + Math.min(b, 5) + 1 } },
@@ -309,9 +309,10 @@ function accordStage({ emoji, count = 1, from, to }) {
       from ? h('span', { class: 'accord-arrow', 'aria-hidden': 'true' }, '→') : null,
       h('span', { class: 'accord-to' }, to)));
 }
-/** Un dessin fabriqué en texte (HTML ou SVG) par le jeu : tableaux, graphiques, schémas en barres. */
+
+/** Un dessin fabriqué en texte (HTML ou SVG) par le jeu : tableaux, graphiques, schémas en barres (leur contenu se lit et se touche). */
 function markupStage(cls, markup, label) {
-  const el = h('div', { class: cls, 'aria-label': label || undefined });
+  const el = h('div', { class: cls, role: label ? 'group' : undefined, 'aria-label': label || undefined });
   el.innerHTML = markup;
   return el;
 }
@@ -340,7 +341,7 @@ function textStage({ title, text, lines, say }, actions) {
   // avec ses réponses sur un téléphone
   const long = (text || lines.join(' ')).length > 280 || (lines?.length ?? 0) >= 6;
   // un long texte peut défiler dans sa boîte (petit téléphone, ou tout texte avec le texte agrandi ou
-  // espacé : style.css) : il se fait aussi défiler au clavier
+  // espacé : css/) : il se fait aussi défiler au clavier
   const scroll = { tabindex: '0' };
   return h('div', { class: long ? 'stage-text long' : 'stage-text' },
     title ? h('h2', { class: 'text-title' }, title) : null,

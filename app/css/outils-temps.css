@@ -41,7 +41,7 @@
 .monnaie-bourse {
   flex: 1 1 0; min-height: 0; width: 100%; overflow-y: auto; container: bourse / size;
   display: flex; flex-wrap: wrap; align-content: center; justify-content: center; align-items: center; gap: 4px;
-  padding: 6px; border-radius: 18px; background: #fff3dc; border: 3px solid #8a6a2e;
+  padding: 6px; border-radius: var(--r-l); background: var(--sable); border: 3px solid #8a6a2e;
 }
 /* --p : une pièce dans le porte-monnaie, à la mesure du porte-monnaie (cqw, cqh) ; plus il y en a,
    plus elles rapetissent, pour que tout tienne sans défiler : jusqu'à 12 sur 3 lignes, 20 sur 4,
@@ -86,12 +86,12 @@
   --taille: var(--p); --d: var(--p);
   display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; border-radius: 50%;
 }
-.monnaie-posee.billet { border-radius: 6px; }
+.monnaie-posee.billet { border-radius: var(--r-xs); }
 .monnaie-posee:active { transform: translateY(2px); }
 /* une pièce à poser : un bouton bordé */
 .monnaie-ajout {
   --taille: var(--b); --d: var(--b);
-  display: inline-flex; align-items: center; justify-content: center; padding: 4px; border-radius: 14px;
+  display: inline-flex; align-items: center; justify-content: center; padding: 4px; border-radius: var(--r-m);
   min-width: calc(var(--b) + 8px); min-height: calc(var(--b) + 8px);
   background: var(--card); box-shadow: 0 3px 0 var(--line), inset 0 0 0 2px var(--field-line);
 }
@@ -120,7 +120,7 @@
 .minuteur-fond { fill: #fff; stroke: var(--ink); stroke-width: 3; }
 .minuteur-traits line { stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
 /* la part qui reste : rouge, bordée de sombre (le temps est aussi écrit, en grand) */
-.minuteur-reste-part { fill: #d62828; stroke: #8f1a1a; stroke-width: 0.8; stroke-linejoin: round; }
+.minuteur-reste-part { fill: #d62828; stroke: var(--bad-ink); stroke-width: 0.8; stroke-linejoin: round; }
 .minuteur-centre { fill: var(--ink); }
 .minuteur-fin {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; white-space: nowrap;

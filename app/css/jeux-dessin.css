@@ -1,0 +1,387 @@
+/* ===================================================================== 1.6 : puzzle, memory, coloriage magique, points, drapeaux */
+
+/* le puzzle : toucher deux pièces pour les échanger */
+.stage-puzzle { padding: 4px 0; min-height: 0; }
+.pz-board {
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 3px;
+  width: min(100%, 400px, calc((100vh / var(--zoom, 1) - 340px) * var(--cols) / var(--rows)));
+  width: min(100%, 400px, calc((100dvh / var(--zoom, 1) - 340px) * var(--cols) / var(--rows)));
+  aspect-ratio: var(--cols) / var(--rows); padding: 3px; border-radius: var(--r-m); background: var(--line);
+}
+.pz-tile { position: relative; min-width: 0; min-height: 0; padding: 0; border-radius: var(--r-xs); overflow: hidden; background: #fff; }
+.pz-tile.selected { outline: 4px solid var(--hint); outline-offset: -4px; z-index: 1; transform: scale(0.94); }
+.pz-tile.placed::after {
+  content: '✓'; position: absolute; right: 3px; bottom: 2px; font-size: 0.8rem; font-weight: 700; color: #fff;
+  background: var(--good); border-radius: 50%; width: 1.1rem; height: 1.1rem; display: grid; place-items: center;
+}
+.pz-board.solved { gap: 0; }
+.pz-board.solved .pz-tile { border-radius: 0; }
+.pz-board.solved .pz-tile::after { display: none; }
+.pz-piece, .pz-piece svg { display: block; width: 100%; height: 100%; }
+.pz-zone { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.pz-model-label { font-weight: 700; color: var(--muted); }
+.pz-hint { width: 52px; height: 52px; border-radius: 50%; background: var(--card); font-size: 1.6rem; box-shadow: 0 4px 0 var(--line), inset 0 0 0 3px var(--line); }
+.pz-hint:active { transform: translateY(3px); }
+.pz-model {
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); height: 64px;
+  aspect-ratio: var(--cols) / var(--rows); border-radius: var(--r-s); overflow: hidden; box-shadow: 0 3px 0 var(--line);
+}
+
+/* le memory */
+.stage-memory { padding: 4px 0; min-height: 0; }
+.memory-grid {
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 8px; container-type: inline-size;
+  width: min(100%, 460px, calc((100vh / var(--zoom, 1) - 330px) * var(--cols) / var(--rows)));
+  width: min(100%, 460px, calc((100dvh / var(--zoom, 1) - 330px) * var(--cols) / var(--rows)));
+}
+.memory-card {
+  position: relative; min-width: 0; aspect-ratio: 1; padding: 2px; border-radius: var(--r-m); display: grid; place-items: center;
+  background: repeating-linear-gradient(45deg, var(--accent), var(--accent) 8px, var(--accent-dark) 8px, var(--accent-dark) 16px);
+  box-shadow: 0 4px 0 var(--line); transition: transform 0.2s;
+}
+.memory-card:active { transform: translateY(3px); }
+.memory-face {
+  visibility: hidden; line-height: 1; font-size: 30px; font-size: calc(56cqi / var(--cols));
+  overflow-wrap: anywhere; text-align: center; max-width: 100%;
+}
+.memory-face.small { font-size: calc(17cqi / var(--cols)); letter-spacing: -1px; }
+.memory-face.word { font-size: calc(17cqi / var(--cols)); font-weight: 700; color: var(--ink); }
+.memory-card.open, .memory-card.found { background: var(--card); box-shadow: 0 4px 0 var(--line), inset 0 0 0 3px var(--line); }
+.memory-card.open .memory-face, .memory-card.found .memory-face { visibility: visible; }
+.memory-card.open { animation: pop 0.25s ease-out; }
+.memory-card.found { box-shadow: 0 4px 0 var(--line), inset 0 0 0 4px var(--good); }
+.memory-zone { display: flex; justify-content: center; align-items: baseline; gap: 6px; font-weight: 700; color: var(--muted); }
+.memory-count { font-size: 1.3rem; color: var(--ink); }
+
+/* le coloriage magique : un nombre dans chaque zone, sa couleur dans la palette */
+.stage-magic { padding: 4px 0; min-height: 0; }
+.magic-drawing {
+  display: block; width: min(100%, 360px, calc(100vh / var(--zoom, 1) - 340px)); width: min(100%, 360px, calc(100dvh / var(--zoom, 1) - 340px));
+  height: auto; aspect-ratio: 1; background: #fff; border-radius: var(--radius); box-shadow: 0 5px 0 var(--line);
+}
+.magic-zone { stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; cursor: pointer; transition: fill 0.2s; }
+.magic-zone.shake { animation: shake 0.4s; }
+.magic-label {
+  font-size: 9px; font-weight: 700; fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none;
+  paint-order: stroke; stroke: #fff; stroke-width: 2.4px; stroke-linejoin: round;
+}
+.magic-label.long { font-size: 7px; }
+.magic-palette { display: flex; flex-direction: column; gap: 8px; }
+.magic-buttons { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; }
+.magic-color {
+  min-width: 0; min-height: 60px; padding: 7px 4px; border-radius: var(--r-l); background: var(--card); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2px; box-shadow: 0 4px 0 var(--line), inset 0 0 0 3px var(--line);
+}
+.magic-color.on { box-shadow: 0 4px 0 var(--line), inset 0 0 0 4px var(--ink); transform: translateY(-3px); }
+.magic-color.hint { animation: glow 1s ease-in-out infinite; }
+.magic-swatch { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--paint); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.15); }
+.magic-n { font-size: 1.15rem; font-weight: 700; line-height: 1; }
+.magic-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 1.2rem; }
+.magic-key b { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--card); box-shadow: inset 0 0 0 2px var(--line); }
+
+/* les points à relier */
+.stage-dots { padding: 4px 0; min-height: 0; }
+.dots-frame { position: relative; width: 100%; }
+.dots-frame .dots-drawing { margin-inline: auto; }
+/* le bouton du clavier : exactement sur le dessin (carré, centré), transparent, laisse passer le doigt */
+.dots-key {
+  position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); aspect-ratio: 1;
+  padding: 0; border: 0; background: transparent; box-shadow: none; pointer-events: none; border-radius: var(--radius);
+}
+.dots-drawing {
+  display: block; width: min(100%, 400px, calc(100vh / var(--zoom, 1) - 300px)); width: min(100%, 400px, calc(100dvh / var(--zoom, 1) - 300px));
+  height: auto; aspect-ratio: 1; background: #fff; border-radius: var(--radius); box-shadow: 0 5px 0 var(--line); touch-action: none;
+}
+.dots-shape { fill: transparent; transition: fill 0.6s; }
+.dots-drawing.finished .dots-shape { fill: var(--accent-soft); }
+.dots-line { fill: none; stroke: var(--accent-dark); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.dots-rubber { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 2 2; stroke-linecap: round; }
+.dot-point { fill: var(--ink); }
+.dot-label { font-size: 5.6px; font-weight: 700; fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.dot.next .dot-point { fill: var(--hint); stroke: var(--ink); stroke-width: 0.6; animation: glow 1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.dot.next .dot-label { fill: var(--accent-dark); }
+.dot.done .dot-point { fill: var(--accent-dark); }
+.dot.done .dot-label { fill: var(--muted); }
+.dot.shake { animation: shake 0.4s; }
+.dots-drawing.finished .dot-label { opacity: 0.35; }
+.dots-zone { display: flex; justify-content: center; text-align: center; font-weight: 700; color: var(--muted); min-height: 48px; align-items: center; }
+.dots-name { font-size: 1.4rem; color: var(--accent-dark); }
+
+/* les drapeaux */
+.flag { display: block; line-height: 0; }
+.flag svg { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: var(--r-xs); }
+.flag-hole { fill: #fff; stroke: var(--muted); stroke-width: 0.5; stroke-dasharray: 1 1; }
+.flag-q { font-size: 6px; font-weight: 700; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.stage-flag { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.stage-flag .flag {
+  width: min(260px, 66vw, calc((100vh / var(--zoom, 1) - 380px) * 1.5)); width: min(260px, 66vw, calc((100dvh / var(--zoom, 1) - 380px) * 1.5));
+  filter: drop-shadow(0 5px 0 var(--line));
+}
+.flag-caption { font-size: 1.3rem; font-weight: 700; }
+.choices-flags { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 12px; }
+.choices-flags.n3 { --n: 3; }
+.choices-flags .choice { min-width: 0; padding: 10px; min-height: 0; }
+.flag-choice { width: 100%; }
+
+/* la carte du monde : on touche une zone de la carte (les couleurs sont décoratives, chaque zone a
+   son contour et son nom s'écrit quand on la touche) */
+.stage-map { padding: 4px 0; min-height: 0; }
+.world-map {
+  display: block; height: auto; aspect-ratio: var(--ratio);
+  width: min(100%, calc((100vh / var(--zoom, 1) - 300px) * var(--ratio)));
+  width: min(100%, calc((100dvh / var(--zoom, 1) - 300px) * var(--ratio)));
+  border-radius: var(--r-l); box-shadow: 0 5px 0 var(--line), 0 0 0 2px var(--line); background: var(--ciel);
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.map-sea { fill: var(--ciel); }
+.map-water { fill: var(--ciel); stroke: #4a7ba6; stroke-width: 1.5px; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; cursor: pointer; }
+.map-outline { fill: none; stroke: var(--ink); stroke-width: 2.4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.map-fill { fill: #ece4d0; stroke: none; }
+.map-continent .map-fill { fill: var(--fill); }
+.map-continent { cursor: pointer; }
+.map-country { fill: var(--fill); stroke: var(--ink); stroke-width: 1px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.map-zone.map-country { cursor: pointer; }
+.map-dot-hit { fill: rgba(255, 255, 255, 0.45); stroke: var(--ink); stroke-width: 1px; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; pointer-events: all; }
+.map-dot-mark { fill: var(--fill); stroke: var(--ink); stroke-width: 1.5px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.map-dot, .map-city { cursor: pointer; }
+.map-city .map-dot-hit { fill: rgba(255, 255, 255, 0.35); }
+.map-star { fill: #fff; stroke: var(--ink); stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.map-start-hatch { fill: url(#map-hatch); stroke: var(--ink); stroke-width: 2.5px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.map-hatch-line { fill: rgba(43, 45, 66, 0.3); }
+.map-labels { pointer-events: none; }
+.map-label {
+  font-weight: 700; fill: var(--ink); text-anchor: middle; opacity: 0; transition: opacity 0.2s;
+  paint-order: stroke; stroke: #fff; stroke-width: 0.22em; stroke-linejoin: round;
+}
+.map-label.show { opacity: 1; }
+.map-compass { pointer-events: none; }
+.map-compass-disc { fill: rgba(255, 255, 255, 0.85); stroke: var(--ink); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.map-compass-needle { fill: #d62828; }
+.map-compass-letter { font-weight: 700; fill: var(--ink); text-anchor: middle; }
+/* bonne réponse : la zone se remplit de vert, plus épaisse ; erreur : elle clignote ; aide : elle brille */
+.map-zone.found .map-fill, .map-country.found, .map-water.found, .map-dot.found .map-dot-mark, .map-city.found .map-star { fill: var(--good-line); }
+.map-zone.found .map-outline, .map-country.found, .map-water.found { stroke-width: 3.5px; }
+.map-water.found { stroke-dasharray: none; }
+.map-zone.missed { animation: map-blink 0.5s 2; }
+.map-zone.hint .map-fill, .map-country.hint, .map-water.hint, .map-dot.hint .map-dot-mark, .map-city.hint .map-star { animation: map-glow 1s ease-in-out infinite; }
+@keyframes map-blink { 50% { opacity: 0.35; } }
+@keyframes map-glow { 50% { fill: var(--hint); } }
+.map-clue {
+  display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+  min-height: 52px; padding: 6px 14px; border-radius: var(--r-l); background: var(--card); box-shadow: 0 4px 0 var(--line);
+  font-size: 1.35rem; font-weight: 700; text-align: center;
+}
+.map-clue-emoji { font-size: 2.1rem; line-height: 1; }
+.map-clue-text small { display: block; font-size: 0.9rem; font-weight: 400; color: var(--muted); }
+.map-clue-arrow { font-size: 2rem; line-height: 1; color: var(--accent-dark); }
+.map-clue .map-clue-flag { width: 66px; filter: drop-shadow(0 3px 0 var(--line)); }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .pz-board { width: min(100%, calc((100dvh - 90px) * var(--cols) / var(--rows))); }
+  .pz-model { height: 48px; }
+  .memory-grid { gap: 6px; width: min(100%, calc((100dvh - 80px) * var(--cols) / var(--rows))); }
+  .magic-drawing { width: min(100%, calc(100dvh - 80px)); }
+  .magic-color { min-height: 52px; padding: 5px 4px; }
+  .magic-swatch { width: 24px; height: 24px; }
+  .dots-drawing { width: min(100%, calc(100dvh - 76px)); }
+  .stage-flag .flag { width: min(100%, 240px, calc((100dvh - 130px) * 1.5)); }
+  /* la carte prend plus de place que la consigne */
+  .screen.play.play-map:has(> .stage) { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .world-map { width: min(100%, calc((100dvh - 76px) * var(--ratio))); }
+  .map-clue { font-size: 1.15rem; min-height: 46px; }
+  .map-clue-emoji { font-size: 1.8rem; }
+}
+
+/* inviter à installer l'icône (sous « Qui joue ? ») */
+.install-hint { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+.install-hint h2 { margin: 0; font-size: 1.2rem; }
+.install-hint p { margin: 0; line-height: 1.4; }
+.install-how summary { cursor: pointer; font-weight: 700; color: var(--accent-dark); }
+.install-steps { margin: 6px 0 0; }
+.install-actions { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* ===================================================================== Écris au doigt */
+
+/* le chemin gris à suivre, le départ vert numéroté et sa flèche, l'encre de l'enfant */
+.stage-trace { padding: 4px 0; min-height: 0; }
+.trace-drawing {
+  display: block; width: min(100%, 400px, calc(100vh / var(--zoom, 1) - 330px)); width: min(100%, 400px, calc(100dvh / var(--zoom, 1) - 330px));
+  height: auto; aspect-ratio: 1; background: #fff; border-radius: var(--radius); box-shadow: 0 5px 0 var(--line); touch-action: none;
+}
+.trace-line { stroke: #8d93a5; stroke-width: 0.7; }
+.trace-line-x { stroke-dasharray: 2.4 2; }
+.trace-guide { fill: none; stroke: #d9d3c6; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.5s; }
+.trace-done {
+  fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55;
+  transition: stroke-width 0.5s, opacity 0.5s;
+}
+.trace-ink { fill: none; stroke: var(--accent-dark); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; transition: opacity 0.5s; }
+.trace-inks, .trace-start, .trace-arrow, .trace-here, .trace-hint-dot { pointer-events: none; }
+/* texte blanc sur vert foncé : contraste 5,3:1 */
+.trace-start-dot { fill: var(--good-dark); stroke: #fff; stroke-width: 1.2; }
+.trace-start-num { font-size: 7px; font-weight: 700; fill: #fff; text-anchor: middle; dominant-baseline: central; }
+.trace-start.started { opacity: 0.45; }
+.trace-arrow { fill: var(--good-dark); stroke: #fff; stroke-width: 0.8; stroke-linejoin: round; }
+/* doigt levé au milieu d'un trait : un anneau montre où reprendre */
+.trace-here { fill: #fff; stroke: var(--accent-dark); stroke-width: 1.8; animation: glow 1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.trace-hint-dot { fill: var(--hint); stroke: var(--ink); stroke-width: 1; }
+/* tous les traits sont faits : le glyphe se remplit de couleur */
+.trace-drawing.finished .trace-guide { stroke: var(--accent-soft); }
+.trace-drawing.finished .trace-done { opacity: 1; stroke-width: 8; }
+.trace-drawing.finished .trace-ink { opacity: 0.2; }
+
+.trace-zone { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; }
+.trace-btn {
+  flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--card); font-size: 1.6rem;
+  box-shadow: 0 4px 0 var(--line), inset 0 0 0 3px var(--line);
+}
+.trace-btn:active { transform: translateY(3px); }
+.trace-reset { font-size: 1.8rem; font-weight: 700; color: var(--ink); }
+.trace-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-width: 0; }
+.trace-step {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-weight: 700;
+  color: var(--muted); background: var(--card); box-shadow: inset 0 0 0 2px var(--line);
+}
+.trace-step.current { color: #fff; background: var(--good-dark); box-shadow: none; transform: scale(1.12); }
+.trace-step.done { color: var(--good-dark); box-shadow: inset 0 0 0 2px var(--good); }
+/* « Ton prénom » : la lettre à écrire est encadrée et soulignée dans le prénom */
+.trace-word {
+  flex: 0 1 auto; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center;
+  font-size: min(1.5rem, 5.6vw); font-weight: 700; color: var(--muted); letter-spacing: 1px; line-height: 1.25;
+}
+.trace-word.long { font-size: min(1.15rem, 4.4vw); }
+.trace-word-part { display: inline-flex; flex-wrap: wrap; justify-content: center; min-width: 0; }
+.trace-word-part.spaced { margin-left: 0.45em; }
+.trace-word .on { color: var(--accent-dark); background: var(--accent-soft); border-bottom: 4px solid currentColor; border-radius: 6px 6px 0 0; padding: 0 3px; }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .trace-drawing { width: min(100%, calc(100dvh - 76px)); }
+  .trace-btn { width: 48px; height: 48px; }
+  .trace-word.long { font-size: 1rem; letter-spacing: 0; }
+}
+
+/* ===================================================================== Règle l'horloge, défi chrono des tables */
+
+/* règle l'horloge : un grand cadran (aiguilles déplaçables au doigt), les boutons dessous */
+.stage.stage-setclock { min-height: 0; padding: 4px 0; }
+.setclock-dial {
+  width: min(100%, 360px, calc(100vh / var(--zoom, 1) - 400px));
+  width: min(100%, 360px, calc(100dvh / var(--zoom, 1) - 400px));
+  aspect-ratio: 1;
+}
+.setclock-dial svg { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; filter: drop-shadow(0 5px 0 var(--line)); }
+.knob-hour { fill: var(--ink); }
+.knob-minute { fill: #e8650c; }
+.setclock-dial.grab-hour .hand-hour { stroke-width: 6.5; }
+.setclock-dial.grab-minute .hand-minute { stroke-width: 3.8; }
+.setclock-dial.grab-hour svg, .setclock-dial.grab-minute svg { cursor: grabbing; }
+.ghost-hand { visibility: hidden; fill: none; stroke: var(--good); stroke-linecap: round; stroke-dasharray: 2.5 2.5; }
+.ghost-hour { stroke-width: 4; }
+.ghost-minute { stroke-width: 2.4; }
+.setclock-dial.show-hint .ghost-hand { visibility: visible; }
+.setclock-dial.shake { animation: shake 0.4s; }
+.setclock-dial.right svg > circle:first-of-type { stroke: var(--good); }
+.setclock-zone { display: flex; flex-direction: column; gap: 10px; }
+.clock-btns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.clock-btn {
+  min-width: 0; min-height: 52px; padding: 0 4px; border-radius: var(--r-l); background: var(--card);
+  font-size: 1.15rem; font-weight: 700; white-space: nowrap;
+  box-shadow: 0 4px 0 var(--line), inset 0 0 0 3px var(--line);
+}
+.clock-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line), inset 0 0 0 3px var(--line); }
+/* « h » et « min » sont écrits : la couleur (celle de l'aiguille) n'est qu'un repère en plus */
+.clock-btn-hour { color: var(--ink); }
+.clock-btn-minute { color: #b94c05; }
+.setclock-zone .validate-btn { min-height: 56px; }
+
+/* ===================================================================== La droite numérique, les fractions */
+
+/* la droite graduée : le nombre à trouver dans une case « ? », la flèche au-dessus */
+.stage-numberline { width: min(100%, 560px); }
+.nl-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.nl-place .nl-svg { touch-action: none; cursor: pointer; }
+.nl-axis { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.nl-axis-head { fill: var(--ink); }
+.nl-tick { stroke: var(--ink); stroke-width: 1.8; }
+.nl-tick.major { stroke-width: 3; }
+.nl-label { font-size: 15px; font-weight: 700; text-anchor: middle; fill: var(--ink); font-family: inherit; }
+.nl-mark { fill: var(--ink); }
+.nl-ask rect { fill: var(--card); stroke: var(--accent-dark); stroke-width: 2.5; stroke-dasharray: 4 3; }
+.nl-ask text, .nl-reveal text { font-size: 16px; font-weight: 700; text-anchor: middle; font-family: inherit; }
+.nl-ask text { fill: var(--accent-dark); }
+.nl-frog { font-size: 22px; text-anchor: middle; font-family: 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoji', sans-serif; }
+/* placer : la flèche apparaît où on touche ; les pointillés (indice) et la réponse restent cachés */
+.nl-cursor { fill: var(--accent); stroke: var(--accent-dark); stroke-width: 1.5; visibility: hidden; transition: transform 0.08s; }
+.nl-place.placed .nl-cursor { visibility: visible; }
+.nl-ghost { fill: none; stroke: var(--good-dark); stroke-width: 2; stroke-dasharray: 4 3; visibility: hidden; }
+.nl-reveal { visibility: hidden; }
+.nl-reveal rect { fill: var(--good-dark); }
+.nl-reveal text { fill: #fff; }
+.nl-place.show-hint .nl-ghost, .nl-place.right .nl-ghost, .nl-place.right .nl-reveal { visibility: visible; }
+.nl-place.shake { animation: shake 0.4s; }
+.numberline-zone { grid-template-columns: 64px minmax(0, 1fr) 64px; gap: 10px; }
+.nl-btn {
+  min-height: 56px; border-radius: var(--r-l); background: var(--card); font-size: 1.5rem; font-weight: 700;
+  box-shadow: 0 4px 0 var(--line), inset 0 0 0 3px var(--line);
+}
+.nl-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line), inset 0 0 0 3px var(--line); }
+.numberline-zone .validate-btn, .shade-zone .validate-btn { min-height: 56px; padding: 0 10px; }
+
+/* les fractions : une pizza ou une tablette ; les parts coloriées sont rayées */
+.fraction-pic { display: inline-block; line-height: 0; }
+.fraction-pic svg { display: block; height: auto; }
+.stage-fraction .fraction-disc svg, .fraction-shade.fraction-disc svg { width: min(220px, 58vw); }
+.stage-fraction .fraction-bar svg, .fraction-shade.fraction-bar svg { width: min(320px, 86vw, calc(var(--ratio) * 130px)); }
+.fraction-shade svg, .fraction-shade .fr-part { cursor: pointer; }
+.fraction-shade.shake { animation: shake 0.4s; }
+.fr-cut { stroke-width: 2.4; }
+.fraction-option { display: flex; flex-direction: column; align-items: center; gap: 4px; line-height: 1.1; }
+.fraction-choice.fraction-disc svg { width: min(84px, 21vw); }
+.fraction-choice.fraction-bar svg { width: min(96px, 24vw, calc(var(--ratio) * 46px)); }
+.fraction-caption { font-size: 1.1rem; }
+.choices-parts .choice { min-height: 104px; padding: 8px 4px; }
+/* 3/4 écrit en fraction, et en mots dessous */
+.frac-choice { display: flex; flex-direction: column; align-items: center; gap: 4px; line-height: 1.05; }
+.frac { display: inline-flex; flex-direction: column; align-items: center; font-size: min(2rem, 8vw); font-variant-numeric: tabular-nums; }
+.frac-n { border-bottom: 3px solid currentColor; padding: 0 6px 1px; }
+.frac-d { padding-top: 1px; }
+.frac-words { font-size: 0.95rem; text-align: center; }
+.choices-fractions .choice { min-height: 96px; padding: 6px 2px; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .stage-fraction .fraction-disc svg, .fraction-shade.fraction-disc svg { width: min(220px, calc(100dvh - 130px)); }
+  .stage-fraction .fraction-bar svg, .fraction-shade.fraction-bar svg { width: min(100%, calc(var(--ratio) * min(120px, 30dvh))); }
+  .choices-parts .choice { min-height: 84px; }
+  .fraction-choice.fraction-disc svg { width: min(72px, 17dvh); }
+  /* tablette dans un bouton de réponse (iPhone SE en paysage : 94 px de large, marges comprises) */
+  .fraction-choice.fraction-bar svg { width: min(84px, calc(var(--ratio) * 40px)); }
+  .choices-fractions .choice { min-height: 80px; }
+  .frac { font-size: 1.6rem; }
+}
+
+/* défi chrono : le chronomètre sous le niveau, puis le temps et le record à la fin */
+.chrono-badge { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; padding: 2px 10px; border-radius: var(--r-m); }
+.chrono-level { font-size: 0.75rem; }
+.chrono-clock { font-size: 1.05rem; min-width: 4.4em; text-align: center; font-variant-numeric: tabular-nums; }
+.chrono-result { background: var(--card); border-radius: var(--r-l); padding: 6px 20px; box-shadow: 0 4px 0 var(--line); margin-top: 4px; }
+.chrono-result p { margin: 2px 0; font-size: 1.15rem; font-weight: 700; }
+.chrono-result b { font-variant-numeric: tabular-nums; }
+.chrono-record { color: var(--muted); }
+.chrono-record.new { color: var(--defi); font-size: 1.3rem; animation: pop 0.6s 0.6s both; }
+.chrono-result .chrono-before { font-size: 0.95rem; color: var(--muted); }
+.chrono-result .chrono-next { font-size: 1rem; color: var(--accent-dark); }
+/* sur un téléphone peu haut, les résultats d'un défi chrono restent compacts (les boutons visibles) */
+@media (max-height: 760px) {
+  .results:has(.chrono-result) .big-star { font-size: 56px; }
+  .results:has(.chrono-result) h1 { font-size: 2rem; }
+  .chrono-result p { font-size: 1.05rem; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .setclock-dial { width: min(100%, calc(100dvh - 80px)); }
+  .setclock-zone { gap: 8px; }
+  .clock-btn { min-height: 46px; font-size: 1.05rem; }
+  .setclock-zone .validate-btn { min-height: 50px; }
+  .chrono-result p { font-size: 1rem; }
+  .chrono-record.new { font-size: 1.15rem; }
+}
+

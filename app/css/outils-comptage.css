@@ -19,7 +19,7 @@
   /* 4 lignes de 5 l'une sous l'autre (bords, marges et écarts : 44 px en largeur, 42 px en hauteur) */
   --pion: min(64px, calc((100cqw - 44px) / 5), calc((100cqh - 42px) / 4));
   display: grid; gap: 6px; padding: 8px 10px;
-  background: var(--card); border: 3px solid var(--field-line); border-radius: 18px;
+  background: var(--card); border: 3px solid var(--field-line); border-radius: var(--r-l);
 }
 /* large et bas (téléphone en paysage) : deux lignes de 5 côte à côte, comme deux cadres */
 @container jetons (min-aspect-ratio: 12/5) {
@@ -62,7 +62,7 @@
 /* large et bas (téléphone en paysage) : 1 à 50 à gauche, 51 à 100 à droite */
 @container cent (min-aspect-ratio: 2/1) {
   .cent-tableau { --cent: min(48px, calc((100cqw - 26px) / 20), calc((100cqh - 8px) / 5)); flex-direction: row; gap: 12px; }
-  .cent-moitie, .cent-moitie + .cent-moitie { border: 3px solid var(--ink); border-radius: 10px; }
+  .cent-moitie, .cent-moitie + .cent-moitie { border: 3px solid var(--ink); border-radius: var(--r-s); }
 }
 .cent-case {
   position: relative; width: var(--cent); height: var(--cent);
@@ -73,10 +73,10 @@
 .cent-case:focus-visible { z-index: 1; outline-offset: 0; border-radius: 4px; }
 /* une case coloriée : la couleur, et un motif en plus (jamais la couleur seule) :
    un rond pointillé pour le jaune, un cadre épais pour le bleu ; le nom est écrit sur les boutons */
-.cent-jaune { background: #ffd23f; }
+.cent-jaune { background: var(--hint); }
 .cent-bleu { background: #9fcfff; }
 .cent-jaune::after, .cent-bleu::after { content: ''; position: absolute; pointer-events: none; }
-.cent-jaune::after { inset: 10%; border: 2px dotted #7a5c00; border-radius: 50%; }
+.cent-jaune::after { inset: 10%; border: 2px dotted var(--hint-ink); border-radius: 50%; }
 .cent-bleu::after { inset: 1px; border: 3px solid #0b4a8f; border-radius: 3px; }
 .cent-pastille { position: relative; display: inline-block; width: 1.5em; height: 1.5em; border-radius: 4px; flex: none; }
 /* petits téléphones en portrait (défi, texte agrandi) : quelques pixels de plus pour les cases */

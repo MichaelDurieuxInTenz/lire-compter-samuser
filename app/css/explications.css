@@ -7,7 +7,7 @@
 .feedback .try-small { font-size: 1.05rem; margin: 0; line-height: 1.2; }
 .explain-card {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px;
-  max-width: 100%; padding: 4px 12px; border-radius: 14px;
+  max-width: 100%; padding: 4px 12px; border-radius: var(--r-m);
   background: var(--card); border: 2px solid var(--accent-dark); color: var(--ink);
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -46,13 +46,13 @@
 .explain-em { color: var(--accent-dark); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .explain-ok { font-weight: 700; }
 .explain-ok.yes { color: var(--good-dark); }
-.explain-ok.no { color: #c43d3d; }
+.explain-ok.no { color: var(--bad-dark); }
 
 /* boîtes de 10 (ou de 5) : point plein, rond creux, point barré, case vide */
 .explain-frames { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .explain-frame {
   display: grid; grid-template-columns: repeat(5, var(--ec, 15px)); gap: 2px; padding: 2px;
-  border: 2px solid var(--ink); border-radius: 5px; background: #fff;
+  border: 2px solid var(--ink); border-radius: var(--r-xs); background: #fff;
 }
 .explain-frame.size-5 { grid-template-rows: var(--ec, 15px); }
 .ec { width: var(--ec, 15px); height: var(--ec, 15px); border-radius: 3px; box-shadow: 0 0 0 1px var(--field-line) inset; position: relative; }
@@ -63,7 +63,7 @@
 
 /* rangées de points (tables, doubles, moitiés) */
 .explain-groups { display: flex; flex-direction: column; gap: 3px; align-items: center; }
-.eg-row { display: flex; gap: 2px; padding: 1px 3px; border: 1.5px solid var(--field-line); border-radius: 8px; }
+.eg-row { display: flex; gap: 2px; padding: 1px 3px; border: 1.5px solid var(--field-line); border-radius: var(--r-s); }
 .explain-groups .ec { --ec: 11px; box-shadow: none; }
 .explain-groups .ec-a::after { inset: 0; }
 
@@ -81,7 +81,7 @@
 }
 /* colonne étroite : deux personnes par ligne */
 .explain-side .explain-grid, .a11y-text-large .explain-grid { grid-template-columns: repeat(2, auto); }
-.eg-cell { white-space: nowrap; padding: 0 4px; border-radius: 6px; }
+.eg-cell { white-space: nowrap; padding: 0 4px; border-radius: var(--r-xs); }
 .eg-cell.em { color: var(--accent-dark); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; box-shadow: 0 0 0 2px var(--accent-dark) inset; }
 
 /* téléphone en paysage : le retour est une bulle en haut ; l'encart reste sur une ou deux lignes */

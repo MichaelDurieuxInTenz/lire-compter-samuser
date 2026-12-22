@@ -17,8 +17,10 @@
     "@eslint/js": "10.0.1",
     "axe-core": "4.14.1",
     "eslint": "10.17.0",
+    "french-verbs-lefff": "3.4.0",
     "globals": "17.15.1",
     "playwright": "1.65.1",
-    "twemoji-colr-font": "15.0.3"
+    "twemoji-colr-font": "15.0.3",
+    "world-countries": "5.1.0"
   }
 }

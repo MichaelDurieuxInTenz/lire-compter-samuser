@@ -13,6 +13,7 @@ import { GAMES } from '../app/js/games/index.js';
 import { PICTURES, READING_WORDS, FIRST_SOUNDS } from '../app/js/data/lecture-data.js';
 import { TEXT_DATA } from '../app/js/games/textes.js';
 import { STORY_DATA } from '../app/js/games/histoires.js';
+import { stylesApp } from './aides-source.js';
 
 /** « pom-me », « cha(t) » : les syllabes séparées par des tirets, les lettres muettes entre parenthèses. */
 const notation = (mot, opts) => decouperMot(mot, opts).map((s) => s.map((m) => (m.muet ? `(${m.text})` : m.text)).join('')).join('-');
@@ -200,9 +201,15 @@ const contrast = (a, b) => {
   return (x + 0.05) / (y + 0.05);
 };
 
+/** Une couleur commune (« color: var(--muted) »), lue dans :root. */
+function resolue(css, selector) {
+  const nom = css.match(new RegExp(`${selector.replace(/\./g, '\\.')} \\{ color: var\\((--[\\w-]+)\\)`))?.[1];
+  return stylesApp().match(new RegExp(`${nom}: (#[0-9a-f]{6})`))?.[1];
+}
+
 test('syllabes colorées : chaque couleur a un contraste d’au moins 4,5:1 sur les fonds des textes', () => {
   const css = readFileSync(new URL('../app/css/aides.css', import.meta.url), 'utf8');
-  const colorOf = (selector) => css.match(new RegExp(`${selector.replace(/\./g, '\\.')} \\{ color: (#[0-9a-f]{6})`))?.[1];
+  const colorOf = (selector) => css.match(new RegExp(`${selector.replace(/\./g, '\\.')} \\{ color: (#[0-9a-f]{6})`))?.[1] || resolue(css, selector);
   const colors = { 'syllabe 1': colorOf('.syl-a'), 'syllabe 2': colorOf('.syl-b'), 'lettre muette': colorOf('.syl .muet') };
   // fonds : carte blanche, crème de l'app, surlignage jaune du karaoké, mauvaise réponse
   for (const [name, color] of Object.entries(colors)) {

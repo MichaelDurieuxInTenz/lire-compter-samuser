@@ -242,7 +242,7 @@ export function buildZone(ctx) {
 
 // ---- Le partage : donner les objets un par un aux enfants (ou les ranger par paquets)
 
-// Objets par ligne dans l'assiette d'un enfant, selon le nombre d'enfants (comme dans style.css).
+// Objets par ligne dans l'assiette d'un enfant, selon le nombre d'enfants (comme dans css/jeux-schemas.css).
 const SHARE_PER_ROW = { 2: 6, 3: 5, 4: 4, 5: 3 };
 
 export function shareZone(ctx) {

@@ -3426,7 +3426,7 @@ const DEVICES = [
   { name: 'iPad Pro 12,9", iPad Air 13" paysage', width: 1366, height: 1024 },
   { name: 'iPad Pro 13" (M4)', width: 1032, height: 1376 },
   { name: 'iPad Pro 13" (M4) paysage', width: 1376, height: 1032 },
-  // grands écrans en paysage (style.css, fin : accueil sur toute la largeur, jeux en deux colonnes)
+  // grands écrans en paysage (css/grand-ecran.css, fin : accueil sur toute la largeur, jeux en deux colonnes)
   { name: 'Écran de voiture (Tesla)', width: 1600, height: 900 },
   { name: 'Ordinateur 1080p', width: 1920, height: 1080 },
   { name: 'Portable', width: 1366, height: 768 },

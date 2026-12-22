@@ -1,0 +1,87 @@
+/* =====================================================================
+   Profils : « Qui joue ? »
+   ===================================================================== */
+.profiles { justify-content: flex-start; }
+.profiles-title { text-align: center; font-size: 2.4rem; margin: 8px 0 18px; }
+.profile-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.profile-card {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 18px 8px 16px; border-radius: var(--r-xl); background: var(--card);
+  box-shadow: 0 7px 0 var(--line), 0 0 0 4px var(--line) inset;
+  transition: transform 0.08s;
+}
+/* appui long (code parent) : pas de menu « copier » ni de sélection du texte sur iPhone */
+.profile-card { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.profiles-tip { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 14px 16px 0; }
+.profile-actions-body { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 420px; margin: 24px auto; padding: 0 16px; }
+.profile-actions-body .big-btn { width: 100%; }
+.profile-card:active { transform: translateY(4px); box-shadow: 0 3px 0 var(--line), 0 0 0 4px var(--line) inset; }
+/* une couleur par enfant, selon sa place, jamais selon fille ou garçon (pas de rose ni de bleu) */
+.profile-card.tint-0 { background: linear-gradient(180deg, var(--good-pale), #fff); box-shadow: 0 7px 0 #b6e0c6, 0 0 0 4px #cbeed9 inset; }
+.profile-card.tint-1 { background: linear-gradient(180deg, var(--sable), #fff); box-shadow: 0 7px 0 #f3cf96, 0 0 0 4px #fbe0b4 inset; }
+.profile-card.tint-2 { background: linear-gradient(180deg, #dcf3f3, #fff); box-shadow: 0 7px 0 #a6dbdb, 0 0 0 4px #c3e9e9 inset; }
+.profile-card.tint-3 { background: linear-gradient(180deg, #f4f5d6, #fff); box-shadow: 0 7px 0 #d9dc97, 0 0 0 4px #e9ebbb inset; }
+.profile-card.tint-4 { background: linear-gradient(180deg, var(--lecture-soft), #fff); box-shadow: 0 7px 0 #cdc4ef, 0 0 0 4px #dfd9f7 inset; }
+.profile-card.tint-5 { background: linear-gradient(180deg, #f2ebe1, #fff); box-shadow: 0 7px 0 #d8c8b1, 0 0 0 4px var(--line) inset; }
+.profile-list.n1 { grid-template-columns: minmax(0, 260px); justify-content: center; }
+.profile-list.n3 .avatar-xl, .profile-list.n4 .avatar-xl, .profile-list.n5 .avatar-xl, .profile-list.n6 .avatar-xl { width: min(110px, 28vw); height: min(110px, 28vw); }
+.profile-name { overflow-wrap: anywhere; text-align: center; }
+.avatar-xl { width: min(150px, 36vw); height: min(150px, 36vw); box-shadow: 0 6px 16px rgba(43, 45, 66, 0.12); }
+.avatar-xs { width: 32px; height: 32px; }
+.profile-name { font-size: 1.6rem; font-weight: 700; margin-top: 4px; }
+.profile-grade { background: var(--ink); color: #fff; border-radius: 999px; padding: 3px 12px; font-size: 0.95rem; font-weight: 700; }
+.profile-stars { font-weight: 700; color: var(--muted); }
+.profile-chip {
+  display: flex; align-items: center; gap: 8px; justify-self: start;
+  min-width: 0; max-width: 100%;
+  background: var(--card); border-radius: 999px; padding: 4px 14px 4px 4px;
+  font-weight: 700; box-shadow: 0 3px 0 var(--line);
+}
+/* un prénom très long (30 lettres) se termine par « … » ici : il est écrit en entier juste en dessous */
+.profile-chip > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home .top-bar, .pause .top-bar { grid-template-columns: minmax(0, auto) 1fr auto; }
+
+/* sections dans la liste des jeux */
+.section-title { grid-column: 1 / -1; margin: 10px 0 -4px; font-size: 1.05rem; color: var(--accent-dark); letter-spacing: 0.02em; }
+.level-text { font-size: 0.9rem; font-weight: 700; color: var(--accent-dark); background: var(--accent-soft); padding: 2px 10px; border-radius: 999px; }
+
+/* =====================================================================
+   Carte des paliers de calcul
+   ===================================================================== */
+.palier-head { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 10px 0 8px; text-align: center; font-weight: 700; font-size: 0.85rem; }
+.palier-head span { padding: 6px 4px; border-radius: var(--r-m); background: var(--card); box-shadow: 0 2px 0 var(--line); }
+.palier-head .op-plus { color: #b94c05; }
+.palier-head .op-moins { color: #0f7896; }
+.palier-head .op-mix { color: #7a3fc4; }
+.palier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; padding-bottom: 16px; }
+.palier-tile {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 92px; border-radius: var(--radius); color: #fff; padding: 10px 4px 8px;
+  transition: transform 0.08s;
+}
+.palier-tile:active { transform: translateY(4px) scale(0.98); }
+.palier-tile.op-plus { background: linear-gradient(160deg, #e8650c, #cf4f08); box-shadow: 0 6px 0 #9e3f04; }
+.palier-tile.op-moins { background: linear-gradient(160deg, #1592a8, #0f7896); box-shadow: 0 6px 0 #0a5a70; }
+.palier-tile.op-mix { background: linear-gradient(160deg, #8a4fd6, #c2408a); box-shadow: 0 6px 0 #67309f; }
+.palier-tile::before {
+  content: ''; position: absolute; left: 12%; right: 12%; top: 5px; height: 22%;
+  border-radius: var(--r-m); background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.palier-label { display: flex; align-items: baseline; gap: 2px; font-size: 1.5rem; font-weight: 700; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.12); }
+.palier-label b { font-size: 2rem; }
+.palier-stars { display: inline-flex; gap: 1px; font-size: 0.95rem; line-height: 1; }
+.pstar { color: rgba(255, 255, 255, 0.45); }
+.pstar.on { color: var(--hint); text-shadow: 0 0 6px rgba(255, 210, 63, 0.8), 0 1px 0 rgba(0, 0, 0, 0.2); }
+.palier-tile.done { box-shadow: 0 6px 0 #c99a00, 0 0 0 4px var(--hint) inset; }
+.palier-trophy { position: absolute; top: -10px; right: -6px; font-size: 1.6rem; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2)); }
+.palier-tile.recommended { animation: glow 1.4s ease-in-out infinite; z-index: 1; }
+.palier-flag {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: #fff; font-size: 0.75rem; font-weight: 700;
+  padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+}
+.palier-result { font-size: 1.15rem; font-weight: 700; margin: 4px 0 0; }
+.palier-result .pstar { color: var(--line); font-size: 1.4rem; }
+.palier-result .pstar.on { color: #ffb800; text-shadow: none; }
+

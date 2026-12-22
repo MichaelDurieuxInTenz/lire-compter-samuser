@@ -2,7 +2,7 @@
 // du système ; certains navigateurs n'en ont qu'en noir et blanc (celui des voitures Tesla, Chromium
 // sous Linux sans police d'emoji en couleur). On le vérifie en dessinant une pomme : si elle n'a
 // aucune couleur, on charge Twemoji (fonts/twemoji.woff2, réduite aux emoji de l'app par
-// scripts/emoji/police.mjs), qui ne sert alors qu'aux emoji (classe emoji-secours, voir style.css).
+// scripts/emoji/police.mjs), qui ne sert alors qu'aux emoji (classe emoji-secours, voir css/socle.css).
 
 const FAMILLE = 'Emoji couleur';
 // les plages des emoji seulement : lettres, chiffres et ponctuation restent dans la police de l'app

@@ -1,0 +1,94 @@
+/* =====================================================================
+   Accueil en rubriques : le défi en haut, les rubriques en tuiles,
+   l'album et le personnage en bas
+   ===================================================================== */
+.domain-theme-histoires { --accent: #c026d3; --accent-dark: #9d1aab; --accent-soft: #fbe8fd; }
+.domain-theme-jeux { --accent: #0c8479; --accent-dark: #0a7068; --accent-soft: #dcf5f2; }
+.domain-theme-temps { --accent: #a16207; --accent-dark: #7c4a05; --accent-soft: var(--sable); }
+.domain-theme-monde { --accent: #4d7c0f; --accent-dark: #3a5e0b; --accent-soft: #ecf6dc; }
+.domain-histoires { background: #c026d3; box-shadow: 0 6px 0 #9d1aab; }
+.domain-jeux { background: #0c8479; box-shadow: 0 6px 0 #0a7068; }
+.domain-temps { background: #a16207; box-shadow: 0 6px 0 #7c4a05; }
+.domain-monde { background: #4d7c0f; box-shadow: 0 6px 0 #3a5e0b; }
+.domain-theme-sciences { --accent: #7e22ce; --accent-dark: #5b1690; --accent-soft: var(--lecture-soft); }
+.domain-sciences { background: #7e22ce; box-shadow: 0 6px 0 #5b1690; }
+.domain-dress { background: var(--anglais-soft); color: var(--ink); box-shadow: 0 6px 0 #c9d8f5; font-size: 1.3rem; min-height: 64px; }
+.home-menu { display: flex; flex-direction: column; gap: 12px; }
+.home-top { display: flex; gap: 10px; }
+.home-top > * { flex: 1 1 0; min-width: 0; }
+.home-top .domain-btn { min-height: 64px; font-size: 1.35rem; padding: 8px 14px; }
+.home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.home-grid .domain-tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.domain-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 92px; padding: 8px 6px; border-radius: var(--radius); color: #fff; text-align: center;
+  font-weight: 700; font-size: 1.2rem; line-height: 1.15;
+}
+.domain-tile:active { transform: translateY(4px); }
+.domain-tile .domain-icon { font-size: 2.2rem; }
+.home-bottom { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.home-bottom .domain-btn { min-height: 64px; font-size: 1.15rem; padding: 8px 10px; gap: 8px; }
+.home-bottom .domain-icon { font-size: 1.6rem; }
+.home-bottom .pill { padding: 2px 8px; font-size: 0.9rem; }
+/* 1.24.1 : les rubriques en cartes claires (texte foncé sur blanc), le dessin de la rubrique en
+   blanc dans une pastille de sa couleur ; la pastille suit la taille du dessin (em), quelle que soit
+   la mise en page (dessin au-dessus du nom, ou à côté) */
+.home-grid .domain-tile {
+  background: var(--card); color: var(--ink); box-shadow: 0 4px 0 var(--line); border: 2px solid var(--line); gap: 6px;
+}
+.home-grid .domain-tile:active { box-shadow: 0 1px 0 var(--line); }
+.home-grid .domain-tile .domain-icon {
+  flex: none; display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 0.5em;
+  background: var(--chip, var(--ink)); color: #fff;
+}
+.home-grid .domain-tile .domain-icon svg { width: 0.9em; height: 0.9em; }
+.domain-tile.domain-francais { --chip: var(--lecture-dark); }
+.domain-tile.domain-histoires { --chip: #9d1aab; }
+.domain-tile.domain-maths { --chip: var(--maths-dark); }
+.domain-tile.domain-jeux { --chip: #0a7068; }
+.domain-tile.domain-temps { --chip: #7c4a05; }
+.domain-tile.domain-monde { --chip: #3a5e0b; }
+.domain-tile.domain-sciences { --chip: #5b1690; }
+.domain-tile.domain-anglais { --chip: var(--anglais-dark); }
+.domain-tile.domain-outils { --chip: #334155; }
+/* dessin au-dessus du nom : les dessins d'une ligne alignés, que le nom tienne sur une ligne ou deux */
+.home-grid .domain-tile:not(:is(.home.has-featured *)) { justify-content: flex-start; }
+/* le personnage : carte claire, comme les rubriques ; l'album et le personnage écrits en entier
+   (sur deux lignes s'il le faut), plutôt que coupés (« Mon … ») */
+.home-bottom .domain-dress { background: var(--card); box-shadow: 0 4px 0 var(--line); border: 2px solid var(--line); }
+.home .home-bottom .domain-btn { gap: 6px; }
+.home .home-bottom .domain-btn span:nth-child(2) { white-space: normal; overflow: visible; overflow-wrap: normal; line-height: 1.1; }
+.home .home-bottom .domain-icon { font-size: 1.4rem; }
+@media (max-height: 760px) {
+  .domain-tile { min-height: 74px; font-size: 1.1rem; }
+  .domain-tile .domain-icon { font-size: 1.8rem; }
+  .home-menu { gap: 10px; }
+  .home-grid { gap: 10px; }
+  .home-hero { margin-bottom: 6px; }
+  .home-title { font-size: 1.7rem; }
+  .season-decor { font-size: 1.1rem; }
+}
+/* écran en paysage (tablette, ordinateur) : les rubriques sur 4 colonnes, tout tient sans défiler */
+@media (orientation: landscape) and (min-aspect-ratio: 5/4) {
+  .home-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-grid .domain-tile:last-child:nth-child(odd) { grid-column: auto; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .home-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-grid .domain-tile:last-child:nth-child(odd) { grid-column: auto; }
+  .domain-tile { min-height: 60px; flex-direction: row; gap: 8px; font-size: 1rem; }
+  .domain-tile .domain-icon { font-size: 1.5rem; }
+  .season-decor { display: none; }
+  .home-title { font-size: 1.5rem; }
+  .home-top .domain-btn, .home-bottom .domain-btn { min-height: 48px; }
+}
+
+/* relier des couleurs : la paire prend la couleur reliée, texte foncé sur les couleurs claires */
+.match-item.matched.light-pair { color: var(--ink); box-shadow: 0 5px 0 rgba(0, 0, 0, 0.12), inset 0 0 0 3px rgba(0, 0, 0, 0.12); }
+.match-item.matched .swatch { box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.9), 0 0 0 2px rgba(0, 0, 0, 0.15); }
+.home-bottom .domain-btn { font-size: 1rem; }
+.home-bottom .domain-btn span:nth-child(2) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+@media (max-height: 760px) {
+  .home-hero:has(.goal-bar) .season-decor { display: none; }
+}
+

@@ -9,3 +9,10 @@ export function sourceApp() {
   return readdirSync(JS, { recursive: true }).filter((f) => f.endsWith('.js')).sort()
     .map((f) => readFileSync(new URL(f, JS), 'utf8')).join('\n');
 }
+
+/** Tous les styles de l'app, dans l'ordre de index.html. */
+export function stylesApp() {
+  const html = readFileSync(new URL('../app/index.html', import.meta.url), 'utf8');
+  return [...html.matchAll(/rel="stylesheet" href="(css\/[^"]+)"/g)]
+    .map(([, f]) => readFileSync(new URL(`../app/${f}`, import.meta.url), 'utf8')).join('');
+}

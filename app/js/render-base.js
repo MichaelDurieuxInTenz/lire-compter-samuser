@@ -3,7 +3,15 @@
 
 import { ACCESSORIES, avatarSvg } from './characters.js';
 
-/** h('div', {class: 'x', onclick}, enfant1, enfant2…) */
+// Un aria-label n'est lu que sur un élément qui a un rôle (norme ARIA) : ces balises n'en ont pas.
+const SANS_ROLE = new Set(['div', 'span', 'p', 'b', 'i', 'strong', 'em']);
+const A_LIRE = 'button, a, input, select, textarea, [role], [aria-label], [tabindex], img[alt]';
+
+/**
+ * h('div', {class: 'x', onclick}, enfant1, enfant2…)
+ * Un bouton n'envoie un formulaire que s'il est marqué type: 'submit'. Un élément sans rôle qui porte un
+ * aria-label en reçoit un : une image (un dessin, « ⭐ 12 ») ou, s'il contient de quoi lire ou toucher, un groupe.
+ */
 export function h(tag, attrs = {}, ...children) {
   const el = document.createElement(tag);
   for (const [key, value] of Object.entries(attrs || {})) {
@@ -23,6 +31,10 @@ export function h(tag, attrs = {}, ...children) {
   for (const child of children.flat()) {
     if (child === null || child === undefined || child === false) continue;
     el.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  if (tag === 'button' && !el.hasAttribute('type')) el.type = 'button';
+  if (SANS_ROLE.has(tag) && el.hasAttribute('aria-label') && !el.hasAttribute('role')) {
+    el.setAttribute('role', el.childNodes.length && !el.querySelector(A_LIRE) ? 'img' : 'group');
   }
   return el;
 }
