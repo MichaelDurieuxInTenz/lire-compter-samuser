@@ -5,6 +5,7 @@
 import { app } from '../commun.js';
 import { versionDepassee } from '../ecran.js';
 import { chargerJeux, estCharge, GAMES } from '../jeux.js';
+import { laisserPasserLaMiseAJour } from '../mise-a-jour.js';
 import { h } from '../render-base.js';
 
 const MODULES = {
@@ -73,8 +74,18 @@ export function avecTousLesJeux(suite) {
   else attendre(() => chargerJeux(), suite);
 }
 
-/** D'avance, une fois l'écran affiché et l'appareil tranquille : de quoi commencer une partie sans attendre. */
-export function preparerPartie() {
-  const tranquille = globalThis.requestIdleCallback || ((faire) => setTimeout(faire, 800));
-  tranquille(() => charger('partie').catch(() => {}));
+/**
+ * D'avance, une fois l'écran affiché : de quoi jouer, puis tous les jeux et tous les écrans, l'un après l'autre
+ * quand l'appareil est tranquille. Plus rien n'est ensuite à charger pendant qu'on joue.
+ */
+export async function toutPreparer() {
+  const tranquille = () => new Promise((suite) => { (globalThis.requestIdleCallback || ((faire) => setTimeout(faire, 200)))(suite, { timeout: 3000 }); });
+  const fichiers = [...new Map(GAMES.map((jeu) => [jeu.fichier, jeu.id])).values()]; // un jeu par fichier
+  const etapes = [() => charger('partie'), ...fichiers.map((id) => () => chargerJeux([id])), ...Object.keys(MODULES).map((nom) => () => charger(nom))];
+  for (const etape of etapes) {
+    if (charges.partie) await laisserPasserLaMiseAJour();
+    await tranquille();
+    if (versionDepassee()) return; // une nouvelle version a pris la suite : la page va se recharger
+    await etape().catch(() => {}); // réseau coupé : ce sera chargé au moment voulu
+  }
 }

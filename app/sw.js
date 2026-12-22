@@ -4,7 +4,7 @@
 // VERSION et FICHIERS (chaque fichier de l'app et son empreinte) sont écrits par « npm run preparer » : dès
 // qu'un fichier change, ce fichier-ci change aussi, et les navigateurs voient qu'il y a une mise à jour.
 
-const VERSION = '50638854590c';
+const VERSION = 'e20bc15fceb8';
 const CACHE = `lire-et-compter-${VERSION}`;
 // Sons de la voix naturelle (voix/fr/…, voix/en/…) : leurs noms changent avec leur contenu, on les
 // garde donc d'une version à l'autre (seuls ceux qui ne sont plus dans voix/manifest.json sont retirés).
@@ -28,6 +28,7 @@ const FICHIERS = {
   'css/explications.css': '57e8292b1949',
   'css/fiches.css': '57d991838521',
   'css/fluence.css': '64e8cbe22d25',
+  'css/geste-retour.css': '090a913f4c11',
   'css/grand-ecran.css': '8922d314b7a7',
   'css/jeux-dessin.css': '293dbcd632cd',
   'css/jeux-monde.css': '1ecdf0403dce',
@@ -53,7 +54,7 @@ const FICHIERS = {
   'icons/apple-touch-icon.png': 'c30c6f1a4f65',
   'icons/icon-192.png': '4a399a42aa38',
   'icons/icon-512.png': '927cfa11ee2b',
-  'index.html': '16d9db09fe44',
+  'index.html': '88ab83c8e040',
   'js/a11y-jeux.js': 'adb79530ee83',
   'js/a11y.js': '213733f98352',
   'js/audio-histoires.js': 'c61bdc912915',
@@ -64,7 +65,7 @@ const FICHIERS = {
   'js/characters.js': '440039dba2be',
   'js/code-parental.js': '0b5db95cb31e',
   'js/commun.js': 'aef15320005a',
-  'js/config.js': 'a04c49b11d37',
+  'js/config.js': '43daecd785de',
   'js/couleurs.js': '9459fec7535f',
   'js/dashboard.js': 'b95af180abb5',
   'js/data/anglais-data.js': 'fd0d376b75cf',
@@ -72,7 +73,7 @@ const FICHIERS = {
   'js/data/ecriture-data.js': 'aca9167531ba',
   'js/data/lecture-data.js': 'a888d85c7033',
   'js/demo.js': '5d08e7d8597f',
-  'js/ecran.js': 'c9508008d336',
+  'js/ecran.js': '2e749624d0dd',
   'js/ecrans/accueil.js': '7bfd087e5e07',
   'js/ecrans/bienvenue.js': '9babb0b5de70',
   'js/ecrans/duo.js': '4d0850c8884d',
@@ -135,12 +136,14 @@ const FICHIERS = {
   'js/games/textes.js': '379ae0879bfd',
   'js/games/vivre.js': 'd372d302a4ca',
   'js/games/vocabulaire.js': '6d4ec904f1e2',
+  'js/geste-retour.js': '2144a38553ff',
   'js/graphemes.js': '47c7baf275b5',
   'js/icones.js': 'c2c2a37a047d',
   'js/installation.js': '07d412ad4b1d',
   'js/jeux.js': '8b3c8cf83a50',
-  'js/main.js': 'd0e7c96a33dd',
-  'js/navigation.js': 'b9a2827a1306',
+  'js/main.js': 'ec3b2dcaaa22',
+  'js/mise-a-jour.js': '8988bb76293f',
+  'js/navigation.js': 'a59321768cfa',
   'js/outils-ecran.js': '80ca9ffa17e2',
   'js/outils-rubrique.js': '090cd2baf405',
   'js/outils.js': 'ec3249ce64f7',
@@ -152,7 +155,7 @@ const FICHIERS = {
   'js/parents/champs.js': 'b5405d7451f8',
   'js/parents/enfant.js': '9ce95fcf036c',
   'js/parents/espace.js': '4fe750486f2e',
-  'js/parents/reglages.js': '01d48222fc97',
+  'js/parents/reglages.js': '60f851d64e9e',
   'js/parents/sauvegarde.js': '57aa45713f50',
   'js/parents/verif.js': 'fc3863265cef',
   'js/parents/vie-privee.js': '07d0b3d5860f',
@@ -160,7 +163,7 @@ const FICHIERS = {
   'js/partie/chrono.js': '57c577d109c2',
   'js/partie/fin.js': 'b9d27f9438f0',
   'js/partie/histoire.js': '338592541934',
-  'js/partie/lancer.js': '5e917db1fe36',
+  'js/partie/lancer.js': '54d8bf36bf3a',
   'js/partie/partie.js': 'b508ec46b854',
   'js/partie/reponses.js': 'b8e18d9129a4',
   'js/photo.js': 'd65fcfcff3ef',
@@ -186,7 +189,7 @@ const FICHIERS = {
   'js/themes.js': '6d20d8d460f9',
   'js/verif-affichage.js': '495661b09e7c',
   'js/voix-cles.js': '8908de3438c5',
-  'js/voix-telechargement.js': '2710c50194c5',
+  'js/voix-telechargement.js': '8a19f2852e10',
   'js/zones/cartes.js': '839318c3f177',
   'js/zones/choix.js': 'f0802cb98bae',
   'js/zones/fluence.js': '51309324b741',

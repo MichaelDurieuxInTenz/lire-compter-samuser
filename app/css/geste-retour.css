@@ -1,0 +1,8 @@
+/* Glisser depuis le bord gauche (js/geste-retour.js) : une flèche suit le doigt, pleine quand on peut le lever */
+.geste-retour {
+  position: fixed; z-index: 60; left: 0; top: 50%; width: 48px; height: 48px; margin-top: -24px; border-radius: 50%;
+  display: grid; place-content: center; padding-bottom: 6px; background: var(--card); color: var(--ink);
+  box-shadow: 0 2px 10px rgba(43, 45, 66, 0.35); font-size: 36px; font-weight: 700; line-height: 1; pointer-events: none;
+  opacity: calc(0.3 + var(--avance, 0) * 0.7); transform: translateX(calc(var(--avance, 0) * 64px - 48px));
+}
+.geste-retour.pret { background: #5b3fd6; color: #fff; }

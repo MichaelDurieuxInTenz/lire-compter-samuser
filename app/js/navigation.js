@@ -44,6 +44,11 @@ export function creerNavigation({ histoire, retour, fermer = () => false }) {
       accorder();
     },
 
+    /** Le geste « précédent » fait par l'app (geste-retour.js) : ferme la fenêtre ouverte, sinon touche le bouton. */
+    geste() {
+      if (!fermer()) retour();
+    },
+
     /** L'historique a bougé (popstate) : à notre demande, ou parce que l'utilisateur est revenu en arrière. */
     historiqueBouge() {
       if (enRoute) enRoute = false;
