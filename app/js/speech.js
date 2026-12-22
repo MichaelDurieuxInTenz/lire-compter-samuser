@@ -173,10 +173,35 @@ function stopClip() {
   cancelClip = null;
 }
 
-async function fetchBlob(file) {
-  const response = await fetch(VOICE_BASE + file);
+/** Où est un son : son paquet, et sa place dedans (octets). */
+function placeDansPaquet(file) {
+  for (const { nom, sons } of natural.packs) {
+    let debut = 0;
+    for (const [son, taille] of sons) {
+      if (son === file) return { nom, debut, fin: debut + taille };
+      debut += taille;
+    }
+  }
+  return null;
+}
+
+/**
+ * Le son d'un fichier. D'habitude, le service worker le donne (du cache, ou de son paquet). À la toute première
+ * visite, il n'est pas encore prêt, et le site n'a que les paquets : le son est alors pris ici dans le sien.
+ */
+export async function fetchBlob(file) {
+  const place = globalThis.navigator?.serviceWorker?.controller ? null : placeDansPaquet(file);
+  if (!place) {
+    const response = await fetch(VOICE_BASE + file);
+    if (!response.ok) throw new Error(`son absent : ${file}`);
+    return response.blob();
+  }
+  const { nom, debut, fin } = place;
+  const response = await fetch(VOICE_BASE + nom, { headers: { Range: `bytes=${debut}-${fin - 1}` } });
   if (!response.ok) throw new Error(`son absent : ${file}`);
-  return response.blob();
+  const blob = await response.blob();
+  // un serveur qui ne sait pas envoyer un morceau envoie le paquet entier
+  return response.status === 206 ? blob : blob.slice(debut, fin, 'audio/mpeg');
 }
 
 function pauseBlob(pause) {

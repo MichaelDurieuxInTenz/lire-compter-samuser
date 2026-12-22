@@ -4,7 +4,7 @@
 
 export const APP = {
   name: 'Lire, compter et s’amuser\u00a0!',
-  version: '1.26.0',
+  version: '1.26.1',
   author: 'Michaël Durieux',
   viePrivee: '22\u00a0décembre\u00a02026', // date de la page « Vie privée » (parents/vie-privee.js)
   contact: 'Michael.Durieux@gmail.com', // remarques, bugs, idées d'évolution
@@ -12,6 +12,13 @@ export const APP = {
 
 /** Journal des modifications, de la plus récente à la plus ancienne. */
 export const CHANGELOG = [
+  {
+    version: '1.26.1',
+    date: '2026-12-22',
+    changes: [
+      'Toute première visite : Estelle parle dès la première consigne, sans attendre la fin de l’installation.',
+    ],
+  },
   {
     version: '1.26.0',
     date: '2026-12-22',
