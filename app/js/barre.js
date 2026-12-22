@@ -3,7 +3,7 @@
 import { stopStoryAudio } from './audio-histoires.js';
 import { app, SVG_NS } from './commun.js';
 import { APP, CHANGELOG } from './config.js';
-import { musicForScreen } from './ecran.js';
+import { musicForScreen, navigation } from './ecran.js';
 import { applySettings, child, me, save, say, store } from './etat.js';
 import { h } from './render.js';
 
@@ -92,18 +92,27 @@ export function barIcon(kind) {
   return el;
 }
 
+/** La flèche (retour) ou la croix (quitter). Le Retour du navigateur fait la même chose (data-retour, navigation.js). */
+function backButton(onBack, label) {
+  return h('button', { type: 'button', class: 'icon-btn', onclick: () => navigation.reculer(onBack), 'data-retour': '', 'aria-label': label },
+    barIcon(label === 'Quitter' ? 'close' : 'back'));
+}
+
 export function topBar({ onBack, backLabel = 'Retour', title, right }) {
   const text = title && !(title instanceof Node);
   // un titre écrit passe sous la barre sur un téléphone en portrait (voir .top-bar.has-title)
   return h('header', { class: text ? 'top-bar has-title' : 'top-bar' },
-    onBack ? h('button', { class: 'icon-btn', onclick: onBack, 'aria-label': backLabel }, barIcon(backLabel === 'Quitter' ? 'close' : 'back')) : h('span'),
+    onBack ? backButton(onBack, backLabel) : h('span'),
     text ? h('h1', { class: 'top-title' }, title) : title || h('span'),
     barActions(right));
 }
 
-/** Le son et la voix dans le coin en haut à droite, sur les écrans sans barre (résultats, bienvenue). */
-export function cornerActions() {
-  return h('div', { class: 'bar-actions corner' }, ...soundToggles());
+/** Les mêmes boutons dans les coins du haut, sur les écrans sans barre (résultats, bienvenue) : retour, son et voix. */
+export function cornerActions(onBack) {
+  return [
+    onBack ? h('div', { class: 'corner corner-back' }, backButton(onBack, 'Retour')) : null,
+    h('div', { class: 'bar-actions corner' }, ...soundToggles()),
+  ];
 }
 
 /** Le journal des modifications, replié (Réglages, et en bas de « Qui joue ? »). */

@@ -2,16 +2,48 @@
 
 import { a11y, applyA11y } from './a11y.js';
 import { stopStoryAudio } from './audio-histoires.js';
-import { app } from './commun.js';
+import { app, isStandalone } from './commun.js';
 import { APP } from './config.js';
 import { stopDemo } from './demo.js';
 import { child, rng, store } from './etat.js';
+import { ceNavigateur } from './installation.js';
+import { creerNavigation } from './navigation.js';
 import { pick, randInt } from './random.js';
 import { h } from './render.js';
 import { setSoundsSoft, startMusic, stopMusic } from './sounds.js';
 import { clearCaption } from './sous-titres.js';
 import { stopSpeaking } from './speech.js';
 import { seasonOf } from './themes.js';
+
+/** L'historique du navigateur suit les écrans : son bouton Retour touche la flèche de l'écran. */
+export const navigation = creerNavigation({
+  histoire: historique(),
+  retour: () => app.querySelector('[data-retour]')?.click(),
+  fermer: () => {
+    const ouverte = document.querySelector('dialog[open]');
+    ouverte?.close();
+    return Boolean(ouverte);
+  },
+});
+window.addEventListener('popstate', () => navigation.historiqueBouge());
+
+/**
+ * L'app installée sur iPhone ou iPad n'a pas de bouton Retour, mais glisser depuis le bord de l'écran y
+ * reviendrait en arrière dès que l'historique a deux étapes : un enfant qui trace ou qui glisse quitterait
+ * son jeu sans le vouloir. L'historique du navigateur n'y est donc pas touché.
+ */
+function historique() {
+  if (!isStandalone() || ceNavigateur().os !== 'ios') return window.history;
+  return { state: null, go() {}, pushState(state) { this.state = state; } };
+}
+
+/** L'écran affiché, pour savoir si l'on en change ; « Qui joue ? » est la première étape, l'accueil la deuxième. */
+function suivreNavigation() {
+  const main = app.querySelector('main');
+  const niveau = !app.querySelector('[data-retour]') ? 0 : main.classList.contains('home') ? 1 : undefined;
+  const { title = '', page = '', game = '' } = main.dataset;
+  navigation.affiche([main.classList[1], title, page, game].join(' '), niveau);
+}
 
 let leaveScreen = null; // ce qu'il faut arrêter en quittant l'écran affiché (le micro…)
 
@@ -51,6 +83,7 @@ export function show(...children) {
   document.body.dataset.season = seasonsShown() ? currentSeason().id : '';
   app.replaceChildren(...children.filter(Boolean));
   screenAccess();
+  suivreNavigation();
   window.scrollTo(0, 0);
   musicForScreen();
   if (reloadPending && safeToReload()) location.reload();

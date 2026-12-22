@@ -57,7 +57,7 @@ export function childForm({ initial = {}, submitLabel, onSubmit }) {
 export function welcomeScreen(adding = !store.order.length) {
   const added = store.order.map((id) => h('span', { class: 'child-chip', 'data-child': id }, avatar(id, 'avatar-xs'), store.profiles[id].name));
   show(h('main', { class: 'screen welcome' },
-    cornerActions(),
+    cornerActions(added.length ? profileScreen : null),
     h('div', { class: 'welcome-hero' },
       h('div', { class: 'welcome-avatars', 'aria-hidden': 'true' },
         avatar('apercu-fille', 'avatar-md', { look: 'fille' }), avatar('apercu-garcon', 'avatar-md', { look: 'garcon' })),

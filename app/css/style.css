@@ -164,7 +164,9 @@ input { -webkit-user-select: text; user-select: text; }
 }
 /* écrans sans barre (résultats, bienvenue) : dans le coin en haut à droite */
 .screen.welcome { position: relative; } /* .results l'est déjà */
-.bar-actions.corner { position: absolute; z-index: 5; top: calc(var(--safe-top) + 8px); right: 16px; }
+.corner { position: absolute; z-index: 5; top: calc(var(--safe-top) + 8px); }
+.bar-actions.corner { right: 16px; }
+.corner-back { left: 16px; }
 /* en bas de « Qui joue ? » : le son, la voix, puis la version et le contact en petit */
 .app-footer {
   margin-top: auto; padding-top: 20px;

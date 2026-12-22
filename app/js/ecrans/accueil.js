@@ -3,7 +3,7 @@
 import { gameListenOnly } from '../a11y-jeux.js';
 import { barActions, starCounter, topBar } from '../barre.js';
 import { frenchSpacing } from '../commun.js';
-import { quandOnQuitte, seasonDecor, show } from '../ecran.js';
+import { navigation, quandOnQuitte, seasonDecor, show } from '../ecran.js';
 import { access, child, childProgram, me, save, say, store } from '../etat.js';
 import { findGame } from '../games/index.js';
 import { rubriqueIcon } from '../icones.js';
@@ -30,7 +30,7 @@ function profileChip() {
   const c = me();
   const portrait = avatar(c.id, 'avatar-xs');
   portrait.setAttribute('aria-hidden', 'true');
-  return h('button', { class: 'profile-chip', onclick: profileScreen },
+  return h('button', { class: 'profile-chip', onclick: () => navigation.reculer(profileScreen), 'data-retour': '' },
     portrait, h('span', {}, c.name), h('span', { class: 'visually-hidden' }, ' : changer de joueur'));
 }
 

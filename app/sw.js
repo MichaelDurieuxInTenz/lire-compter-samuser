@@ -120,6 +120,7 @@ const PRECACHE = [
   './js/icones.js',
   './js/installation.js',
   './js/main.js',
+  './js/navigation.js',
   './js/outils-ecran.js',
   './js/outils.js',
   './js/outils/comptage.js',

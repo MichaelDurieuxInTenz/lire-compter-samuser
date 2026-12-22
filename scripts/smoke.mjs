@@ -8,6 +8,7 @@
 //         ONLY=ecrans npm run test:e2e          (seulement la mise en page des écrans fixes : accueil, listes, duo, parents)
 //         PLAY=memory,points npm run test:e2e   (seulement une partie de ces jeux, sur iPhone)
 //         PLAY=compter,sauvegarde npm run test:e2e   (… puis la sauvegarde : fichier, effacement, restauration)
+//         PLAY=compter,retour npm run test:e2e   (… puis le bouton Retour du navigateur, écran par écran)
 //         PLAY=compter,verif npm run test:e2e   (… puis « Vérifier l'affichage » de l'espace parents, sur iPhone)
 //         PARTS=scenario | PARTS=layout SHARD=1/4 | PARTS=a11y   (une partie du test, comme dans la CI)
 //         A11Y=1 PARTS=layout npm run test:e2e   (mise en page avec un profil d'accessibilité : texte très grand,
@@ -532,6 +533,47 @@ async function checkBackup(page) {
   console.log('✔ sauvegarde protégée par un mot de passe, « Tout effacer », page « Vie privée » au premier lancement');
   await page.evaluate(async (id) => (await import('./js/recordings.js')).remove(id), storyId);
   console.log(`✔ sauvegarde : ${name} (${before.order.length} enfants, ${file.enregistrements.length} histoire enregistrée), tout restauré au premier lancement ; mauvais fichier refusé`);
+}
+
+/** Le bouton Retour du navigateur : écran par écran, comme la flèche, jusqu'à « Qui joue ? ». */
+async function checkRetour(page) {
+  const back = async (selector, from) => {
+    await page.evaluate(() => history.back());
+    await page.waitForSelector(selector, { timeout: 5000 }).catch(async () => {
+      fail(`Retour depuis ${from} : ${selector} attendu, ${await page.evaluate(() => `${location.href} ${document.querySelector('main')?.className}`)} affiché`);
+    });
+    await page.waitForTimeout(80); // l'historique reprend sa place
+  };
+  await setStore(page, "store.profiles['alice'].grade = 'CP';");
+  await goProfile(page);
+  await page.click('[data-domain="maths"]');
+  await page.click('[data-levels="compter"]');
+  await page.click('.level-row[data-level="4"]');
+  await page.waitForSelector('.play .choices');
+  // la fenêtre du niveau : Retour la ferme, sans quitter le jeu
+  await page.click('.level-badge');
+  await page.waitForSelector('dialog[open]');
+  await back('.play:not(:has(dialog[open]))', 'la fenêtre du niveau');
+  if (await page.$('dialog[open]')) fail('Retour : la fenêtre du niveau reste ouverte');
+  await back('.levels, .domain', 'un jeu');
+  await back('.home, .domain', 'les niveaux');
+  if (!(await page.$('.home'))) await back('.home', 'la rubrique');
+  await back('.profiles', 'l’accueil');
+  // l'espace parents : la rubrique des réglages, la liste, puis la sortie
+  await goProfile(page);
+  await openSettings(page, 'sauvegarde');
+  await back('.settings-list', 'une rubrique des réglages');
+  await back('.home, .profiles', 'l’espace parents');
+  // la flèche de l'app et le bouton Retour se mélangent sans se perdre
+  await goProfile(page);
+  await page.click('[data-domain="maths"]');
+  await page.click('.top-bar [data-retour]');
+  await page.waitForSelector('.home');
+  await page.waitForTimeout(80);
+  await back('.profiles', 'l’accueil, après la flèche');
+  // chaque écran avec une barre a son bouton de retour à la même place
+  if (await page.$('.profiles [data-retour]')) fail('« Qui joue ? » : un bouton de retour, alors que c’est le premier écran');
+  console.log('✔ bouton Retour du navigateur : comme la flèche de l’écran, fenêtre du niveau fermée, jamais hors de l’app');
 }
 
 /** Écran « Vos voix » : Espace parents → Réglages → Son et voix → Vos voix pour les histoires. */
@@ -1677,6 +1719,7 @@ if (PLAY) {
   if (PLAY.includes('histoires')) await checkRecordings(page);
   if (PLAY.includes('sauvegarde')) await checkBackup(page);
   if (PLAY.includes('verif')) await checkVerif(page);
+  if (PLAY.includes('retour')) await checkRetour(page);
   return;
 }
 
@@ -2293,6 +2336,7 @@ await checkRecordings(page);
 
 // sauvegarde de la progression : un fichier, puis tout retrouvé après un effacement complet
 await checkBackup(page);
+await checkRetour(page);
 
 // vérifier l'affichage : chaque niveau des jeux des enfants sur cet écran
 await checkVerif(page);

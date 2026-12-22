@@ -136,7 +136,7 @@ export function finishSession(session) {
     : null;
 
   show(h('main', { class: `screen results domain-theme-${game.domain}` },
-    cornerActions(),
+    cornerActions(session.back),
     confetti(newRecord ? 3 : stars),
     h('div', { class: 'duo duo-results' }, avatar(me().id, 'avatar-md cheer')),
     h('div', { class: 'result-stars', 'aria-label': `${stars} étoiles sur 3` },
