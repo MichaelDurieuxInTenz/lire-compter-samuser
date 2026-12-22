@@ -211,7 +211,7 @@ test('carte du monde : consignes en phrases entières, en bon français, sans pr
     for (const s of spoken) {
       assert.match(s, /[.!?]$/, `phrase sans ponctuation finale : « ${s} » (niveau ${level})`);
       assert.match(s, /^[A-ZÀ-ÖØ-Þ]/, `phrase sans majuscule : « ${s} »`);
-      assert.doesNotMatch(s, /\b(de|à) le\b|\bde les\b|\bvers le ouest|\bau ouest|\bde l'|  |Zoé/, `« ${s} »`);
+      assert.doesNotMatch(s, /\b(de|à) le\b|\bde les\b|\bvers le ouest|\bau ouest|\bde l'| {2}|Zoé/, `« ${s} »`);
     }
     assert.ok(typeof q.instruction === 'string', 'consigne d’un seul tenant');
   }

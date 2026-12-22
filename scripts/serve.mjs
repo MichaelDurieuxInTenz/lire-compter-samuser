@@ -53,20 +53,25 @@ export function headersFor(rules, path) {
 /**
  * Options (test de mise à jour, scripts/smoke.mjs) : `cacheControl`, l'en-tête envoyé (par défaut, le
  * navigateur redemande chaque fichier) ; `replaced`, des fichiers servis à la place de ceux du disque
- * (adresse → contenu), comme une nouvelle version publiée.
+ * (adresse → contenu, ou fonction qui le donne), comme une nouvelle version publiée.
  */
 export function startServer(port = PORT, root = ROOT, { cacheControl = 'no-cache', replaced = null } = {}) {
   const rules = existsSync(join(root, '_headers')) ? parseHeaders(readFileSync(join(root, '_headers'), 'utf8')) : [];
+  const contenu = (valeur) => (typeof valeur === 'function' ? valeur() : valeur);
   const server = createServer(async (req, res) => {
     const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     for (const [name, value] of Object.entries(headersFor(rules, path))) res.setHeader(name, value);
     const file = normalize(join(root, path.endsWith('/') ? `${path}index.html` : path));
+    if (path === '/index.html') { // comme Cloudflare Pages
+      res.writeHead(308, { Location: '/' }).end();
+      return;
+    }
     if (!file.startsWith(root)) {
       res.writeHead(403).end();
       return;
     }
     try {
-      const body = replaced?.has(path) ? Buffer.from(replaced.get(path)) : await readFile(file);
+      const body = replaced?.has(path) ? Buffer.from(await contenu(replaced.get(path))) : await readFile(file);
       const type = TYPES[extname(file)] || 'application/octet-stream';
       // une partie du fichier (« Range: bytes=a-b ») : un son pris dans un paquet de sons, comme sur GitHub Pages
       const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
@@ -84,13 +89,18 @@ export function startServer(port = PORT, root = ROOT, { cacheControl = 'no-cache
       res.writeHead(200, { 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Cache-Control': cacheControl });
       res.end(body);
     } catch {
-      res.writeHead(404).end('Introuvable');
+      // comme Cloudflare Pages : app/404.html, avec un vrai code 404
+      const page = await readFile(join(root, '404.html')).catch(() => 'Introuvable');
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }).end(page);
     }
   });
   return new Promise((resolve) => server.listen(port, () => resolve(server)));
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  await startServer();
+  // les empreintes de sw.js sont recalculées à chaque demande : un fichier modifié se voit en rechargeant la page
+  const { serviceWorker } = await import('./preparer.mjs');
+  const replaced = new Map([['/sw.js', () => serviceWorker(readFileSync(join(ROOT, 'sw.js'), 'utf8'))]]);
+  await startServer(PORT, ROOT, { replaced });
   console.log(`Lire, compter et s’amuser ! : http://localhost:${PORT}`);
 }

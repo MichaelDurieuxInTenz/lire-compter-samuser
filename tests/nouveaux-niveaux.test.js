@@ -9,6 +9,7 @@ import { STORY_DATA } from '../app/js/games/histoires.js';
 import { PROGRAMS } from '../app/js/programs.js';
 import { createRng } from '../app/js/random.js';
 import { CLUSTER_SOUNDS, FINAL_SOUNDS, PICTURES } from '../app/js/data/lecture-data.js';
+import './jeux-charges.js';
 
 const NEW_LEVELS = {
   'syllabes-rythme': [4, 5, 6], rimes: [3, 4, 5], lettres: [5, 6, 7], phrase: [3, 4, 5], homophones: [3, 4, 5],

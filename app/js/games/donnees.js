@@ -7,11 +7,11 @@
 
 import { pick, randInt, sample, shuffle } from '../random.js';
 import { numberChoices } from './helpers.js';
+import { capitale } from '../texte.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /** Espace insécable avant ? ! : ; (typographie française), comme dans la bulle de consigne. */
 const fr = (s) => s.replace(/ ([?!:;])/g, ' $1');
-const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const sum = (list) => list.reduce((a, b) => a + b, 0);
 /** n nombres distincts de lo à hi, de step en step. */
 const distinct = (rng, n, lo, hi, step = 1) => sample(rng, Array.from({ length: Math.floor((hi - lo) / step) + 1 }, (_, i) => lo + i * step), n);
@@ -89,7 +89,7 @@ export function chartMarkup(chart) {
       `<span class="object">${it.emoji}</span>`.repeat(it.value)}</span></div>`).join('')}</div>`;
   }
   if (chart.kind === 'table' || chart.kind === 'table2') {
-    const heads = chart.kind === 'table' ? [chart.unit] : chart.cols.map(cap);
+    const heads = chart.kind === 'table' ? [chart.unit] : chart.cols.map(capitale);
     const rows = chart.items.map((it) => `<tr><th scope="row">${name(it)}</th>${(chart.kind === 'table' ? [it.value] : it.values).map((v) => `<td>${v}</td>`).join('')}</tr>`);
     return `${title}<table class="chart-table${chart.kind === 'table2' ? ' double' : ''}"><thead><tr><th scope="col">${esc(chart.head)}</th>${
       heads.map((hd) => `<th scope="col">${esc(hd)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
@@ -167,7 +167,7 @@ function chartQuestion(level, rng) {
       choices: numbers(shuffle(rng, [answer, ...others])),
       choiceStyle: 'numbers',
       answer,
-      success: { speak: `${cap(chart.items[r].the)} : ${answer} !` },
+      success: { speak: `${capitale(chart.items[r].the)} : ${answer} !` },
     };
   }
   const top = kind === 'picto' ? 8 : max;
@@ -185,7 +185,7 @@ function chartQuestion(level, rng) {
       choices: chart.items.map((it) => ({ value: it.label, label: `${it.emoji} ${it.label}` })),
       choiceStyle: 'answers',
       answer: target.label,
-      success: { speak: `${cap(target.the)} : ${target.value} !` },
+      success: { speak: `${capitale(target.the)} : ${target.value} !` },
     };
   }
   if (kindLevel === 7) {
@@ -224,7 +224,7 @@ function chartQuestion(level, rng) {
     choices: numbers(choices),
     choiceStyle: 'numbers',
     answer,
-    success: { speak: `${cap(target.the)} : ${answer} !` },
+    success: { speak: `${capitale(target.the)} : ${answer} !` },
   };
 }
 
@@ -347,7 +347,7 @@ export function schemaMarkup({ text, model, gap }) {
   return `<p class="story-text schema-text">${esc(fr(text))}</p>${model ? barModelMarkup(model, { gap }) : ''}`;
 }
 
-/** « qu’Eva-Rose », « que Lou » */
+/** « qu’Alice », « que Lou » */
 const queName = (name) => (/^[aeiouyhàâäéèêëîïôöûü]/i.test(name) ? `qu’${name}` : `que ${name}`);
 
 // Le tout et les parties : quatre petites histoires, avec 2 ou 3 parties.
@@ -445,7 +445,7 @@ function makeProblem(type, rng, name, max) {
     const s = randInt(rng, 3, max - 2);
     const d = randInt(rng, 2, Math.min(s - 1, max - s));
     return {
-      facts: `${name} a ${s} ${t.many}. ${cap(f.the)} a ${d} ${t.many} de plus ${queName(name)}.`, question: ask(`a ${f.the}`),
+      facts: `${name} a ${s} ${t.many}. ${capitale(f.the)} a ${d} ${t.many} de plus ${queName(name)}.`, question: ask(`a ${f.the}`),
       model: compare([me(s), friend(s + d)], 1),
       wrong: [compare([me(s), friend(s - d)], 1), parts(s, [d, s - d], 1)],
       speech: `${s} plus ${d}, ça fait ${s + d}.`,
@@ -455,7 +455,7 @@ function makeProblem(type, rng, name, max) {
     const b = randInt(rng, 5, max);
     const d = randInt(rng, 2, b - 3);
     return {
-      facts: `${name} a ${b} ${t.many}. ${cap(f.the)} a ${d} ${t.many} de moins ${queName(name)}.`, question: ask(`a ${f.the}`),
+      facts: `${name} a ${b} ${t.many}. ${capitale(f.the)} a ${d} ${t.many} de moins ${queName(name)}.`, question: ask(`a ${f.the}`),
       model: compare([me(b), friend(b - d)], 1),
       wrong: [compare([me(b), friend(b + d)], 1), parts(b + d, [b, d], 'whole')],
       speech: `${b} moins ${d}, ça fait ${b - d}.`,
@@ -467,7 +467,7 @@ function makeProblem(type, rng, name, max) {
     const more = type === 'moreDiff'; // « de plus » : c'est l'enfant qui en a le plus
     const [mine, theirs] = more ? [big, small] : [small, big];
     return {
-      facts: `${name} a ${mine} ${t.many}. ${cap(f.the)} en a ${theirs}.`, question: ask(`de ${more ? 'plus' : 'moins'} a ${name}`),
+      facts: `${name} a ${mine} ${t.many}. ${capitale(f.the)} en a ${theirs}.`, question: ask(`de ${more ? 'plus' : 'moins'} a ${name}`),
       model: compare([me(mine), friend(theirs)], 'diff'),
       wrong: [compare([me(mine), friend(mine + theirs)], 1), parts(big + small, [mine, theirs], 'whole')],
       speech: `${big} moins ${small}, ça fait ${big - small}.`,
@@ -480,7 +480,7 @@ function makeProblem(type, rng, name, max) {
     const d = randInt(rng, 2, more ? Math.min(a - 1, max - 2 * a) : a - 2);
     const other = more ? a + d : a - d;
     return {
-      facts: `${name} a ${a} ${t.many}. ${cap(f.the)} a ${d} ${t.many} de ${more ? 'plus' : 'moins'} ${queName(name)}.`,
+      facts: `${name} a ${a} ${t.many}. ${capitale(f.the)} a ${d} ${t.many} de ${more ? 'plus' : 'moins'} ${queName(name)}.`,
       question: `Combien ${t.de} ont ${name} et ${f.the} ensemble ?`,
       model: compare([me(a), friend(other)], 'total', [1]),
       wrong: more

@@ -12,7 +12,7 @@
 .syl-a { color: #1d4ed8; }
 .syl-b { color: #b91c1c; }
 /* lettres muettes : en gris et plus fines */
-.syl .muet { color: #5f6372; font-weight: 400; }
+.syl .muet { color: var(--muted); font-weight: 400; }
 /* sur un fond coloré (bonne réponse, paire trouvée) : la couleur du texte du bouton */
 .choice.correct .syl, .choice.correct .muet, .match-item.matched .syl, .match-item.matched .muet { color: inherit; }
 
@@ -53,7 +53,7 @@
   line-height: 1; pointer-events: none;
 }
 .choice.correct::after { content: '✓'; color: #fff; }
-.choice.wrong::after { content: '✗'; color: #c43d3d; }
+.choice.wrong::after { content: '✗'; color: var(--bad-dark); }
 .memory-card { position: relative; }
 .memory-card.found::after {
   content: '✓'; position: absolute; top: 2px; right: 4px; font-size: 0.9rem; font-weight: 700; line-height: 1; color: var(--good-dark);

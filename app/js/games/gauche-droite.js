@@ -9,6 +9,7 @@
 // et les enfants sont ceux de « Se repérer » (vivre.js). `generate` ne renvoie que des données.
 
 import { pick, sample, shuffle } from '../random.js';
+import { capitale } from '../texte.js';
 
 const INK = '#2b2d42';
 const drawing = (d, label) => ({ type: 'drawing', drawing: d, label });
@@ -21,8 +22,6 @@ const sideChoices = (prefix) => GD.map((s) => ({ value: s, label: `${prefix}${s}
 function deName(name) {
   return name.startsWith('le ') ? `du ${name.slice(3)}` : `de ${name}`;
 }
-
-const capitalize = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
 
 const ANIMALS = [
   { emoji: '🐱', name: 'le chat' }, { emoji: '🐶', name: 'le chien' }, { emoji: '🐰', name: 'le lapin' },
@@ -212,7 +211,7 @@ function nextTo(rng) {
   const [i, j] = sample(rng, [0, 1, 2, 3], 2);
   const [a, b] = [row[i], row[j]];
   const side = i < j ? 'gauche' : 'droite';
-  const text = `${capitalize(a.name)} est-il à gauche ou à droite ${deName(b.name)} ?`.replace(/^(La .*) est-il/, '$1 est-elle');
+  const text = `${capitale(a.name)} est-il à gauche ou à droite ${deName(b.name)} ?`.replace(/^(La .*) est-il/, '$1 est-elle');
   return {
     key: `gd:cote:${row.map((x) => x.emoji).join('')}:${i}:${j}`,
     text,

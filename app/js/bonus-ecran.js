@@ -3,13 +3,14 @@
 // avatar, keyButton, rng, starCounter, shuffle, calme (mode calme ou sans chrono : jeux de rapidité plus lents),
 // quitter (ce qu'il faut arrêter en quittant l'écran), back (retour après le jeu bonus).
 
-import { h } from './render.js';
+import { h } from './render-base.js';
 import { pick } from './random.js';
 import { playNote, playSound } from './sounds.js';
 import {
   COLONNES_4, coup4, coupMorpion, gagnant4, gagnantMorpion, grilleVide4, JEUX_BONUS, joue4, LIGNES_4, niveauBonus, NIVEAUX_BONUS,
   paquetPaires, PHRASES_BONUS, prochainTrou, reglages, suiteMusique, taquinBouge, taquinMelange, taquinResolu, TOUCHES_MUSIQUE,
 } from './bonus.js';
+import { compte } from './texte.js';
 
 const JEUX = {
   bulles: bullesJeu, paires: pairesJeu, taupes: taupesJeu, puzzle: puzzleJeu, taquin: taquinJeu,
@@ -90,8 +91,6 @@ function fin(deps, id, niveau, message, { gagne = true, parole } = {}) {
   if (parole) deps.say(parole);
 }
 
-const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
-
 // ---------------------------------------------------------------- Les bulles
 
 function bullesJeu(deps, niveau) {
@@ -135,7 +134,7 @@ function bullesJeu(deps, niveau) {
     if (left > 0) return;
     stop();
     field.replaceChildren();
-    fin(deps, 'bulles', niveau, `🫧 ${pluriel(popped, 'bulle')} éclatée${popped > 1 ? 's' : ''} !`, { parole: `Bravo, tu as éclaté ${popped} bulles !` });
+    fin(deps, 'bulles', niveau, `🫧 ${compte(popped, 'bulle')} éclatée${popped > 1 ? 's' : ''} !`, { parole: `Bravo, tu as éclaté ${popped} bulles !` });
   }, 1000);
   const spawner = setInterval(spawn, r.intervalle * lent);
   ecran(deps, { id: 'bulles', hud: h('div', { class: 'bubble-hud' }, '🫧 ', score, ' · ⏱ ', clock), contenu: field });
@@ -174,7 +173,7 @@ function pairesJeu(deps, niveau) {
           compteur.textContent = `${trouvees} / ${r.paires}`;
           playSound('success');
           if (trouvees === r.paires) {
-            setTimeout(() => fin(deps, 'paires', niveau, `🃏 Toutes les paires en ${pluriel(essais, 'essai')} !`, { parole: PHRASES_BONUS.pairesFin }), 500);
+            setTimeout(() => fin(deps, 'paires', niveau, `🃏 Toutes les paires en ${compte(essais, 'essai')} !`, { parole: PHRASES_BONUS.pairesFin }), 500);
           }
           return;
         }
@@ -258,7 +257,7 @@ function taupesJeu(deps, niveau) {
     if (left > 0) return;
     stop();
     for (const c of cases) c.disabled = true;
-    fin(deps, 'taupes', niveau, `🐹 ${pluriel(points, 'taupe')} attrapée${points > 1 ? 's' : ''} !`, { parole: `Bravo, tu as attrapé ${points} taupes !` });
+    fin(deps, 'taupes', niveau, `🐹 ${compte(points, 'taupe')} attrapée${points > 1 ? 's' : ''} !`, { parole: `Bravo, tu as attrapé ${points} taupes !` });
   }, 1000);
   const sorties = setInterval(sortir, visible);
   ecran(deps, {
@@ -332,7 +331,7 @@ function taquinJeu(deps, niveau) {
           board.querySelector(`[data-tile="${v}"]`)?.focus({ preventScroll: true });
           if (taquinResolu(grille)) {
             board.classList.add('solved');
-            setTimeout(() => fin(deps, 'taquin', niveau, `🔢 Rangé en ${pluriel(coups, 'coup')} !`, { parole: PHRASES_BONUS.taquinFin }), 500);
+            setTimeout(() => fin(deps, 'taquin', niveau, `🔢 Rangé en ${compte(coups, 'coup')} !`, { parole: PHRASES_BONUS.taquinFin }), 500);
           }
         },
       }, String(v))
@@ -395,7 +394,7 @@ function musiqueJeu(deps, niveau) {
       playSound('error');
       if (!vies) {
         plateau.classList.add('done');
-        fin(deps, 'musique', niveau, `🎶 Tu as retenu ${pluriel(longueur - 1, 'note')} !`, { gagne: false, parole: PHRASES_BONUS.perdu });
+        fin(deps, 'musique', niveau, `🎶 Tu as retenu ${compte(longueur - 1, 'note')} !`, { gagne: false, parole: PHRASES_BONUS.perdu });
         return;
       }
       message.textContent = 'Oups ! Écoute encore.';
@@ -409,7 +408,7 @@ function musiqueJeu(deps, niveau) {
     if (pos < longueur) return;
     if (longueur === r.but) {
       plateau.classList.add('done');
-      setTimeout(() => fin(deps, 'musique', niveau, `🎶 ${pluriel(r.but, 'note')} retenues !`, { parole: PHRASES_BONUS.musiqueFin }), 400);
+      setTimeout(() => fin(deps, 'musique', niveau, `🎶 ${compte(r.but, 'note')} retenues !`, { parole: PHRASES_BONUS.musiqueFin }), 400);
       return;
     }
     longueur++;

@@ -4,13 +4,28 @@
 
 export const APP = {
   name: 'Lire, compter et s’amuser\u00a0!',
-  version: '1.25.0',
+  version: '1.26.0',
   author: 'Michaël Durieux',
+  viePrivee: '22\u00a0décembre\u00a02026', // date de la page « Vie privée » (parents/vie-privee.js)
   contact: 'Michael.Durieux@gmail.com', // remarques, bugs, idées d'évolution
 };
 
 /** Journal des modifications, de la plus récente à la plus ancienne. */
 export const CHANGELOG = [
+  {
+    version: '1.26.0',
+    date: '2026-12-22',
+    changes: [
+      'L’app s’ouvre plus vite, surtout sur un réseau lent : elle vient de l’appareil, et chaque jeu se charge quand on y joue.',
+      'Voix d’Estelle : l’app ne télécharge d’avance que la voix utile aux classes de vos enfants (17 à 74 Mo au lieu de 154), et rien sur les données mobiles quand le téléphone le signale. Réglages → Son et voix : « Tout télécharger » avant un voyage.',
+      'Le bouton Retour est à la même place sur chaque écran ; celui du navigateur et le geste d’Android font la même chose.',
+      'Une page « Vie privée » (premier lancement et Réglages) : ce que garde l’app, où, et comment tout effacer.',
+      'La sauvegarde peut être protégée par un mot de passe.',
+      'Les voix en ligne de Google et de Microsoft ne servent plus jamais : aucune phrase ne quitte l’appareil.',
+      'Lecteurs d’écran : les étoiles, les progrès et les dessins sont annoncés correctement partout.',
+      'Texte très grand sur téléphone : un long calcul (« 2 h 30 min = ? min ») reste sur une ligne, et le pavé numérique dans l’écran.',
+    ],
+  },
   {
     version: '1.25.0',
     date: '2026-12-19',

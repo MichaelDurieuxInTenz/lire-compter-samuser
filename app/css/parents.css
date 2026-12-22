@@ -1,0 +1,245 @@
+/* =====================================================================
+   Version 1.3 : premier lancement, espace parents en onglets
+   ===================================================================== */
+.welcome { gap: 14px; padding-bottom: 24px; }
+.welcome-hero { text-align: center; padding-top: 10px; }
+.welcome-avatars { display: flex; justify-content: center; gap: 12px; }
+.welcome-title { margin: 10px 0 4px; font-size: 2.2rem; }
+.welcome-text { margin: 0 auto; max-width: 30ch; color: var(--muted); font-size: 1.05rem; }
+.welcome-actions { display: flex; flex-direction: column; gap: 12px; }
+.welcome-actions .big-btn, .add-child, .share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.child-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.child-chip {
+  display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px;
+  border-radius: 999px; background: var(--bg); font-weight: 700;
+}
+
+.child-form { display: flex; flex-direction: column; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field-label { font-weight: 700; font-size: 0.95rem; color: var(--muted); }
+.text-input {
+  min-height: 52px; border-radius: var(--r-m); border: 2px solid var(--field-line); background: #fff;
+  padding: 0 14px; font: inherit; font-size: 1.3rem; font-weight: 700; color: var(--ink);
+  width: 100%; text-align: left;
+}
+.text-input:focus { border-color: var(--lecture); outline: none; box-shadow: 0 0 0 3px var(--lecture); }
+.look-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.look-option {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px;
+  border-radius: var(--r-l); background: var(--bg); font-weight: 700;
+  box-shadow: 0 0 0 2px var(--line) inset;
+}
+.look-option.on { background: #fff; box-shadow: 0 0 0 3px var(--lecture) inset; }
+.look-option.on span:last-child::before { content: '✓ '; }
+/* huit classes (PS à CM2) : sur une ligne, ou deux lignes de quatre sur un téléphone */
+.grade-picker { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; }
+.grade-picker .seg { min-height: 44px; min-width: 0; padding: 6px 2px; white-space: nowrap; }
+@media (max-width: 560px) {
+  .grade-picker { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.form-error { margin: 0; min-height: 1.2em; color: var(--bad-dark); font-weight: 700; }
+
+/* espace parents : trois onglets */
+.parent-tabs {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+  background: var(--card); border-radius: var(--r-l); padding: 4px; box-shadow: 0 3px 0 var(--line);
+}
+.parent-tab {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 56px;
+  border-radius: var(--r-m); font-weight: 700; font-size: 0.9rem; color: var(--muted);
+}
+.parent-tab.on { background: var(--lecture); color: #fff; }
+.tab-panel { display: flex; flex-direction: column; gap: 14px; }
+/* espace parents : l'essentiel d'abord, le détail en un toucher (details / summary) */
+.parents .parent-tabs { position: sticky; top: var(--safe-top); z-index: 4; } /* les onglets restent en haut */
+/* au clavier, ce qui prend le focus n'est pas caché sous les onglets */
+html:has(.parents .parent-tabs) { scroll-padding-top: calc(var(--safe-top) + 84px); }
+/* volets dans une section (accessibilité, sons, jeux d'une rubrique, fiches à imprimer) : le texte à gauche, le chevron à droite */
+:is(.fold, .skill-domain, .game-row, .a11y-details, .sons-panel, .kid-domain-games, .fiche-domain) > summary { list-style: none; cursor: pointer; }
+:is(.fold, .skill-domain, .game-row, .a11y-details, .sons-panel, .kid-domain-games, .fiche-domain) > summary::-webkit-details-marker { display: none; }
+:is(.a11y-details, .sons-panel, .kid-domain-games) > summary { justify-content: space-between; gap: 10px; }
+/* le titre, son état en une ligne dessous ; à droite, le chevron : vers le bas, fermé ; vers le haut,
+   ouvert (la forme dit l'état, et VoiceOver aussi) */
+.fold > summary, .skill-domain > summary {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; row-gap: 2px; min-height: 44px;
+}
+.fold > summary > *, .skill-domain > summary > * { grid-column: 1; }
+:is(.fold, .skill-domain, .a11y-details, .sons-panel, .kid-domain-games, .fiche-domain) > summary::after {
+  content: ''; grid-column: 2; grid-row: 1 / span 3; flex: none; width: 9px; height: 9px; margin: 0 6px 4px 0;
+  border-right: 3px solid var(--muted); border-bottom: 3px solid var(--muted); transform: rotate(45deg);
+}
+:is(.fold, .skill-domain, .a11y-details, .sons-panel, .kid-domain-games, .fiche-domain)[open] > summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
+.fold-title { font-weight: 700; font-size: 1.15rem; }
+.fold-sub { color: var(--muted); font-size: 0.9rem; }
+.fold[open] > summary { margin-bottom: 10px; }
+.fold[open] > summary .fold-sub { display: none; } /* ouverte, la section montre le détail */
+.fold > summary:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; border-radius: var(--r-s); }
+/* Suivi : la semaine en quatre chiffres sur une ligne, le graphique plus bas */
+.week-card .stat-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.week-card .stat-tile { padding: 8px 4px; align-items: center; text-align: center; }
+.week-card .stat-label { font-size: 0.78rem; line-height: 1.2; }
+.week-card .stat-value { font-size: 1.3rem; }
+.week-card .chart-cols { height: 100px; }
+.week-empty { margin: 10px 0 0; }
+@media (max-width: 359px) { .week-card .stat-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Suivi : une ligne par matière (jeux commencés, acquis), ses jeux au toucher */
+.skills-card h2 { margin-bottom: 0; }
+.skill-domain { border-top: 1px solid var(--line); }
+.skills-card h2 + .skill-domain { border-top: 0; }
+.skill-domain > summary { row-gap: 4px; padding: 10px 0; }
+.skill-domain-title { font-weight: 700; font-size: 1.05rem; }
+.skill-domain-count { color: var(--muted); font-size: 0.9rem; }
+.skill-bar { display: flex; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.skill-bar-done { background: #2e9e6b; }
+.skill-bar-doing { background: #e8b923; }
+.skill-domain[open] { padding-bottom: 6px; }
+.skill-domain .sons-vus-line { margin: 0 0 6px; }
+/* un jeu : son nom et son état ; touché, son niveau et sa compétence */
+.skill-domain .game-row { padding: 0 0 0 10px; }
+.game-row > summary { min-height: 44px; padding: 6px 0; }
+.game-row[open] > summary .game-row-title { text-decoration: underline; text-underline-offset: 3px; }
+.game-row-body { padding: 0 0 10px; }
+.game-row-body .level-select { margin-top: 0; }
+/* Réglages : une ligne par rubrique, qui ouvre son écran (comme les Réglages de l'iPhone) */
+.settings-list { display: flex; flex-direction: column; padding-top: 4px; padding-bottom: 4px; }
+.settings-row {
+  display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  min-height: 60px; padding: 10px 0; text-align: left; color: var(--ink); border-top: 1px solid var(--line);
+}
+.settings-row:first-child { border-top: 0; }
+.settings-row-icon { font-size: 1.5rem; line-height: 1; text-align: center; }
+.settings-row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.settings-row-text b { font-size: 1.1rem; }
+.settings-row-sub { color: var(--muted); font-size: 0.9rem; overflow-wrap: break-word; }
+.settings-row-chevron {
+  width: 9px; height: 9px; margin-right: 8px;
+  border-right: 3px solid var(--muted); border-top: 3px solid var(--muted); transform: rotate(45deg);
+}
+.settings-row:focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; border-radius: var(--r-s); }
+.settings-row > .avatar { justify-self: center; }
+.settings-intro { margin: 0 4px; }
+/* fiche d'un enfant : « Enregistrer » reste en bas de l'écran tant que le formulaire y est */
+.child-edit .child-submit {
+  position: sticky; bottom: calc(var(--safe-bottom) + 10px); z-index: 3;
+  box-shadow: 0 5px 0 var(--accent-dark), 0 8px 20px rgba(43, 45, 66, 0.28);
+}
+.child-edit .photo-row { padding-top: 0; }
+.photo-help { margin: -2px 0 14px; }
+/* le choix du personnage sur une ligne : la photo, juste au-dessus, le montre déjà en grand */
+.child-edit .look-option { flex-direction: row; justify-content: center; gap: 10px; padding: 8px; }
+.child-edit .look-option .avatar-md { width: 56px; height: 56px; }
+.child-edit .look-option .avatar-name { display: none; }
+/* fiches à imprimer : sur une ligne */
+.fiche-row { display: flex; align-items: center; gap: 12px; }
+.fiche-row > div { flex: 1; min-width: 0; }
+.fiche-row h2 { margin: 0; font-size: 1.1rem; }
+.fiche-row .muted { margin-top: 2px; }
+.follow-grade { margin: 0; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.child-tabs { flex-wrap: wrap; justify-content: center; }
+.child-list { display: flex; flex-direction: column; gap: 4px; }
+.child-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.child-row-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.child-row-text b { font-size: 1.15rem; overflow-wrap: anywhere; }
+.pill-btn {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; font-weight: 700;
+  background: var(--lecture-soft); color: var(--lecture-dark);
+}
+.add-child { margin-top: 10px; min-height: 56px; font-size: 1.15rem; }
+.danger-zone { display: flex; flex-direction: column; gap: 12px; }
+/* sauvegarde de la progression (Réglages, premier lancement) : deux grands boutons l'un sous l'autre */
+.backup-actions { display: flex; flex-direction: column; gap: 12px; margin: 12px 0 6px; }
+.backup-actions .big-btn { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.15rem; min-height: 56px; }
+.backup-actions .big-btn:disabled { opacity: 0.6; }
+.backup-actions .icon { width: 24px; height: 24px; }
+.backup-status { margin: 4px 0 0; font-weight: 700; }
+.backup-status:empty { display: none; }
+/* Vérifier l'affichage : un voile transparent (aucun toucher n'arrive au jeu) et l'avancement en bas,
+   par-dessus l'écran vérifié, sans rien changer à sa mise en page */
+.verif-shield { position: fixed; inset: 0; z-index: 1000; }
+.verif-band {
+  position: absolute; left: 50%; bottom: calc(var(--safe-bottom, 0px) + 10px); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 16px; border-radius: 999px; white-space: nowrap;
+  background: #1f2430; color: #fff; font-weight: 700; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  font-variant-numeric: tabular-nums; /* le compte avance sans faire bouger « Arrêter » sous le doigt */
+}
+.verif-stop { min-height: 44px; padding: 0 16px; border-radius: 999px; background: #fff; color: #1f2430; font-weight: 700; }
+.verif-list { margin: 10px 0; padding-left: 1.2em; }
+.verif-list li { margin: 6px 0; line-height: 1.35; }
+.verif-report { width: 100%; margin-top: 10px; font: 0.8rem/1.4 ui-monospace, monospace; border: 2px solid var(--field-line); border-radius: var(--r-s); padding: 8px; }
+.verif-result a.big-btn { text-decoration: none; color: var(--ink); } /* « Envoyer par e-mail » : un lien qui a l'air d'un bouton */
+
+/* interrupteurs façon iOS (la position du rond indique l'état, pas seulement la couleur) */
+.setting input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none; flex: none; position: relative; cursor: pointer;
+  width: 52px; height: 32px; border-radius: 999px; background: var(--field-line); transition: background 0.2s; margin: 0;
+}
+.setting input[type="checkbox"]::after {
+  content: ''; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); transition: transform 0.2s;
+}
+.setting input[type="checkbox"]:checked { background: var(--good); }
+.setting input[type="checkbox"]:checked::after { transform: translateX(20px); }
+.setting input[type="checkbox"]:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+
+/* compléments de mise en page (petits écrans) */
+.order-items.n6 { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.order-items.n6 .order-item { font-size: min(1.6rem, 6vw); min-height: 64px; }
+.order-slots.n6 .order-slot { height: 60px; font-size: min(1.5rem, 6vw); }
+/* dictée : jusqu'à 7 lettres et 2 lettres pièges, sur deux rangées */
+.order-items.n7, .order-items.n8 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.order-items.n9 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.order-items.n7 .order-item, .order-items.n8 .order-item, .order-items.n9 .order-item { min-height: 58px; font-size: min(1.6rem, 6.4vw); }
+.order-slots.n7 .order-slot { height: 56px; font-size: min(1.4rem, 5.4vw); }
+@media (max-height: 700px) {
+  .stage-text { padding: 8px 12px 6px; gap: 4px; }
+  .text-body { font-size: 1.1rem; line-height: 1.4; }
+  .text-listen { min-height: 40px; }
+}
+.choices-objects.n3 .choice { padding: 8px 2px; }
+@media (orientation: portrait) {
+  /* trois groupes côte à côte seraient minuscules : l'un sous l'autre, chacun sur une ligne (les
+     rangées de 5 côte à côte : 7, c'est 5 et 2), d'autant plus grands que le plus grand groupe est
+     petit (--most, voir choiceZone) */
+  .choices-objects.n3 { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .choices-objects.n3 .choice { min-height: 0; padding: 8px; }
+  .choices-objects.n3 .objects { flex-flow: row wrap; justify-content: center; column-gap: 16px; }
+  .choices-objects.n3 .objects .object { font-size: min(40px, calc((100cqw - 24px) / var(--most, 10) / 1.35)); }
+}
+@media (orientation: portrait) and (min-height: 780px) {
+  /* écran haut : les rangées de 5 l'une sous l'autre, les objets encore plus grands */
+  .choices-objects.n3 .objects { flex-direction: column; }
+  .choices-objects.n3 .objects .object { font-size: min(40px, calc((100cqw - 10px) / 6.4)); }
+}
+/* illustration d'un calcul (5 + 5 objets) : toujours dans la largeur de l'écran, d'autant plus grande
+   qu'il y a peu d'objets sur la ligne la plus large (--cols, voir operationStage) */
+.operation-visual { flex-wrap: wrap; justify-content: center; max-width: 100%; }
+.operation-visual .objects.small .object { font-size: min(48px, calc((100vw - 120px) / var(--cols, 11) / 1.2)); }
+/* tablette en paysage : l'écran, agrandi, est peu haut ; les objets un peu moins grands, pour que
+   l'explication après une erreur reste dans l'écran sous le pavé */
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 700px) {
+  .operation-visual .objects.small .object { font-size: min(32px, calc(480px / var(--cols, 11) / 1.2)); }
+  /* quatre réponses en phrases, l'une sous l'autre, sous l'horloge (anglais du CM) : l'horloge un
+     peu plus petite leur laisse la place, sur iPad mini */
+  .play:has(> .choices-sentences.n4) .stage-clock {
+    width: min(240px, 62vw, calc(100vh / var(--zoom, 1) - 450px));
+    width: min(240px, 62vw, calc(100dvh / var(--zoom, 1) - 450px));
+  }
+  /* texte agrandi ou grandes cibles : la barre du haut et les réponses sont plus hautes */
+  :is(.a11y-text-large, .a11y-big-targets) .play:has(> .choices-sentences.n4) .stage-clock {
+    width: min(240px, 62vw, calc(100vh / var(--zoom, 1) - 480px));
+    width: min(240px, 62vw, calc(100dvh / var(--zoom, 1) - 480px));
+  }
+}
+/* téléphone peu haut (iPhone SE, Android 740 px) : une erreur expliquée sous le pavé, avec son
+   propre dessin ; celui de la question se fait petit pour lui laisser la place */
+@media (orientation: portrait) and (max-height: 760px) {
+  .play:has(.explain) .operation-visual .objects.small .object { font-size: min(24px, 5.4vw); }
+  /* quatre réponses en phrases, l'une sous l'autre (anglais du CM) : l'horloge et la phrase à
+     transformer (« Emma does her homework in the evening. ») leur laissent la place, sur iPhone SE */
+  .play:has(> .choices-sentences.n4) .stage-sentence { font-size: 1.25rem; padding: 10px 14px; }
+  .play:has(> .choices-sentences.n4) .stage-clock {
+    width: min(240px, 62vw, calc(100vh / var(--zoom, 1) - 460px));
+    width: min(240px, 62vw, calc(100dvh / var(--zoom, 1) - 460px));
+  }
+}
+

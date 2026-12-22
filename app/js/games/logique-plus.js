@@ -5,8 +5,7 @@
 
 import { pick, randInt, sample, shuffle } from '../random.js';
 import { numberChoices } from './helpers.js';
-
-const cap = (s) => s[0].toUpperCase() + s.slice(1);
+import { capitale } from '../texte.js';
 
 // =====================================================================
 // Le tableau logique : une grille 3 × 3 de dessins qui suivent des règles ;
@@ -331,7 +330,7 @@ function scalePuzzle(level, rng) {
       return {
         animals: [A, B], values: [x, x + p], ask: 1,
         balances: [{ left: [a], right: [{ kg: x }] }, { left: [b], right: [a, { kg: p }] }],
-        why: [`${cap(le(A))} pèse ${kilos(x)}.`, `${cap(le(B))} pèse ${kilos(p)} de plus : ${kilos(x + p)}.`],
+        why: [`${capitale(le(A))} pèse ${kilos(x)}.`, `${capitale(le(B))} pèse ${kilos(p)} de plus : ${kilos(x + p)}.`],
       };
     }
     case 5: {
@@ -340,7 +339,7 @@ function scalePuzzle(level, rng) {
       return {
         animals: [A, B], values: [x, x + p], ask: 1,
         balances: [{ left: [a, a], right: [{ kg: 2 * x }] }, { left: [b], right: [a, { kg: p }] }],
-        why: [`Deux ${A.many} pèsent ${kilos(2 * x)}, donc ${un(A)} pèse ${kilos(x)}.`, `${cap(le(B))} pèse ${kilos(p)} de plus : ${kilos(x + p)}.`],
+        why: [`Deux ${A.many} pèsent ${kilos(2 * x)}, donc ${un(A)} pèse ${kilos(x)}.`, `${capitale(le(B))} pèse ${kilos(p)} de plus : ${kilos(x + p)}.`],
       };
     }
     case 6: {
@@ -355,7 +354,7 @@ function scalePuzzle(level, rng) {
           { left: [b], right: [a, a] },
           { left: [c], right: withWeight ? [b, { kg: p }] : [b, a] },
         ],
-        why: [`${cap(le(A))} pèse ${kilos(x)}, et ${le(B)} pèse ${kilos(2 * x)}.`, `Donc ${le(C)} pèse ${kilos(z)}.`],
+        why: [`${capitale(le(A))} pèse ${kilos(x)}, et ${le(B)} pèse ${kilos(2 * x)}.`, `Donc ${le(C)} pèse ${kilos(z)}.`],
       };
     }
     case 7: {
@@ -376,9 +375,9 @@ function scalePuzzle(level, rng) {
         animals: [A, B], values: [2 * y, y], ask: askA ? 0 : 1,
         balances: [{ left: [a], right: [b, b] }, { left: [a, b], right: [{ kg: 3 * y }] }],
         why: [
-          `${cap(le(A))} pèse autant que deux ${B.many}.`,
+          `${capitale(le(A))} pèse autant que deux ${B.many}.`,
           `Sur la deuxième balance, c’est comme trois ${B.many} : ${kilos(3 * y)}.`,
-          askA ? `${cap(un(B))} pèse ${kilos(y)}, donc ${le(A)} pèse ${kilos(2 * y)}.` : `Donc ${un(B)} pèse ${kilos(y)}.`,
+          askA ? `${capitale(un(B))} pèse ${kilos(y)}, donc ${le(A)} pèse ${kilos(2 * y)}.` : `Donc ${un(B)} pèse ${kilos(y)}.`,
         ],
       };
     }
@@ -420,7 +419,7 @@ export const balances = {
       choiceStyle: 'numbers',
       answer,
       // l'explication finit par la réponse ; sinon (une seule balance), on la dit
-      success: { speak: why.at(-1)?.endsWith(` ${kilos(answer)}.`) ? why : [...why, `${cap(who)} pèse ${kilos(answer)}.`] },
+      success: { speak: why.at(-1)?.endsWith(` ${kilos(answer)}.`) ? why : [...why, `${capitale(who)} pèse ${kilos(answer)}.`] },
     };
   },
 };

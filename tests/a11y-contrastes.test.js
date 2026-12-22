@@ -1,5 +1,5 @@
 // Contrastes (RGAA 3.2 et 3.3, WCAG 1.4.3 et 1.4.11) : le calcul lui-même, puis les couleurs de
-// style.css (variables principales, rubriques, thèmes des jeux). Le contrôle écran par écran est
+// app/css/ (variables principales, rubriques, thèmes des jeux). Le contrôle écran par écran est
 // fait dans le navigateur par le test de bout en bout : PARTS=a11y npm run test:e2e.
 
 import { test } from 'node:test';
@@ -9,8 +9,9 @@ import {
   auditSource, blend, contrastRatio, isLargeText, parseColor, relativeLuminance, requiredRatio,
 } from '../scripts/a11y-audit.mjs';
 import { DOMAINS } from '../app/js/games/index.js';
+import { stylesApp } from './aides-source.js';
 
-const CSS = readFileSync(new URL('../app/css/style.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const CSS = stylesApp().replace(/\/\*[\s\S]*?\*\//g, '');
 
 /** Variables de :root (la dernière définition l'emporte). */
 const ROOT = {};

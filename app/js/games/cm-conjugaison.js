@@ -181,8 +181,6 @@ export function placer(modele, forme, montre = forme) {
     .replace('_', montre);
 }
 
-const IRREGULIERS_CE2 = ['faire', 'aller', 'dire', 'venir', 'pouvoir', 'voir', 'vouloir', 'prendre'];
-
 // Niveau 1 : présent de faire, aller, dire, venir ; niveau 2 : pouvoir, voir, vouloir, prendre.
 const PRESENT_1 = [
   ['faire', 'Tous les mercredis, je _ du judo.'], ['faire', 'En ce moment, tu _ un exposé sur les volcans.'],
@@ -425,5 +423,3 @@ export const conjugaisonCm = {
     return questionConjugaison(level, rng);
   },
 };
-
-export const IRREGULIERS_PROGRAMME = IRREGULIERS_CE2;

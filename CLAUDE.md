@@ -1,22 +1,35 @@
 # Lire, compter et s’amuser !
 
-Web app iPhone et iPad (PWA) de jeux éducatifs, conçue pour Eva-Rose (CP/CE1) et Matteo (MS/GS) et partageable :
+Web app iPhone et iPad (PWA) de jeux éducatifs, de la petite section au CM2, à partager entre familles :
 chaque famille crée ses profils au premier lancement (prénom, personnage, classe, photo), stockés sur l'appareil.
 Aucun prénom en dur dans les jeux : utiliser le prénom du profil (`me().name`, 4e argument de `generate`).
 Interface et commentaires en français.
 
 - Pas de build : `app/` est servi tel quel (modules ES). Pas de dépendance à l'exécution.
-- Publication : Cloudflare Pages publie `app/` à chaque fusion sur `master`, à l'adresse https://fun.ermdx.app
-  (plus de GitHub Pages).
+- Architecture : `main.js` ne fait que démarrer. `etat.js` (données), `ecran.js`, `barre.js`, `navigation.js`
+  (affichage, retour), `ecrans/` (profils, accueil, rubriques, duo, récompenses), `partie/` (déroulement d'un jeu),
+  `zones/` (façons de répondre), `parents/` (espace parents), `games/` (les jeux). Un fichier par rôle, pas de fourre-tout.
+- Chargement à la demande : le premier écran ne charge ni jeu, ni espace parents, ni outil. Depuis `ecrans/`, passer par
+  `partie/lancer.js` (`startSession`, `parentGate`…), jamais par un import direct. L'app lit la fiche des jeux dans
+  `jeux.js` / `catalogue.js` ; `games/index.js` (tous les jeux) ne sert qu'aux scripts et aux tests.
+- `npm run preparer` après tout changement dans `app/` : il écrit `catalogue.js`, les `modulepreload` de `index.html`,
+  et dans `sw.js` la liste des fichiers, leurs empreintes et `VERSION`. Ne rien y changer à la main (les tests vérifient).
+- Publication : une fusion sur `master` lance la série complète de tests (`production.yml`) ; si tout passe, la branche
+  `production` avance et Cloudflare Pages la publie (https://fun.ermdx.app). Ne jamais pousser sur `production`.
+- Navigation : chaque écran a son bouton Retour en haut à gauche (`topBar({ onBack })` ou `cornerActions`), marqué
+  `data-retour` ; le bouton Retour du navigateur et le geste d'Android font la même chose (`navigation.js`).
+- Vie privée : toute donnée nouvelle, gardée ou envoyée, se décrit dans `parents/vie-privee.js` (et la date
+  `APP.viePrivee`), et s'efface avec « Tout effacer » (`effacement.js`). Rien ne part de l'appareil.
+- Styles : `css/`, un fichier par sujet, chargés dans l'ordre de `index.html` (l'ordre compte). Couleurs et arrondis
+  communs : variables de `css/socle.css` ; en réutiliser une avant d'en inventer une.
+- Données des jeux : `docs/sources-des-donnees.md` dit ce qui est vérifié et comment (`tests/sources.test.js`).
 - Un jeu = un objet `{ id, domain, section, title, icon, skill, levels, generate(level, rng, index) }`.
   `generate` renvoie des données pures (pas de DOM) ; `interaction` vaut `undefined` (choix multiple),
   `keypad`, `match`, `fill` ou `build`. Le rendu est dans `render.js` et `main.js`.
 - Programme par classe dans `programs.js` : `[idDuJeu, niveauMin, niveauMax]`.
-- Tout nouveau fichier dans `app/` doit être ajouté à `PRECACHE` dans `app/sw.js` (un test le vérifie)
-  et `VERSION` doit être incrémentée à chaque mise en production.
 - Nouvelle version : mettre à jour `version` dans `package.json` et `APP.version` dans `app/js/config.js`,
   et ajouter une entrée en tête de `CHANGELOG` dans ce même fichier (les tests vérifient la cohérence).
-- Vérifier avant de pousser : `npm test` puis `npm run test:e2e` (mise en page sur 14 iPhone (dont 3 en paysage), 12 iPad, 8 Android
+- Vérifier avant de pousser : `npm test` (ESLint, puis tests unitaires) puis `npm run test:e2e` (mise en page sur 14 iPhone (dont 3 en paysage), 12 iPad, 8 Android
   et 3 grands écrans (voiture, ordinateur 1080p, portable), portrait et paysage).
 - Couleurs : texte courant ≥ 4,5:1, gros texte (24 px, ou 18,66 px en gras) ≥ 3:1, bords des champs et
   contour de focus ≥ 3:1 ; texte blanc sur une couleur de rubrique ≥ 4,5:1. Jamais d'information portée par
@@ -31,14 +44,15 @@ Interface et commentaires en français.
   consigne sont mis bout à bout (MP3 sans en-tête, 32 kbit/s, débit constant) et joués d'un trait.
   Écrire les consignes en phrases entières : pas `['Écris la lettre', lettre, '!']` mais `` `Écris la lettre ${nom}.` ``
   (un mot à écouter seul reste à part : `['Touche le mot :', mot]`).
-  Les sons ne sont pas dans `PRECACHE` (cache des voix séparé, téléchargé en arrière-plan).
+  Les sons ont leur propre cache. L'app ne télécharge d'avance que ceux des classes des enfants
+  (`app/voix/classes.json`, écrit par `scripts/voix/classes.mjs` ; `voix-telechargement.js`), ou tout, à la demande.
   Après avoir ajouté ou changé des phrases : `node scripts/voix/phrases.mjs`, pousser (le workflow « Voix
   naturelle » fabrique et contrôle les sons sur GitHub : hauteur, débit, diction vérifiée par Whisper,
   prononciation phonème par phonème par `phonemes.py`), puis
   `bash scripts/voix/recuperer.sh` et committer `app/voix/`. Vérifier écran par écran : `node scripts/voix/rapport.mjs`.
   Changer toute la voix (nouveau modèle, comme pocket-tts 4 pour la 1.23.0) : `NOUVELLE_VOIX: '1'` dans
   `voix.yml`, relancer le workflow jusqu'à ce qu'il ne reste rien, `bash scripts/voix/recuperer.sh --nouvelle-voix`,
-  remettre `'0'`, et renommer le cache des voix (`VOICE_CACHE` dans `sw.js` et `main.js`).
+  remettre `'0'`, et renommer le cache des voix (`VOICE_CACHE` dans `sw.js` et `voix-telechargement.js`).
   Pour mettre à jour ce que dit l'app hors des jeux : `SPEECH_LOG=scripts/voix/parole-e2e.json PARTS=scenario npm run test:e2e`.
 
 L'affiche foot, longtemps dans `affiche/`, vit désormais dans son propre dépôt (`affiche-foot`). Sa dernière

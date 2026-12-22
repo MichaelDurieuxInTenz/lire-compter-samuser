@@ -2,11 +2,7 @@
 // les pays et les continents. Pour les plus jeunes, la voix lit aussi les réponses.
 
 import { pick, sample, shuffle } from '../random.js';
-
-/** « à la ferme, dans la mer ou dans la forêt » : les réponses lues à voix haute. */
-function spokenList(labels) {
-  return labels.length === 1 ? labels[0] : `${labels.slice(0, -1).join(', ')} ou ${labels.at(-1)}`;
-}
+import { listeOu } from '../texte.js';
 
 function capitalize(text) {
   return `${text[0].toUpperCase()}${text.slice(1)}`;
@@ -117,8 +113,8 @@ export const animauxMonde = {
       return {
         key: `animaux:maison:${animal.name}`,
         text: `Comment s’appelle la maison ${deName(animal.name)} ?`,
-        instruction: [`Comment s’appelle la maison ${deName(animal.name)} ?`, `${capitalize(spokenList(options))} ?`],
-        short: { key: 'animaux:maison', text: `La maison ${deName(animal.name)} ?`, speak: [`La maison ${deName(animal.name)} ?`, spokenList(options)] },
+        instruction: [`Comment s’appelle la maison ${deName(animal.name)} ?`, `${capitalize(listeOu(options))} ?`],
+        short: { key: 'animaux:maison', text: `La maison ${deName(animal.name)} ?`, speak: [`La maison ${deName(animal.name)} ?`, listeOu(options)] },
         stage: { type: 'picture', emoji: animal.emoji },
         choices: options.map((h) => ({ value: h, label: h })),
         choiceStyle: 'answers',
@@ -133,8 +129,8 @@ export const animauxMonde = {
       return {
         key: `animaux:corps:${animal.name}`,
         text: `Sur son corps, ${animal.name} a…`,
-        instruction: [`Sur son corps, ${animal.name} a…`, `${capitalize(spokenList(labels))} ?`],
-        short: { key: 'animaux:corps', text: `Sur son corps, ${animal.name} a…`, speak: [`${capitalize(animal.name)} ?`, spokenList(labels)] },
+        instruction: [`Sur son corps, ${animal.name} a…`, `${capitalize(listeOu(labels))} ?`],
+        short: { key: 'animaux:corps', text: `Sur son corps, ${animal.name} a…`, speak: [`${capitalize(animal.name)} ?`, listeOu(labels)] },
         stage: { type: 'picture', emoji: animal.emoji },
         choices: options.map((c) => ({ value: c, label: COVERS[c].label })),
         choiceStyle: 'answers',
@@ -150,8 +146,8 @@ export const animauxMonde = {
       return {
         key: `animaux:habitat:${animal.name}`,
         text: `Où vit ${animal.name} ?`,
-        instruction: [`Où vit ${animal.name} ?`, `${capitalize(spokenList(labels))} ?`],
-        short: { key: 'animaux:habitat', text: `Où vit ${animal.name} ?`, speak: [`${capitalize(animal.name)} ?`, spokenList(labels)] },
+        instruction: [`Où vit ${animal.name} ?`, `${capitalize(listeOu(labels))} ?`],
+        short: { key: 'animaux:habitat', text: `Où vit ${animal.name} ?`, speak: [`${capitalize(animal.name)} ?`, listeOu(labels)] },
         stage: { type: 'picture', emoji: animal.emoji },
         choices: options.map((h) => ({ value: h, label: `${HABITATS[h].emoji} ${HABITATS[h].label}` })),
         choiceStyle: 'answers',
@@ -166,8 +162,8 @@ export const animauxMonde = {
       return {
         key: `animaux:bebe:${animal.name}`,
         text: `Comment s’appelle le bébé ${deName(animal.name)} ?`,
-        instruction: [`Comment s’appelle le bébé ${deName(animal.name)} ?`, `${capitalize(spokenList(options))} ?`],
-        short: { key: 'animaux:bebe', text: `Le bébé ${deName(animal.name)} ?`, speak: [`Le bébé ${deName(animal.name)} ?`, spokenList(options)] },
+        instruction: [`Comment s’appelle le bébé ${deName(animal.name)} ?`, `${capitalize(listeOu(options))} ?`],
+        short: { key: 'animaux:bebe', text: `Le bébé ${deName(animal.name)} ?`, speak: [`Le bébé ${deName(animal.name)} ?`, listeOu(options)] },
         stage: { type: 'picture', emoji: animal.emoji },
         choices: options.map((b) => ({ value: b, label: b })),
         choiceStyle: 'answers',
@@ -182,7 +178,7 @@ export const animauxMonde = {
       return {
         key: `animaux:mange:${animal.name}`,
         text: `Que mange ${animal.name} ?`,
-        instruction: [`Que mange ${animal.name} ?`, `${capitalize(spokenList(labels))} ?`],
+        instruction: [`Que mange ${animal.name} ?`, `${capitalize(listeOu(labels))} ?`],
         short: { key: 'animaux:mange', text: `Que mange ${animal.name} ?` },
         stage: { type: 'picture', emoji: animal.emoji },
         choices: options.map((f) => ({ value: f, label: `${FOODS[f].emoji} ${FOODS[f].label}` })),
@@ -259,8 +255,8 @@ function saisonsPlus(level, rng) {
     return {
       key: `saisons:ordre:${i}:${after}`,
       text,
-      instruction: [text, `${capitalize(spokenList(options.map((s) => s.name)))} ?`],
-      short: { key: 'saisons:ordre', text, speak: [text, spokenList(options.map((s) => s.name))] },
+      instruction: [text, `${capitalize(listeOu(options.map((s) => s.name)))} ?`],
+      short: { key: 'saisons:ordre', text, speak: [text, listeOu(options.map((s) => s.name))] },
       stage: { type: 'sequence', items: after ? [label(SEASONS[i]), null] : [null, label(SEASONS[i])] },
       choices: options.map((s) => ({ value: s.name, label: label(s) })),
       choiceStyle: 'answers',
@@ -275,7 +271,7 @@ function saisonsPlus(level, rng) {
     return {
       key: `saisons:mois:${clue.month || clue.what}`,
       text: question,
-      instruction: [question, `${capitalize(spokenList(order.map((s) => IN_SEASON[s])))} ?`],
+      instruction: [question, `${capitalize(listeOu(order.map((s) => IN_SEASON[s])))} ?`],
       short: { key: 'saisons:mois', text: question },
       stage: clue.emoji ? { type: 'picture', emoji: clue.emoji } : { type: 'none' },
       choices: order.map((s) => ({ value: SEASONS[s].name, label: `${SEASONS[s].emoji} ${IN_SEASON[s]}` })),
@@ -294,8 +290,8 @@ function saisonsPlus(level, rng) {
   return {
     key: `durees:${options.join(',')}:${longest}`,
     text,
-    instruction: [text, `${capitalize(spokenList(options))} ?`],
-    short: { key: `durees:${longest}`, text, speak: [text, spokenList(options)] },
+    instruction: [text, `${capitalize(listeOu(options))} ?`],
+    short: { key: `durees:${longest}`, text, speak: [text, listeOu(options)] },
     stage: { type: 'none' },
     choices: options.map((o) => ({ value: o, label: o })),
     choiceStyle: 'answers',
@@ -325,8 +321,8 @@ export const saisons = {
       return {
         key: `saisons:${clue}`,
         text: 'C’est quelle saison ?',
-        instruction: ['C’est quelle saison ?', `${capitalize(spokenList(options.map((s) => s.name)))} ?`],
-        short: { key: 'saisons', text: 'Quelle saison ?', speak: ['Quelle saison ?', spokenList(options.map((s) => s.name))] },
+        instruction: ['C’est quelle saison ?', `${capitalize(listeOu(options.map((s) => s.name)))} ?`],
+        short: { key: 'saisons', text: 'Quelle saison ?', speak: ['Quelle saison ?', listeOu(options.map((s) => s.name))] },
         stage: { type: 'picture', emoji: clue },
         choices: options.map((s) => ({ value: s.name, label: `${s.emoji} ${s.name}` })),
         choiceStyle: 'answers',
@@ -341,8 +337,8 @@ export const saisons = {
       return {
         key: `moments:${clue}`,
         text: `${clue}… Quand ?`,
-        instruction: [`${clue}. C’est quand ?`, `${capitalize(spokenList(options.map((m) => m.name)))} ?`],
-        short: { key: 'moments', text: `${clue}… Quand ?`, speak: [`${clue}.`, spokenList(options.map((m) => m.name))] },
+        instruction: [`${clue}. C’est quand ?`, `${capitalize(listeOu(options.map((m) => m.name)))} ?`],
+        short: { key: 'moments', text: `${clue}… Quand ?`, speak: [`${clue}.`, listeOu(options.map((m) => m.name))] },
         stage: { type: 'none' },
         choices: options.map((m) => ({ value: m.name, label: `${m.emoji} ${m.name}` })),
         choiceStyle: 'answers',
@@ -477,7 +473,7 @@ function paysCarte(level, rng) {
     return {
       key: `pays:voisin:${neighbour.label}:${options.join('-')}`,
       text: question,
-      instruction: [question, `${capitalize(spokenList(options))} ?`],
+      instruction: [question, `${capitalize(listeOu(options))} ?`],
       short: { key: 'pays:voisin', text: question },
       stage: { type: 'flag', code: 'fr', caption: 'France' },
       choices: options.map((c) => ({ value: c, label: c })),
@@ -491,7 +487,7 @@ function paysCarte(level, rng) {
   return {
     key: `pays:ocean:${ocean.ask}`,
     text: ocean.ask,
-    instruction: [ocean.ask, `${capitalize(spokenList(options))} ?`],
+    instruction: [ocean.ask, `${capitalize(listeOu(options))} ?`],
     short: { key: 'pays:ocean', text: 'Quel océan ?' },
     stage: { type: 'picture', emoji: ocean.clue },
     choices: options.map((o) => ({ value: o, label: o })),
@@ -513,7 +509,7 @@ function paysPlus(level, rng) {
     return {
       key: `pays:bonjour:${hello.language}`,
       text: `« ${hello.word} » veut dire « bonjour ». C’est quelle langue ?`,
-      instruction: ['Écoute :', hello.say, ask, `${capitalize(spokenList(options))} ?`],
+      instruction: ['Écoute :', hello.say, ask, `${capitalize(listeOu(options))} ?`],
       short: { key: 'pays:bonjour', text: 'C’est quelle langue ?', speak: [hello.say, 'C’est quelle langue ?'] },
       replay: [hello.say],
       stage: { type: 'sentence', text: hello.word, lang: hello.lang },
@@ -536,7 +532,7 @@ function paysPlus(level, rng) {
   return {
     key: `pays:${field}:${country}`,
     text: question,
-    instruction: [question, `${capitalize(spokenList(options))} ?`],
+    instruction: [question, `${capitalize(listeOu(options))} ?`],
     short: { key: `pays:${field}`, text: question },
     stage: { type: 'picture', emoji: countryClue(country) },
     choices: options.map((o) => ({ value: o, label: o })),

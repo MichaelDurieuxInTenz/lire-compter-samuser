@@ -6,6 +6,8 @@
        (blob: : photos et voix des parents enregistrées sur l'appareil) -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
+  <!-- l'app se partage par son lien : elle ne doit pas apparaître dans les moteurs de recherche -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Lire, compter et s’amuser&nbsp;!</title>
   <meta name="description" content="Jeux de français, de maths et d’anglais, de la petite section au CM2.">
@@ -21,7 +23,24 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preload" href="fonts/andika-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/andika-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
+  <!-- les styles : l’ordre compte (à force égale, la dernière règle l’emporte) -->
+  <link rel="stylesheet" href="css/socle.css">
+  <link rel="stylesheet" href="css/partie.css">
+  <link rel="stylesheet" href="css/profils.css">
+  <link rel="stylesheet" href="css/reponses.css">
+  <link rel="stylesheet" href="css/tablettes.css">
+  <link rel="stylesheet" href="css/jeux-parcours.css">
+  <link rel="stylesheet" href="css/parents.css">
+  <link rel="stylesheet" href="css/paysage.css">
+  <link rel="stylesheet" href="css/jeux-monde.css">
+  <link rel="stylesheet" href="css/accueil.css">
+  <link rel="stylesheet" href="css/jeux-dessin.css">
+  <link rel="stylesheet" href="css/duo.css">
+  <link rel="stylesheet" href="css/jeux-schemas.css">
+  <link rel="stylesheet" href="css/a11y.css">
+  <link rel="stylesheet" href="css/fluence.css">
+  <link rel="stylesheet" href="css/grand-ecran.css">
+  <link rel="stylesheet" href="css/vie-privee.css">
   <link rel="stylesheet" href="css/aides.css">
   <link rel="stylesheet" href="css/bonus.css">
   <link rel="stylesheet" href="css/acces.css">
@@ -34,6 +53,54 @@
   <link rel="stylesheet" href="css/outils-temps.css">
   <link rel="stylesheet" href="css/outils-formes.css">
   <script type="module" src="js/main.js"></script>
+  <!-- modules du premier écran, demandés ensemble : liste écrite par npm run preparer -->
+  <link rel="modulepreload" href="js/a11y-jeux.js">
+  <link rel="modulepreload" href="js/a11y.js">
+  <link rel="modulepreload" href="js/audio-histoires.js">
+  <link rel="modulepreload" href="js/barre.js">
+  <link rel="modulepreload" href="js/catalogue.js">
+  <link rel="modulepreload" href="js/characters.js">
+  <link rel="modulepreload" href="js/commun.js">
+  <link rel="modulepreload" href="js/config.js">
+  <link rel="modulepreload" href="js/ecran.js">
+  <link rel="modulepreload" href="js/ecrans/accueil.js">
+  <link rel="modulepreload" href="js/ecrans/bienvenue.js">
+  <link rel="modulepreload" href="js/ecrans/duo.js">
+  <link rel="modulepreload" href="js/ecrans/installation.js">
+  <link rel="modulepreload" href="js/ecrans/profils.js">
+  <link rel="modulepreload" href="js/ecrans/recompenses.js">
+  <link rel="modulepreload" href="js/ecrans/rubrique.js">
+  <link rel="modulepreload" href="js/emoji.js">
+  <link rel="modulepreload" href="js/etat.js">
+  <link rel="modulepreload" href="js/games/paliers.js">
+  <link rel="modulepreload" href="js/graphemes.js">
+  <link rel="modulepreload" href="js/icones.js">
+  <link rel="modulepreload" href="js/installation.js">
+  <link rel="modulepreload" href="js/jeux.js">
+  <link rel="modulepreload" href="js/navigation.js">
+  <link rel="modulepreload" href="js/outils-rubrique.js">
+  <link rel="modulepreload" href="js/parents/champs.js">
+  <link rel="modulepreload" href="js/parents/sauvegarde.js">
+  <link rel="modulepreload" href="js/partie/lancer.js">
+  <link rel="modulepreload" href="js/photo.js">
+  <link rel="modulepreload" href="js/picks.js">
+  <link rel="modulepreload" href="js/programs.js">
+  <link rel="modulepreload" href="js/progress.js">
+  <link rel="modulepreload" href="js/random.js">
+  <link rel="modulepreload" href="js/recordings.js">
+  <link rel="modulepreload" href="js/render-base.js">
+  <link rel="modulepreload" href="js/rewards.js">
+  <link rel="modulepreload" href="js/sauvegarde.js">
+  <link rel="modulepreload" href="js/sounds.js">
+  <link rel="modulepreload" href="js/sous-titres.js">
+  <link rel="modulepreload" href="js/speech.js">
+  <link rel="modulepreload" href="js/storage.js">
+  <link rel="modulepreload" href="js/suivi.js">
+  <link rel="modulepreload" href="js/syllabes.js">
+  <link rel="modulepreload" href="js/texte.js">
+  <link rel="modulepreload" href="js/themes.js">
+  <link rel="modulepreload" href="js/voix-cles.js">
+  <link rel="modulepreload" href="js/voix-telechargement.js">
 </head>
 <body>
   <div id="app">

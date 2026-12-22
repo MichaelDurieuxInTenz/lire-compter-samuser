@@ -1,9 +1,5 @@
 # Prénoms enregistrés avec la voix naturelle (les plus donnés en France ces vingt dernières années).
 # Un prénom absent de la liste est dit par la voix de l'appareil, avec le reste de la phrase.
-Eva-Rose
-Éva-Rose
-Matteo
-Mattéo
 Aaron
 Achille
 Adam
@@ -51,19 +47,19 @@ Bérénice
 Blanche
 Camille
 Capucine
-Célestine
 Céleste
+Célestine
 Charles
 Charlie
 Charlotte
 Chloé
+Claire
 Clara
 Clarisse
-Claire
-Clément
 Clémence
-Constance
+Clément
 Côme
+Constance
 Daniel
 David
 Diane
@@ -73,10 +69,10 @@ Eden
 Éléna
 Elena
 Éléonore
-Eliott
 Élias
 Élie
 Élio
+Eliott
 Élisa
 Élise
 Ella
@@ -92,6 +88,8 @@ Ethan
 Étienne
 Eugénie
 Eva
+Eva-Rose
+Éva-Rose
 Évan
 Ézio
 Fanny
@@ -100,8 +98,8 @@ Florian
 Gabin
 Gabriel
 Gabrielle
-Gaspard
 Gaëtan
+Gaspard
 Giulia
 Hanna
 Héloïse
@@ -134,8 +132,8 @@ Kaïs
 Kenza
 Kenzo
 Kylian
-Laura
 Lana
+Laura
 Léa
 Léana
 Léandre
@@ -192,6 +190,8 @@ Mathéo
 Mathias
 Mathilde
 Mathis
+Matteo
+Mattéo
 Maxence
 Maxime
 Maya

@@ -2,6 +2,8 @@
 
 import { pick, randInt, sample, shuffle } from '../random.js';
 import { numberChoices } from './helpers.js';
+import { CALC_PALIERS } from './paliers.js';
+import { capitale, compte, listeEt } from '../texte.js';
 
 const DENOMBREMENT = 'Dénombrement';
 const CALCUL = 'Nombres et calcul';
@@ -30,8 +32,6 @@ function numberOptions(values) {
 function deMany(obj) {
   return /^[aeiouéèêh]/i.test(obj.many) ? `d’${obj.many}` : `de ${obj.many}`;
 }
-
-const capitalize = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
 
 /** Remplace un distracteur par `trap` (erreur classique), s'il n'est pas déjà parmi les choix. */
 function withTrap(rng, values, answer, trap) {
@@ -166,7 +166,7 @@ function oneMoreQuestion(rng) {
     key: `compter:plus-moins:${n}:${more}`,
     text: question,
     instruction: `Compte les ${obj.many}. ${question}`,
-    short: { key: 'compter:plus-moins', text: `${capitalize(article)} ${obj.one} de ${more ? 'plus' : 'moins'} ?` },
+    short: { key: 'compter:plus-moins', text: `${capitale(article)} ${obj.one} de ${more ? 'plus' : 'moins'} ?` },
     stage: { type: 'objects', emoji: obj.emoji, count: n, perRow: n > 10 ? 10 : 5 },
     // piège : oublier d'ajouter (ou d'enlever)
     choices: numberOptions(withTrap(rng, numberChoices(rng, answer, 4, 1, 21), answer, n)),
@@ -248,11 +248,6 @@ function quantity(fruit, n) {
   return n === 1 ? `${fruit.f ? 'une' : 'un'} ${fruit.one}` : `${n} ${fruit.many}`;
 }
 
-/** « 6 bananes, 3 pommes et 2 fraises » */
-function listPhrase(parts) {
-  return parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')} et ${parts.at(-1)}`;
-}
-
 // Niveaux du panier : un seul fruit, puis des « listes de courses » de 2 ou 3 fruits ;
 // enfin, le nombre à mettre se calcule (ce qui manque, le double, la moitié).
 const PANIER_LEVELS = [
@@ -282,7 +277,7 @@ export const panier = {
     if (mode) return basketToCompute(rng, mode);
     const items = sample(rng, FRUITS, kinds).map((fruit) => ({ ...fruit, target: randInt(rng, min, max) }));
     if (first) items[0].target = randInt(rng, ...first);
-    const what = listPhrase(items.map((i) => quantity(i, i.target)));
+    const what = listeEt(items.map((i) => quantity(i, i.target)));
     const total = items.reduce((sum, i) => sum + i.target, 0);
     return {
       key: `panier:${items.map((i) => i.emoji + i.target).join('')}`,
@@ -326,8 +321,8 @@ function basketToCompute(rng, mode) {
     const what = half ? 'la moitié' : 'le double';
     target = half ? n / 2 : 2 * n;
     text = `Mets ${what} de ${n} ${fruit.many} dans le panier.`;
-    short = `${capitalize(what)} de ${n} !`;
-    speak = `${capitalize(what)} de ${n}, c’est ${target}.`;
+    short = `${capitale(what)} de ${n} !`;
+    speak = `${capitale(what)} de ${n}, c’est ${target}.`;
     key = `${half ? 'moitie' : 'double'}${n}`;
   }
   return {
@@ -474,7 +469,6 @@ export const dizaines = {
 };
 
 const PLACES = [['centaines', 0], ['dizaines', 1], ['unités', 2]];
-const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
 
 /** Les permutations des chiffres d'un nombre à trois chiffres (sans zéro devant). */
 function digitPermutations(digits) {
@@ -502,7 +496,7 @@ function placeValueQuestion(rng, level) {
       choices: numberOptions(choicesWithTens(rng, n, 4, 100, 139)),
       choiceStyle: 'numbers',
       answer: n,
-      success: { speak: `${tens} dizaines, c’est ${tens * 10}.${units ? ` Et ${plural(units, 'unité')} : ${n}.` : ''}` },
+      success: { speak: `${tens} dizaines, c’est ${tens * 10}.${units ? ` Et ${compte(units, 'unité')} : ${n}.` : ''}` },
     };
   }
   // niveau 7 : trois chiffres différents ; niveau 8 : au moins deux parties non nulles
@@ -529,7 +523,7 @@ function placeValueQuestion(rng, level) {
   const parts = [[digits[0], 'centaine'], [digits[1], 'dizaine'], [digits[2], 'unité']].filter(([v]) => v > 0);
   let order = shuffle(rng, parts);
   if (order.every((p, i) => p === parts[i])) order = [...order.slice(1), order[0]]; // toujours dans le désordre
-  const phrase = listPhrase(order.map(([v, word]) => plural(v, word)));
+  const phrase = listeEt(order.map(([v, word]) => compte(v, word)));
   // pièges : écrire les chiffres dans l'ordre de la phrase, oublier le zéro, mélanger les chiffres
   const traps = [Number(order.map(([v]) => v).join('')), ...shuffle(rng, digitPermutations(digits))];
   const values = [...new Set([n, ...traps.filter((v) => v !== n)])].slice(0, 4);
@@ -649,7 +643,7 @@ function compareMore(rng, level) {
     key: `comparer:calculs:${x.label}|${y.label}`,
     text: `Quel calcul donne ${word} résultat ?`,
     instruction: `Calcule de tête. Quel calcul donne ${word} résultat ?`,
-    short: { key: `comparer:calculs:${word}`, text: `${capitalize(word)} résultat ?` },
+    short: { key: `comparer:calculs:${word}`, text: `${capitale(word)} résultat ?` },
     stage: { type: 'none' },
     choices: shuffle(rng, [x, y]).map((c) => ({ value: c.label, label: c.label })),
     choiceStyle: 'numbers',
@@ -808,10 +802,6 @@ function missingNumberKeypad(rng) {
     success: { speak: numbers.join(', ') },
   };
 }
-
-/** Les 36 paliers de calcul : +5, −5, ±5, +10, −10, ±10 … +100, −100, ±100. */
-export const CALC_PALIERS = [5, 10, 15, 20, 30, 40, 50, 60, 70, 80, 90, 100]
-  .flatMap((max) => ['+', '−', '±'].map((op) => ({ id: `${op}${max}`, op, max })));
 
 const OP_NAMES = { '+': 'additions', '−': 'soustractions', '±': 'additions et soustractions' };
 const opWord = (op) => (op === '+' ? 'plus' : 'moins');

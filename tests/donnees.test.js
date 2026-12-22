@@ -262,13 +262,13 @@ test('schémas : « de plus » et « de moins » dessinés du bon côté', () =>
   }
 });
 
-test('schémas : le prénom de l’enfant, avec l’élision (qu’Eva-Rose) et sans HTML', () => {
+test('schémas : le prénom de l’enfant, avec l’élision (qu’Alice) et sans HTML', () => {
   const rng = createRng(3);
   let elided = 0;
   for (let i = 0; i < 400; i++) {
-    const q = schemas.generate(randLevel(i), rng, i, { name: 'Eva-Rose' });
-    assert.doesNotMatch(q.instruction, /que Eva/, q.instruction);
-    if (q.instruction.includes('qu’Eva-Rose')) elided++;
+    const q = schemas.generate(randLevel(i), rng, i, { name: 'Alice' });
+    assert.doesNotMatch(q.instruction, /que Alice/, q.instruction);
+    if (q.instruction.includes('qu’Alice')) elided++;
   }
   assert.ok(elided > 0);
   const q = schemas.generate(5, createRng(1), 1, { name: '<b>Léo</b>' });

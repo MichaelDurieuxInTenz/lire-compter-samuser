@@ -9,13 +9,13 @@
 // courants (jamais celui de l'enfant).
 
 import { pick, randInt, sample, shuffle } from '../random.js';
+import { capitale } from '../texte.js';
 
 const EN = 'en-GB';
 /** Un morceau dit en anglais, un peu plus lentement que la normale. */
 const say = (text, rate = 0.85) => ({ text, lang: EN, rate });
 const enChoice = (value) => ({ value, label: value, lang: 'en' });
 const frChoice = (value) => ({ value, label: value });
-const capital = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
 
 /** Un mot en gros caractères (8 lettres au plus : plus long, il ne tient pas sur un petit téléphone), sinon une ligne. */
 function wordStage(text, lang) {
@@ -838,7 +838,7 @@ const ROWS = [
 ];
 
 const streetEn = ([a, prep, b]) => `The ${a} is ${prep} the ${b}.`;
-const streetFr = ([a, prep, b]) => `${capital(PLACES[a].fr)} est ${PREPOSITIONS[prep](PLACES[b].fr)}.`;
+const streetFr = ([a, prep, b]) => `${capitale(PLACES[a].fr)} est ${PREPOSITIONS[prep](PLACES[b].fr)}.`;
 /** La phrase de la rue et les mêmes lieux avec d'autres prépositions (jamais les lieux échangés). */
 function streetOptions(rng, [a, prep, b]) {
   const others = Object.keys(PREPOSITIONS).filter((p) => p !== prep && p !== CLOSE[prep]);

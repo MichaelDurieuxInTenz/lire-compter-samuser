@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  APP_ID, FORMAT, creerSauvegarde, dateEnClair, depuisBase64, exporterEnregistrements, importerEnregistrements, lireSauvegarde, nomFichier,
+  APP_ID, FORMAT, chiffrerSauvegarde, creerSauvegarde, dateEnClair, dechiffrerSauvegarde, depuisBase64, exporterEnregistrements, importerEnregistrements, lireSauvegarde, nomFichier,
   versBase64,
 } from '../app/js/sauvegarde.js';
 import { addChild, beginDuo, defaultStore, loadStore, saveStore, storeSnapshot, STORAGE_KEY } from '../app/js/storage.js';
@@ -28,14 +28,14 @@ function fakeRecordings(initial = {}) {
 
 function familyStore() {
   const store = defaultStore();
-  const eva = addChild(store, { name: 'Eva-Rose', look: 'fille', grade: 'CP' });
-  const matteo = addChild(store, { name: 'Matteo', look: 'garcon', grade: 'MS' });
-  store.profiles[eva].stars = 42;
-  store.profiles[eva].games = { lettres: { level: 4, answered: 30, correct: 27 } };
-  store.profiles[eva].photo = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ';
-  store.profiles[matteo].hiddenGames = ['labyrinthe'];
+  const alice = addChild(store, { name: 'Alice', look: 'fille', grade: 'CP' });
+  const lucas = addChild(store, { name: 'Lucas', look: 'garcon', grade: 'MS' });
+  store.profiles[alice].stars = 42;
+  store.profiles[alice].games = { lettres: { level: 4, answered: 30, correct: 27 } };
+  store.profiles[alice].photo = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ';
+  store.profiles[lucas].hiddenGames = ['labyrinthe'];
   store.settings.sessionLength = 15;
-  store.active = eva;
+  store.active = alice;
   return store;
 }
 
@@ -52,28 +52,38 @@ test('sauvegarde : tout revient à l’identique (prénoms, photo, étoiles, niv
   const file = JSON.stringify(creerSauvegarde(storeSnapshot(store), { version: '1.16.0', date: new Date('2026-10-10T14:30:00Z') }));
   const backup = lireSauvegarde(file);
   assert.equal(backup.ok, true);
-  assert.deepEqual(backup.enfants, ['Eva-Rose', 'Matteo']);
+  assert.deepEqual(backup.enfants, ['Alice', 'Lucas']);
   assert.equal(backup.date, '2026-10-10T14:30:00.000Z');
   assert.equal(backup.version, '1.16.0');
   // ce qui est restauré est exactement ce que l'app relirait sur l'appareil d'origine
   const storage = memoryStorage();
   saveStore(store, storage);
   assert.deepEqual(backup.store, loadStore(storage));
-  const eva = backup.store.profiles['eva-rose'];
-  assert.equal(eva.stars, 42);
-  assert.equal(eva.games.lettres.level, 4);
-  assert.match(eva.photo, /^data:image\/jpeg;base64,/);
-  assert.deepEqual(backup.store.profiles.matteo.hiddenGames, ['labyrinthe']);
+  const alice = backup.store.profiles['alice'];
+  assert.equal(alice.stars, 42);
+  assert.equal(alice.games.lettres.level, 4);
+  assert.match(alice.photo, /^data:image\/jpeg;base64,/);
+  assert.deepEqual(backup.store.profiles.lucas.hiddenGames, ['labyrinthe']);
   assert.equal(backup.store.settings.sessionLength, 15);
 });
 
 test('sauvegarde : pendant une partie à deux, c’est l’enfant d’avant la partie qui est gardé', () => {
   const store = familyStore();
-  beginDuo(store, ['eva-rose', 'matteo']);
-  store.active = 'matteo';
+  beginDuo(store, ['alice', 'lucas']);
+  store.active = 'lucas';
   const snapshot = storeSnapshot(store);
-  assert.equal(snapshot.active, 'eva-rose');
+  assert.equal(snapshot.active, 'alice');
   assert.equal(JSON.parse(JSON.stringify(snapshot)).duo, undefined);
+});
+
+test('sauvegarde : le code parental reste sur l’appareil (ni écrit, ni repris d’un ancien fichier)', () => {
+  const store = familyStore();
+  Object.assign(store.settings, { parentCode: '4815', parentCodeDate: '2026-12-01T00:00:00.000Z' });
+  const fichier = creerSauvegarde(storeSnapshot(store));
+  assert.doesNotMatch(JSON.stringify(fichier), /parentCode|4815/);
+  assert.equal(store.settings.parentCode, '4815', 'l’appareil garde le sien');
+  fichier.donnees.settings.parentCode = '1590'; // sauvegarde faite avant la 1.26
+  assert.equal(lireSauvegarde(JSON.stringify(fichier)).store.settings.parentCode, undefined);
 });
 
 test('sauvegarde : un fichier qui n’en est pas une est refusé, avec une phrase claire', () => {
@@ -126,4 +136,27 @@ test('sauvegarde : l’app garde la date de la dernière sauvegarde dans ses ré
   saveStore(store, storage);
   assert.equal(loadStore(storage).settings.lastBackup, '2026-10-10T14:30:00.000Z');
   assert.ok(storage.getItem(STORAGE_KEY).includes('lastBackup'));
+});
+
+test('sauvegarde protégée : illisible sans le mot de passe, identique avec', async () => {
+  const claire = creerSauvegarde(storeSnapshot(familyStore()), { version: '1.0.0', date: new Date('2026-10-10T12:00:00Z') });
+  const fichier = JSON.stringify(await chiffrerSauvegarde(claire, 'château d’eau', { tours: 1000 }));
+  assert.doesNotMatch(fichier, /Alice|Lucas|profiles|jpeg/, 'aucune donnée en clair');
+  const lue = lireSauvegarde(fichier);
+  assert.equal(lue.ok, false);
+  assert.equal(lue.chiffree, true);
+  assert.equal(await dechiffrerSauvegarde(fichier, 'chateau d’eau'), null);
+  assert.equal(await dechiffrerSauvegarde(fichier.replace(/"contenu":"../, '"contenu":"AA'), 'château d’eau'), null, 'fichier modifié');
+  // le même mot de passe, tapé sur un clavier qui écrit les accents en deux signes
+  assert.deepEqual(JSON.parse(await dechiffrerSauvegarde(fichier, 'château d’eau'.normalize('NFD'))), JSON.parse(JSON.stringify(claire)));
+  assert.deepEqual(lireSauvegarde(await dechiffrerSauvegarde(fichier, 'château d’eau')).enfants, ['Alice', 'Lucas']);
+});
+
+test('sauvegarde protégée : deux fichiers ne se ressemblent pas, un fichier piégé est refusé', async () => {
+  const claire = creerSauvegarde(storeSnapshot(familyStore()));
+  const [a, b] = await Promise.all([1, 2].map(() => chiffrerSauvegarde(claire, 'motdepasse', { tours: 1000 })));
+  assert.notEqual(a.chiffre.sel, b.chiffre.sel);
+  assert.notEqual(a.contenu, b.contenu);
+  assert.equal(await dechiffrerSauvegarde(JSON.stringify({ ...a, chiffre: { ...a.chiffre, tours: 1e12 } }), 'motdepasse'), null);
+  for (const texte of ['', '{}', 'null', '{"chiffre":{}}']) assert.equal(await dechiffrerSauvegarde(texte, 'x'), null);
 });

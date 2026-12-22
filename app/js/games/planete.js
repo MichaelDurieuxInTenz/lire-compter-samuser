@@ -14,8 +14,8 @@
 // Ton positif : on dit ce qu'on peut faire, jamais « c'est mal ».
 
 import { pick, sample, shuffle } from '../random.js';
+import { capitale } from '../texte.js';
 
-const capitalize = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
 const textChoices = (values) => values.map((v) => ({ value: v, label: v }));
 /** Une image et son nom écrit dessous (les poubelles, les gestes). */
 const captionChoice = (it) => ({ value: it.name, label: it.name, emoji: it.emoji, caption: it.name, name: it.name });
@@ -237,7 +237,7 @@ function pollution(rng) {
   const item = pick(rng, pollutes ? POLLUTES : CLEAN);
   return twoWay({
     key: `planete:pollue:${item.name}`,
-    sentences: [`${capitalize(item.name)}, ça pollue ?`],
+    sentences: [`${capitale(item.name)}, ça pollue ?`],
     emoji: item.emoji,
     answer: pollutes ? 'oui' : 'non',
     success: [pollutes ? 'Oui, ça pollue.' : 'Non, ça ne pollue pas.', item.tip],

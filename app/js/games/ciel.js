@@ -11,8 +11,8 @@
 // partie éclairée de la Lune est claire, l'ombre est une forme, le thermomètre a ses nombres.
 
 import { pick, randInt, sample, shuffle } from '../random.js';
+import { capitale } from '../texte.js';
 
-const capitalize = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
 const textChoices = (values) => values.map((v) => ({ value: v, label: String(v) }));
 /** Des images à toucher : l'emoji, et son nom pour les lecteurs d'écran. */
 const pictureChoices = (items) => items.map((it) => ({ value: it.name, label: it.emoji, name: it.name }));
@@ -600,7 +600,7 @@ function stars(rng) {
       key: `ciel:compte:${id}`,
       text,
       instruction: ['Compte les étoiles du dessin.', 'Combien y en a-t-il ?'],
-      stage: drawing({ kind: 'constellation', id }, `${capitalize(CONSTELLATIONS[id].name)}, une constellation`),
+      stage: drawing({ kind: 'constellation', id }, `${capitale(CONSTELLATIONS[id].name)}, une constellation`),
       choices: textChoices([count - 1, count, count + 1]),
       choiceStyle: 'words',
       answer: count,
@@ -612,7 +612,7 @@ function stars(rng) {
     key: `ciel:constellation:${item.id}`,
     text: item.text,
     ask: item.ask,
-    stage: drawing({ kind: 'constellation', id: item.id }, `${capitalize(CONSTELLATIONS[item.id].name)}, une constellation`),
+    stage: drawing({ kind: 'constellation', id: item.id }, `${capitale(CONSTELLATIONS[item.id].name)}, une constellation`),
     options: item.options,
     answer: item.answer,
     success: item.says,
@@ -1250,7 +1250,7 @@ export function makeWeek(rng) {
   return WEEK.map((day, i) => ({ day, w: ids[i], t: temps[i] }));
 }
 
-const describeWeek = (days) => `La météo de la semaine. ${days.map((d) => `${capitalize(d.day)} : ${WEATHER_BY_ID[d.w].name}, ${d.t} degrés`).join(' ; ')}.`;
+const describeWeek = (days) => `La météo de la semaine. ${days.map((d) => `${capitale(d.day)} : ${WEATHER_BY_ID[d.w].name}, ${d.t} degrés`).join(' ; ')}.`;
 
 /** Le bon jour et deux autres, dans l'ordre de la semaine. */
 function dayChoices(rng, days, answer) {

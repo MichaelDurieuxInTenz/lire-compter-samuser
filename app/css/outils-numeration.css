@@ -25,7 +25,7 @@
 }
 .base-dix-zone {
   position: relative; flex: 1 1 0; min-height: 48px; width: 100%;
-  background: var(--card); border-radius: 12px; box-shadow: inset 0 0 0 2px var(--field-line);
+  background: var(--card); border-radius: var(--r-m); box-shadow: inset 0 0 0 2px var(--field-line);
 }
 .base-dix-zone:active { background: var(--accent-soft); }
 /* casser ou grouper : les colonnes ont un bord en tirets (et le bouton du mode est enfoncé) */
@@ -37,16 +37,16 @@
 .base-dix-decomposition { font-size: 1.05rem; color: var(--ink); }
 .base-dix-info { margin: 0; min-height: 1.3em; font-size: 0.95rem; line-height: 1.3; font-weight: 700; color: var(--muted); text-align: center; }
 /* les blocs : une couleur et une forme par sorte (le nom est écrit au-dessus de la colonne) */
-.bloc-unite { fill: #ffd23f; stroke: #7a5c00; stroke-width: 1.2; }
+.bloc-unite { fill: var(--hint); stroke: var(--hint-ink); stroke-width: 1.2; }
 .bloc-dizaine { fill: #74c0fc; stroke: #1b4f80; stroke-width: 1.2; }
 .bloc-centaine { fill: #8ce99a; stroke: #1f6b33; stroke-width: 1.6; }
-.bloc-millier { fill: #ffa8a8; stroke: #8f1d1d; stroke-width: 1.2; }
-.bloc-millier-haut { fill: #ffd0d0; stroke: #8f1d1d; stroke-width: 1.2; stroke-linejoin: round; }
-.bloc-millier-cote { fill: #e57373; stroke: #8f1d1d; stroke-width: 1.2; stroke-linejoin: round; }
+.bloc-millier { fill: #ffa8a8; stroke: var(--bad-ink); stroke-width: 1.2; }
+.bloc-millier-haut { fill: #ffd0d0; stroke: var(--bad-ink); stroke-width: 1.2; stroke-linejoin: round; }
+.bloc-millier-cote { fill: #e57373; stroke: var(--bad-ink); stroke-width: 1.2; stroke-linejoin: round; }
 .bloc-trait { fill: none; stroke-width: 0.6; }
 .zone-dizaines .bloc-trait { stroke: #1b4f80; }
 .zone-centaines .bloc-trait { stroke: #1f6b33; stroke-width: 0.5; }
-.zone-milliers .bloc-trait { stroke: #8f1d1d; stroke-width: 0.7; }
+.zone-milliers .bloc-trait { stroke: var(--bad-ink); stroke-width: 0.7; }
 
 /* ---------- la droite numérique ---------- */
 .outil-droite {
@@ -82,11 +82,11 @@
 @keyframes droite-hop { from { transform: translate(-50%, -40%); } to { transform: translate(-50%, 0); } }
 .droite-saut {
   position: absolute; top: calc(62% * var(--haut)); transform: translate(-50%, -85%);
-  padding: 0 2px; border-radius: 6px; background: var(--card); color: var(--accent-dark);
+  padding: 0 2px; border-radius: var(--r-xs); background: var(--card); color: var(--accent-dark);
   font-size: min(0.8rem, 3.4vw); font-weight: 700; line-height: 1.2; white-space: nowrap;
 }
 .droite-graduations { position: absolute; inset: 0; }
-.droite-grad { position: absolute; top: 0; bottom: 0; border-radius: 10px; }
+.droite-grad { position: absolute; top: 0; bottom: 0; border-radius: var(--r-s); }
 .droite-grad:active { background: rgba(71, 85, 105, 0.14); }
 .droite-grad:focus-visible { outline-offset: -3px; }
 .droite-nombre { font-size: 1.4rem; text-align: center; }
@@ -99,7 +99,7 @@
 /* ---------- la balance des nombres ---------- */
 .balance-dessin { position: relative; flex: 1 1 0; min-height: 70px; max-height: 280px; width: 100%; max-width: 640px; }
 .balance-dessin svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.bal-pied { fill: #8a7f6e; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.bal-pied { fill: var(--field-line); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
 .bal-socle { fill: var(--ink); }
 .bal-fleau { fill: #c9b48a; stroke: var(--ink); stroke-width: 3; }
 .bal-cheville { fill: var(--ink); }
@@ -118,10 +118,10 @@
 .balance-cle {
   min-width: 0; min-height: 46px; padding: 2px 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  background: var(--card); border-radius: 10px; box-shadow: inset 0 0 0 2px var(--field-line);
+  background: var(--card); border-radius: var(--r-s); box-shadow: inset 0 0 0 2px var(--field-line);
   font-weight: 700; font-size: 1.1rem; line-height: 1;
 }
-.balance-cle.charge { box-shadow: inset 0 0 0 3px var(--ink); background: #fff1dc; }
+.balance-cle.charge { box-shadow: inset 0 0 0 3px var(--ink); background: var(--sable); }
 .balance-cle:active { transform: translateY(2px); }
 .balance-cle:disabled { cursor: default; opacity: 0.6; }
 .balance-cle:disabled:active { transform: none; }

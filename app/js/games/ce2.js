@@ -7,6 +7,7 @@
 import { pick, randInt, sample, shuffle } from '../random.js';
 import { textChoices } from './helpers.js';
 import { conjugate, personOf, subjectOf } from './grammaire.js';
+import { capitale } from '../texte.js';
 
 const CALCUL = 'Nombres et calcul';
 const NNBSP = ' ';
@@ -103,8 +104,6 @@ function numberChoices(values, unit = '') {
 }
 
 const nbsp = (text) => text.replace(/ ([?!:;])/g, ' $1');
-/** Une phrase dite qui commence par un nombre dit en mots (« mille 303… ») prend sa majuscule. */
-const cap = (text) => text[0].toUpperCase() + text.slice(1);
 
 // ================================================================ Les grands nombres
 
@@ -191,7 +190,7 @@ function decomposeQuestion(rng) {
     stage: { type: 'sentence', text: `${shown.map(ecrit).join(' + ')} = ?` },
     ...numberChoices(values),
     answer: n,
-    success: { speak: cap(`${shown.map(dit).join(' plus ')}, égale ${dit(n)}.`) },
+    success: { speak: capitale(`${shown.map(dit).join(' plus ')}, égale ${dit(n)}.`) },
   };
 }
 
@@ -236,7 +235,7 @@ function orderQuestion(rng) {
     order: asc ? 'asc' : 'desc',
     choices: [],
     answer: null,
-    success: { speak: cap(sorted.map(dit).join(', ')) },
+    success: { speak: capitale(sorted.map(dit).join(', ')) },
   };
 }
 
@@ -265,7 +264,7 @@ function sequenceQuestion(rng) {
     choices: [],
     answer,
     maxDigits: 5,
-    success: { speak: cap(numbers.map(dit).join(', ')) },
+    success: { speak: capitale(numbers.map(dit).join(', ')) },
   };
 }
 
@@ -311,7 +310,7 @@ function frameQuestion(rng) {
     choices: shuffle(rng, pairs).map((a) => ({ value: a * 1000, label: label(a) })),
     choiceStyle: 'sentences',
     answer: k * 1000,
-    success: { speak: cap(`${dit(n)} est entre ${dit(k * 1000)} et ${dit((k + 1) * 1000)}.`) },
+    success: { speak: capitale(`${dit(n)} est entre ${dit(k * 1000)} et ${dit((k + 1) * 1000)}.`) },
   };
 }
 

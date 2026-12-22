@@ -9,10 +9,8 @@
 // n'est jamais proposé contre « vole » pour lui ; le renard, omnivore, n'est pas classé).
 
 import { pick, sample, shuffle } from '../random.js';
+import { capitale, listeOu } from '../texte.js';
 
-const capitalize = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
-/** « vole, nage ou rampe » : les réponses lues à voix haute. */
-const spokenList = (labels) => (labels.length === 1 ? labels[0] : `${labels.slice(0, -1).join(', ')} ou ${labels.at(-1)}`);
 const textChoices = (values) => values.map((v) => ({ value: v, label: v }));
 /** Des images à toucher : l'emoji, et son nom pour les lecteurs d'écran. */
 const pictureChoices = (items) => items.map((it) => ({ value: it.name, label: it.emoji, name: it.name }));
@@ -39,7 +37,7 @@ function textQuestion({ key, text, emoji, options, answer, success, style = 'wor
   return {
     key,
     text,
-    instruction: [text, `${capitalize(spokenList(options))} ?`],
+    instruction: [text, `${capitale(listeOu(options))} ?`],
     stage: pictureStage(emoji),
     choices: textChoices(options),
     choiceStyle: style,
@@ -460,7 +458,7 @@ function listQuestion(rng, item, topic) {
     return twoWay({
       key: `${topic}:${item.text}:${item.answer}`,
       text: item.text,
-      instruction: [item.text, `${capitalize(spokenList(item.options))} ?`],
+      instruction: [item.text, `${capitale(listeOu(item.options))} ?`],
       emoji: item.emoji,
       options: item.options,
       answer: item.answer,
@@ -746,7 +744,7 @@ function habitats(rng) {
   return {
     key: `milieux:ou:${animal.name}:${options.join(',')}`,
     text: `Où vit ${animal.name} ?`,
-    instruction: [`Où vit ${animal.name} ?`, `${capitalize(spokenList(labels))} ?`],
+    instruction: [`Où vit ${animal.name} ?`, `${capitale(listeOu(labels))} ?`],
     stage: pictureStage(animal.emoji),
     choices: options.map((p) => ({ value: p, label: `${PLACES[p].emoji} ${PLACES[p].label}` })),
     choiceStyle: 'sentences',
@@ -882,7 +880,7 @@ function insects(rng) {
     const item = pick(rng, yes ? INSECTS : NOT_INSECTS);
     return twoWay({
       key: `milieux:insecte:${item.name}`,
-      text: `${capitalize(item.name)}, c’est un insecte ?`,
+      text: `${capitale(item.name)}, c’est un insecte ?`,
       emoji: item.emoji,
       options: ['oui', 'non'],
       answer: yes ? 'oui' : 'non',
@@ -937,7 +935,7 @@ function vertebrates(rng) {
   const backbone = rng() < 0.5;
   if (rng() < 0.6) {
     const item = pick(rng, backbone ? VERTEBRATES : INVERTEBRATES);
-    const text = `${capitalize(item.name)}, c’est un vertébré ou un invertébré ?`;
+    const text = `${capitale(item.name)}, c’est un vertébré ou un invertébré ?`;
     return twoWay({
       key: `milieux:vertebre:${item.name}`,
       text,
@@ -999,11 +997,11 @@ function families(rng) {
   chosen.push(...sample(rng, CLASS_ORDER.filter((c) => !chosen.includes(c)), 3 - chosen.length));
   const options = inOrder(CLASS_ORDER, chosen);
   const labels = options.map((c) => CLASSES[c].label);
-  const text = `${capitalize(animal.name)} est…`;
+  const text = `${capitale(animal.name)} est…`;
   return {
     key: `milieux:famille:${animal.name}:${options.join(',')}`,
     text,
-    instruction: [text, `${capitalize(spokenList(labels))} ?`],
+    instruction: [text, `${capitale(listeOu(labels))} ?`],
     stage: pictureStage(animal.emoji),
     choices: options.map((c) => ({ value: c, label: CLASSES[c].label })),
     choiceStyle: 'words',
@@ -1047,7 +1045,7 @@ function diets(rng) {
     });
   }
   const animal = pick(rng, EATERS);
-  const text = `${capitalize(animal.name)} est…`;
+  const text = `${capitale(animal.name)} est…`;
   return {
     key: `milieux:regime:${animal.name}`,
     text,

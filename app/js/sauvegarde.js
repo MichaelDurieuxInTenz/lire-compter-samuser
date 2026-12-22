@@ -7,11 +7,19 @@
 //   { app: 'lire-et-compter', format: 1, version: '1.16.0', date: '2026-10-10T14:30:00.000Z',
 //     donnees: { …ce que storage.js enregistre… },
 //     enregistrements: [{ id, mime, duration, savedAt, data: '<son en base64>' }] }
+//
+// Protégé par un mot de passe (format 2), ce même JSON est chiffré : AES-GCM 256 bits, clé tirée du mot de
+// passe par PBKDF2-SHA-256. Ni l'auteur ni personne ne peut le relire sans le mot de passe.
+//   { app: 'lire-et-compter', format: 2, date, chiffre: { tours, sel, iv }, contenu: '<base64>' }
 
 import { loadStore } from './storage.js';
 
 export const APP_ID = 'lire-et-compter';
 export const FORMAT = 1;
+const FORMAT_CHIFFRE = 2;
+/** Tours de PBKDF2 : le minimum conseillé par l'OWASP pour SHA-256. */
+const TOURS = 600_000;
+export const MOT_DE_PASSE_MIN = 8;
 
 const PAS_UNE_SAUVEGARDE = 'Ce fichier n’est pas une sauvegarde de l’app.';
 
@@ -35,9 +43,45 @@ export function depuisBase64(text) {
   }
 }
 
+/** Les données sans le code parental : il reste sur l'appareil, jamais dans un fichier qu'on envoie. */
+function sansCode(donnees) {
+  if (!donnees?.settings) return donnees;
+  const { parentCode, parentCodeDate, ...settings } = donnees.settings;
+  return { ...donnees, settings };
+}
+
 /** Le contenu du fichier de sauvegarde. `donnees` : ce que storage.js enregistre (storeSnapshot). */
 export function creerSauvegarde(donnees, { version = '', date = new Date(), enregistrements = [] } = {}) {
-  return { app: APP_ID, format: FORMAT, version, date: date.toISOString(), donnees, enregistrements };
+  return { app: APP_ID, format: FORMAT, version, date: date.toISOString(), donnees: sansCode(donnees), enregistrements };
+}
+
+/** Le chiffrement existe-t-il ici ? (seulement en https, ou sur l'ordinateur du développeur) */
+export const peutChiffrer = () => Boolean(globalThis.crypto?.subtle);
+
+async function cleDe(motDePasse, sel, tours) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(motDePasse.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: sel, iterations: tours }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+
+/** La sauvegarde (creerSauvegarde) chiffrée avec un mot de passe. */
+export async function chiffrerSauvegarde(sauvegarde, motDePasse, { tours = TOURS } = {}) {
+  const sel = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const contenu = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await cleDe(motDePasse, sel, tours), new TextEncoder().encode(JSON.stringify(sauvegarde)));
+  return { app: APP_ID, format: FORMAT_CHIFFRE, date: sauvegarde.date, chiffre: { tours, sel: versBase64(sel), iv: versBase64(iv) }, contenu: versBase64(contenu) };
+}
+
+/** Le texte de la sauvegarde d'origine ; null si le mot de passe est faux ou le fichier abîmé. */
+export async function dechiffrerSauvegarde(texte, motDePasse) {
+  try {
+    const { chiffre, contenu } = JSON.parse(texte);
+    const tours = Number(chiffre.tours);
+    if (!(tours >= 1 && tours <= 5_000_000)) return null; // un fichier piégé ne bloque pas l'appareil
+    const cle = await cleDe(motDePasse, depuisBase64(chiffre.sel), tours);
+    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: depuisBase64(chiffre.iv) }, cle, depuisBase64(contenu)));
+  } catch {
+    return null;
+  }
 }
 
 /** « lire-compter-sauvegarde-2026-10-10.json » */
@@ -65,7 +109,7 @@ function enregistrementValide(e) {
 /**
  * Lit un fichier de sauvegarde. Renvoie { ok: true, store, enregistrements, date, version, enfants }
  * (store : les données nettoyées comme au chargement de l'app, enfants : leurs prénoms), ou
- * { ok: false, raison } avec une phrase à montrer aux parents.
+ * { ok: false, raison } avec une phrase à montrer aux parents (chiffree: true s'il faut d'abord le mot de passe).
  */
 export function lireSauvegarde(texte) {
   let data;
@@ -74,6 +118,9 @@ export function lireSauvegarde(texte) {
   } catch {
     return { ok: false, raison: PAS_UNE_SAUVEGARDE };
   }
+  if (data?.app === APP_ID && data.chiffre && typeof data.contenu === 'string' && Number(data.format) === FORMAT_CHIFFRE) {
+    return { ok: false, chiffree: true, raison: 'Cette sauvegarde est protégée par un mot de passe.' };
+  }
   if (!data || typeof data !== 'object' || data.app !== APP_ID || !data.donnees || typeof data.donnees !== 'object') {
     return { ok: false, raison: PAS_UNE_SAUVEGARDE };
   }
@@ -81,7 +128,7 @@ export function lireSauvegarde(texte) {
     return { ok: false, raison: 'Cette sauvegarde vient d’une version plus récente de l’app : mettez l’app à jour, puis réessayez.' };
   }
   // les données passent par le même nettoyage qu'au lancement de l'app (profils abîmés écartés…)
-  const store = loadStore({ getItem: () => JSON.stringify(data.donnees) });
+  const store = loadStore({ getItem: () => JSON.stringify(sansCode(data.donnees)) });
   if (!store.order.length) return { ok: false, raison: 'Cette sauvegarde ne contient aucun enfant.' };
   const enregistrements = Array.isArray(data.enregistrements) ? data.enregistrements.filter(enregistrementValide) : [];
   return {

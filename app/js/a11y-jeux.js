@@ -89,6 +89,7 @@ export const LEVEL_SAMPLES = 24;
 
 /** Le niveau ne se joue-t-il qu'à l'oreille ? (tirage fixe : la réponse ne change pas) */
 export function levelListenOnly(game, level, samples = LEVEL_SAMPLES) {
+  if (game.fichier) return (game.ecoute || []).includes(level); // déjà tiré, noté dans le catalogue (scripts/preparer.mjs)
   const rng = createRng(level * 7919 + 17);
   for (let i = 0; i < samples; i++) {
     if (!isListenOnly(game.generate(level, rng, i, { name: 'Lou', season: 'printemps' }))) return false;

@@ -1,6 +1,6 @@
 // Fabrique des éléments DOM à partir des données des questions.
 
-import { ACCESSORIES, avatarSvg } from './characters.js';
+import { h } from './render-base.js';
 import { PIECES } from './games/logique.js';
 import { FLAGS, flagMarkup } from './games/drapeaux.js';
 import { balanceSvg, describeBalance, describeFigure, figureSvg } from './games/logique-plus.js';
@@ -55,30 +55,6 @@ export function readable(text) {
   return h('span', { class: 'syllabes' }, decouperPhrase(text).flatMap((parts, i) => (i ? [' ', ...syllableNodes(parts)] : syllableNodes(parts))));
 }
 
-/** h('div', {class: 'x', onclick}, enfant1, enfant2…) */
-export function h(tag, attrs = {}, ...children) {
-  const el = document.createElement(tag);
-  for (const [key, value] of Object.entries(attrs || {})) {
-    if (value === undefined || value === null || value === false) continue;
-    if (key.startsWith('on')) el.addEventListener(key.slice(2), value);
-    else if (key === 'class') el.className = value;
-    else if (key === 'style' && typeof value === 'object') {
-      for (const [prop, v] of Object.entries(value)) {
-        // une valeur absente ne doit pas devenir « undefined » : var(--scale, 1) n'utiliserait plus son 1
-        if (v === undefined || v === null) continue;
-        if (prop.startsWith('--')) el.style.setProperty(prop, v); // variables CSS (--cols…)
-        else el.style[prop] = v;
-      }
-    }
-    else el.setAttribute(key, value === true ? '' : value);
-  }
-  for (const child of children.flat()) {
-    if (child === null || child === undefined || child === false) continue;
-    el.append(child instanceof Node ? child : document.createTextNode(String(child)));
-  }
-  return el;
-}
-
 /** Une collection d'objets rangés par lignes de 5 (ou 10) : plus facile à dénombrer. */
 export function objectsGrid(emoji, count, perRow = 5, extraClass = '') {
   const rows = [];
@@ -95,7 +71,7 @@ function operationStage({ a, b, op, emoji, hideEquation = false }) {
     h('span', { class: 'num' }, b), h('span', { class: 'op' }, '='),
     h('span', { class: 'num gap' }, '?'));
   if (!emoji) return h('div', { class: 'stage-operation' }, eq);
-  // --cols : le nombre d'objets sur la ligne la plus large ; moins il y en a, plus ils sont grands (style.css)
+  // --cols : le nombre d'objets sur la ligne la plus large ; moins il y en a, plus ils sont grands (css/)
   let visual;
   if (op === '+') {
     visual = h('div', { class: 'operation-visual', style: { '--cols': Math.min(a, 5) + Math.min(b, 5) + 1 } },
@@ -333,9 +309,10 @@ function accordStage({ emoji, count = 1, from, to }) {
       from ? h('span', { class: 'accord-arrow', 'aria-hidden': 'true' }, '→') : null,
       h('span', { class: 'accord-to' }, to)));
 }
-/** Un dessin fabriqué en texte (HTML ou SVG) par le jeu : tableaux, graphiques, schémas en barres. */
+
+/** Un dessin fabriqué en texte (HTML ou SVG) par le jeu : tableaux, graphiques, schémas en barres (leur contenu se lit et se touche). */
 function markupStage(cls, markup, label) {
-  const el = h('div', { class: cls, 'aria-label': label || undefined });
+  const el = h('div', { class: cls, role: label ? 'group' : undefined, 'aria-label': label || undefined });
   el.innerHTML = markup;
   return el;
 }
@@ -364,7 +341,7 @@ function textStage({ title, text, lines, say }, actions) {
   // avec ses réponses sur un téléphone
   const long = (text || lines.join(' ')).length > 280 || (lines?.length ?? 0) >= 6;
   // un long texte peut défiler dans sa boîte (petit téléphone, ou tout texte avec le texte agrandi ou
-  // espacé : style.css) : il se fait aussi défiler au clavier
+  // espacé : css/) : il se fait aussi défiler au clavier
   const scroll = { tabindex: '0' };
   return h('div', { class: long ? 'stage-text long' : 'stage-text' },
     title ? h('h2', { class: 'text-title' }, title) : null,
@@ -818,7 +795,6 @@ function drawingElement(d, cls, label) {
   return el;
 }
 
-
 /**
  * Le mot révélé après une bonne réponse, son initial souligné et en couleur (`highlight` : nombre
  * de lettres du début), ou les lettres ajoutées d'un accord (liste de tranches [début, fin]).
@@ -834,27 +810,6 @@ export function revealWord(word, highlight = 0) {
   }
   if (pos < word.length) parts.push(word.slice(pos));
   return h('div', { class: word.length > 12 ? 'reveal long' : 'reveal' }, parts);
-}
-
-// Profils des enfants (prénom, dessin, photo) pour dessiner les portraits.
-let profiles = {};
-export function setProfiles(map) {
-  profiles = { ...map };
-}
-
-/** Portrait d'un enfant : sa photo si elle existe, sinon son dessin avec son prénom sur le tee-shirt. */
-export function avatar(id, extraClass = '', override = null) {
-  const { name = '', look = 'fille', photo = null, style = {} } = override || profiles[id] || {};
-  if (photo) {
-    const extra = ACCESSORIES.find((a) => a.id === style?.accessory);
-    return h('span', { class: `avatar avatar-photo avatar-${id} ${extraClass}` },
-      h('img', { src: photo, alt: name }),
-      extra ? h('span', { class: 'avatar-extra', 'aria-hidden': 'true' }, extra.emoji) : null,
-      h('span', { class: 'avatar-name', 'aria-hidden': 'true' }, name));
-  }
-  const el = h('span', { class: `avatar avatar-${id} ${extraClass}` });
-  el.innerHTML = avatarSvg(look, name, { style: style || {} });
-  return el;
 }
 
 /**
@@ -890,7 +845,8 @@ function markedSpans(text, mark, lang) {
 function karaokeStage({ title, emoji, sentences }, actions) {
   return h('div', { class: 'stage-karaoke' },
     h('div', { class: 'karaoke-head' }, h('span', { class: 'karaoke-emoji', 'aria-hidden': 'true' }, emoji), h('h2', { class: 'text-title' }, title)),
-    h('p', { class: 'karaoke-text' }, sentences.flatMap((sentence, i) => {
+    // tabindex : quand le texte agrandi défile dans sa boîte, on peut le faire défiler au clavier
+    h('p', { class: 'karaoke-text', tabindex: '0' }, sentences.flatMap((sentence, i) => {
       const el = h('span', { class: 'k-sentence', 'data-s': i }, wordSpans(sentence));
       return i ? [' ', el] : [el];
     })),

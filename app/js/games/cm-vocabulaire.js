@@ -5,10 +5,9 @@
 
 import { pick, shuffle } from '../random.js';
 import { textChoices } from './helpers.js';
+import { capitale, listeOu } from '../texte.js';
 
 const styleFor = (labels) => (labels.some((l) => l.length > 12) ? 'sentences' : 'words');
-const enListe = (labels) => (labels.length === 1 ? labels[0] : `${labels.slice(0, -1).join(', ')} ou ${labels.at(-1)}`);
-const capitalize = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
 
 // [mot, synonyme, deux mots de la même classe qui ne le sont pas]
 const SYNONYMES = [
@@ -113,7 +112,7 @@ function question({ key, text, stage = { type: 'none' }, reponse, autres, succes
   return {
     key,
     text,
-    instruction: lire ? [text, `${capitalize(enListe(options))} ?`] : text,
+    instruction: lire ? [text, `${capitale(listeOu(options))} ?`] : text,
     short: { key: `vocabulaire-cm:${key.split(':')[1]}`, text },
     stage,
     choices: textChoices(options),

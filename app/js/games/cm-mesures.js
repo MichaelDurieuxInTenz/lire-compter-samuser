@@ -16,6 +16,7 @@
 import { pick, randInt, sample, shuffle } from '../random.js';
 import { ecrit } from './ce2.js';
 import { virgule } from './cm-nombres.js';
+import { capitale } from '../texte.js';
 
 const MESURES = 'Monnaie et mesures';
 const INK = '#2b2d42';
@@ -230,7 +231,7 @@ function solideSvg({ nom }) {
     return face([A, B, F, G, H, D]) + [[A, B], [B, C], [C, D], [D, A], [B, F], [F, G], [G, C], [G, H], [H, D]].map(([p, q]) => trait(p, q)).join('')
       + [[A, E], [E, F], [E, H]].map(([p, q]) => trait(p, q, true)).join('');
   };
-  let body = '';
+  let body;
   if (nom === 'cube') body = boite(40, 70, 90, 90, 45, 40);
   else if (nom === 'pave') body = boite(20, 80, 140, 75, 45, 38);
   else if (nom === 'pyramide') {
@@ -679,7 +680,6 @@ const SOLIDES = {
   cone: { nom: 'cône' },
   boule: { nom: 'boule' },
 };
-const cap1 = (t) => `${t[0].toUpperCase()}${t.slice(1)}`;
 
 function solides(rng, index) {
   const kind = index % 3;
@@ -701,15 +701,15 @@ function solides(rng, index) {
       key: `geometrie-cm:compter:${id}:${quoi}`,
       consigne: `Combien ce solide a-t-il ${quoi === 'aretes' ? 'd’arêtes' : `de ${mot}`} ? Pense aussi à ${quoi === 'sommets' ? 'ceux' : 'celles'} qu’on ne voit pas.`,
       court: `Combien ${quoi === 'aretes' ? 'd’arêtes' : `de ${mot}`} ?`,
-      stage: dessin({ kind: 'cm-solide', nom: id }, cap1(s.le)),
+      stage: dessin({ kind: 'cm-solide', nom: id }, capitale(s.le)),
       choices: shuffle(rng, values).map((v) => ({ value: v, label: String(v) })), style: 'numbers', answer: s[quoi],
-      dire: `${cap1(s.le)} a ${s.faces} faces, ${s.sommets} sommets et ${s.aretes} arêtes.`,
+      dire: `${capitale(s.le)} a ${s.faces} faces, ${s.sommets} sommets et ${s.aretes} arêtes.`,
     });
   }
   const autres = ['des carrés', 'des rectangles', 'un carré et des triangles', 'des triangles et des rectangles'].filter((f) => f !== s.formes);
   return aToucher({
     key: `geometrie-cm:formes:${id}`, consigne: 'Quelles sont les formes des faces de ce solide ?', court: 'La forme des faces ?',
-    stage: dessin({ kind: 'cm-solide', nom: id }, cap1(s.le)),
+    stage: dessin({ kind: 'cm-solide', nom: id }, capitale(s.le)),
     choices: textes(shuffle(rng, [s.formes, ...sample(rng, autres, 2)])), style: 'sentences', answer: s.formes,
     dire: `Les faces ${s.du} sont ${s.formes}.`,
   });

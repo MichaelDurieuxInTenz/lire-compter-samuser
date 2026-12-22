@@ -10,6 +10,7 @@ import { conjugate, GRAMMAIRE_DATA, personOf, subjectOf } from '../app/js/games/
 import { createRng } from '../app/js/random.js';
 import { EXPLAIN_SENTENCES, explain, explainOperation, SAY } from '../app/js/explications.js';
 import { readFileSync } from 'node:fs';
+import { sourceApp } from './aides-source.js';
 
 const RUNS = 150;
 
@@ -192,7 +193,7 @@ test('comparer : la comparaison écrite est vraie et désigne la bonne réponse'
         assert.equal(q.answer, q.text.includes('le plus grand') ? hi : lo, q.key);
         assert.deepEqual([lo, hi].sort((x, y) => x - y), q.choices.map((c) => c.value).sort((x, y) => x - y));
       } else if (level === 5) {
-        const [a, b] = q.key.split(':').at(-1).split('-').map(Number);
+        const [a] = q.key.split(':').at(-1).split('-').map(Number);
         const shown = last.includes('=') ? '=' : Number(last.split(' < ')[0]) === a ? '<' : '>';
         assert.equal(shown, q.answer, q.key);
       } else if (level === 6) {
@@ -378,9 +379,9 @@ test('révisions, défis et parties à deux gardent l’explication ; les autres
 });
 
 test('l’encart est affiché après la première erreur seulement, et ses fichiers sont mis en cache', () => {
-  const main = readFileSync(new URL('../app/js/main.js', import.meta.url), 'utf8');
+  const main = sourceApp();
   assert.match(main, /session\.attempts === 0 && message === 'Essaie encore !' && !session\.chrono \? explain\(q\)/);
   const sw = readFileSync(new URL('../app/sw.js', import.meta.url), 'utf8');
-  for (const file of ['./js/explications.js', './js/explications-rendu.js', './css/explications.css']) assert.ok(sw.includes(`'${file}'`), file);
+  for (const file of ['js/explications.js', 'js/explications-rendu.js', 'css/explications.css']) assert.ok(sw.includes(`'${file}'`), file);
   assert.match(readFileSync(new URL('../app/index.html', import.meta.url), 'utf8'), /css\/explications\.css/);
 });

@@ -9,10 +9,8 @@
 // le téléphone qu'on recharge, l'eau, le corps humain, la mine de crayon pour le courant).
 
 import { pick, sample, shuffle } from '../random.js';
+import { capitale, listeOu } from '../texte.js';
 
-const capitalize = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
-/** « en bois, en métal ou en verre » : les réponses lues à voix haute. */
-const spokenList = (labels) => (labels.length === 1 ? labels[0] : `${labels.slice(0, -1).join(', ')} ou ${labels.at(-1)}`);
 const textChoices = (values) => values.map((v) => ({ value: v, label: v }));
 /** Des images à toucher : l'emoji, et son nom pour les lecteurs d'écran. */
 const pictureChoices = (items) => items.map((it) => ({ value: it.name, label: it.emoji, name: it.name }));
@@ -501,7 +499,7 @@ const circuitSays = (c) => (c.state === 'ok' && c.sw ? SWITCH_SAYS[c.sw] : CIRCU
 const switchName = (sw) => `l’interrupteur est ${sw === 'open' ? 'ouvert' : 'fermé'}`;
 const circuitName = (c) => {
   if (!c.sw) return CIRCUITS[c.state].name;
-  return c.state === 'ok' ? capitalize(switchName(c.sw)) : `${CIRCUITS[c.state].name}, ${switchName(c.sw)}`;
+  return c.state === 'ok' ? capitale(switchName(c.sw)) : `${CIRCUITS[c.state].name}, ${switchName(c.sw)}`;
 };
 
 // ---------------------------------------------------------------- 6. L'ampoule s'allume-t-elle ?
@@ -647,7 +645,7 @@ export const INSULATORS = [
   { emoji: '📄', name: 'la feuille de papier', matter: 'le papier' },
 ];
 const conductorSays = 'Le métal laisse passer le courant : c’est un conducteur.';
-const insulatorSays = (it) => `${capitalize(it.matter)} ne laisse pas passer le courant : c’est un isolant.`;
+const insulatorSays = (it) => `${capitale(it.matter)} ne laisse pas passer le courant : c’est un isolant.`;
 
 function conductors(rng) {
   const metal = rng() < 0.5;
@@ -969,7 +967,7 @@ function energy(rng) {
   return {
     key: `objets:energie:${item.text}:${options.join(',')}`,
     text: item.text,
-    instruction: [item.text, `${capitalize(spokenList(options.map((e) => ENERGIES[e].spoken)))} ?`],
+    instruction: [item.text, `${capitale(listeOu(options.map((e) => ENERGIES[e].spoken)))} ?`],
     stage: item.emoji ? { type: 'picture', emoji: item.emoji } : { type: 'none' },
     choices: options.map((e) => ({ value: e, label: ENERGIES[e].label })),
     choiceStyle: 'answers',
@@ -1069,7 +1067,7 @@ function chooseMatter(rng) {
   return {
     key: `objets:materiau:${item.text}`,
     text: item.text,
-    instruction: [item.text, `${capitalize(spokenList(options.map((m) => `en ${m}`)))} ?`],
+    instruction: [item.text, `${capitale(listeOu(options.map((m) => `en ${m}`)))} ?`],
     stage: { type: 'picture', emoji: item.emoji },
     choices: textChoices(options),
     choiceStyle: 'words',

@@ -103,7 +103,7 @@ test('sudoku : chaque grille est juste, a une seule solution et le nombre de cas
       assert.equal(independentCount(puzzle, size), 1, q.key);
       // niveaux 5 et plus : la grille se résout sans jamais deviner
       if (level >= 5) assert.ok(solvesBySingles(puzzle, size), q.key);
-      assert.ok(!/Eva|Matteo/.test(q.text + q.instruction), 'aucun prénom en dur');
+      assert.ok(!/Alice|Lucas/.test(q.text + q.instruction), 'aucun prénom en dur');
     }
   }
 });

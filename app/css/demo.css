@@ -8,7 +8,7 @@
   position: absolute; z-index: 2; right: -6px; bottom: -8px; /* sans déborder sur la bulle */
   width: 32px; height: 32px; border-radius: 50%;
   display: grid; place-items: center;
-  background: #1b5fae; color: #ffffff; /* contraste 6,4:1 */
+  background: var(--anglais-dark); color: #ffffff; /* contraste 6,4:1 */
   border: 2px solid #ffffff; box-shadow: 0 2px 0 var(--line);
   font-size: 1.05rem; font-weight: 700; line-height: 1;
 }
@@ -29,7 +29,7 @@
   /* le bout du doigt est au point montré */
   margin-left: -0.42em; margin-top: -0.06em;
   font-size: 54px; line-height: 1;
-  color: #2b2d42;
+  color: var(--ink);
   transform-origin: 42% 6%;
   opacity: 0;
   filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
@@ -41,28 +41,28 @@
 
 /* un toucher : un rond qui s'élargit */
 .demo-ring {
-  fill: rgba(255, 210, 63, 0.4); stroke: #2b2d42; stroke-width: 3;
+  fill: rgba(255, 210, 63, 0.4); stroke: var(--ink); stroke-width: 3;
   transform-box: fill-box; transform-origin: center;
   animation: demo-ring 0.5s ease-out forwards;
 }
 /* « regarde ici » : un rond en pointillés qui reste */
-.demo-ring.look { fill: none; stroke: #1b5fae; stroke-width: 4; stroke-dasharray: 7 6; animation: none; }
+.demo-ring.look { fill: none; stroke: var(--anglais-dark); stroke-width: 4; stroke-dasharray: 7 6; animation: none; }
 @keyframes demo-ring { from { transform: scale(0.4); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
 
 /* un glissé : un trait suit le doigt */
 .demo-trail {
-  fill: none; stroke: #1b5fae; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round;
+  fill: none; stroke: var(--anglais-dark); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 1 13; opacity: 0.9;
 }
 
 /* sans mouvement (mode calme, « réduire les animations ») : étapes numérotées et flèche */
 .demo-path {
-  fill: none; stroke: #1b5fae; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round;
+  fill: none; stroke: var(--anglais-dark); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 10 8;
 }
-.demo-arrow-head { fill: #1b5fae; }
-.demo-step circle { fill: #1b5fae; stroke: #ffffff; stroke-width: 3; }
-.demo-step.look circle { fill: #2b2d42; }
+.demo-arrow-head { fill: var(--anglais-dark); }
+.demo-step circle { fill: var(--anglais-dark); stroke: #ffffff; stroke-width: 3; }
+.demo-step.look circle { fill: var(--ink); }
 .demo-step text {
   fill: #ffffff; /* contraste 6,4:1 (et 14:1 sur le rond foncé) */
   font-family: 'Andika', sans-serif; font-size: 16px; font-weight: 700;
@@ -70,5 +70,5 @@
 }
 
 /* « regarde ici » : un cadre en pointillés ; « cherche par là » : la main passe sans toucher */
-.demo-box { fill: none; stroke: #1b5fae; stroke-width: 4; stroke-dasharray: 9 7; }
+.demo-box { fill: none; stroke: var(--anglais-dark); stroke-width: 4; stroke-dasharray: 9 7; }
 .demo-trail.hover, .demo-path.hover { stroke-width: 4; stroke-dasharray: 2 10; opacity: 0.75; }

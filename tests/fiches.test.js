@@ -11,6 +11,7 @@ import { mirrorCell } from '../app/js/games/logique.js';
 import {
   FICHE_MAX, FICHE_MIN, FICHE_NIVEAUX, NON_IMPRIMABLES, answerText, exerciseFrom, ficheGames, ficheLevels, isPrintable, makeFiche, paperText,
 } from '../app/js/fiches.js';
+import './jeux-charges.js';
 
 const SEEDS = [11, 2026, 777];
 
@@ -202,7 +203,7 @@ test('fiches : le prénom vient du profil, jamais écrit en dur', () => {
   assert.ok(JSON.stringify(fiche.exercises).includes('Zoé'));
   for (const file of ['app/js/fiches.js', 'app/js/fiches-ecran.js']) {
     const source = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
-    assert.doesNotMatch(source, /Eva-Rose|Matteo/, file);
+    assert.doesNotMatch(source, /Alice|Lucas/, file);
   }
 });
 

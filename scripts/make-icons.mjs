@@ -19,12 +19,12 @@ const page = (size) => `
   .icon span { position: absolute; width: 44%; height: 44%; border-radius: 50%; overflow: hidden;
     box-shadow: 0 0 0 ${size * 0.018}px #fff; }
   .icon span svg { width: 100%; height: 100%; display: block; }
-  .eva { left: 5%; top: 13%; }
-  .matteo { right: 5%; bottom: 13%; }
+  .fille { left: 5%; top: 13%; }
+  .garcon { right: 5%; bottom: 13%; }
 </style>
 <div class="icon">
-  <span class="eva">${avatarSvg('fille')}</span>
-  <span class="matteo">${avatarSvg('garcon')}</span>
+  <span class="fille">${avatarSvg('fille')}</span>
+  <span class="garcon">${avatarSvg('garcon')}</span>
 </div>`;
 
 const browser = await chromium.launch();

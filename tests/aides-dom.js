@@ -30,6 +30,8 @@ class FakeElement extends FakeNode {
 
   getAttribute(key) { return this.attributes[key] ?? null; }
 
+  hasAttribute(key) { return key in this.attributes; }
+
   addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
 
   append(...nodes) {
@@ -69,11 +71,14 @@ class FakeElement extends FakeNode {
     };
   }
 
-  /** Sélecteurs simples seulement : « .classe » ou un nom de balise. */
+  /** Sélecteurs simples seulement : « .classe », un nom de balise, « [attribut] », ou une liste (« button, [role], img[alt] »). */
   querySelectorAll(selector) {
-    const match = selector.startsWith('.')
-      ? (el) => el.classList.contains(selector.slice(1))
-      : (el) => el.tagName === selector.toUpperCase();
+    const un = (el, s) => {
+      if (s.startsWith('.')) return el.classList.contains(s.slice(1));
+      const [, tag, attr] = /^([a-z\d]*)(?:\[([\w-]+)\])?$/i.exec(s);
+      return (!tag || el.tagName === tag.toUpperCase()) && (!attr || el.hasAttribute(attr));
+    };
+    const match = (el) => selector.split(',').some((s) => un(el, s.trim()));
     const out = [];
     const walk = (el) => {
       for (const child of el.children) {

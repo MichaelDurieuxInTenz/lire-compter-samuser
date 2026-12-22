@@ -3,16 +3,14 @@
 import { pick, randInt, sample, shuffle } from '../random.js';
 import { numberChoices } from './helpers.js';
 import { DAYS, MONTHS } from './monde.js';
+import { capitale, listeOu } from '../texte.js';
 
 const euros = (n) => `${n} €`;
 const numberOptions = (rng, answer, count, min, max) => numberChoices(rng, answer, count, min, max).map((v) => ({ value: v, label: euros(v) }));
-const capitalize = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
 /** « 1 euro », « 3 euros » (pour la voix). */
 const eurosWord = (n) => `${n} euro${n > 1 ? 's' : ''}`;
 /** « le livre coûte », « les crayons coûtent » */
 const costs = (item) => (item.name.startsWith('les ') ? 'coûtent' : 'coûte');
-/** « à la ferme, dans la mer ou dans la forêt » : les réponses lues à voix haute. */
-const spokenList = (labels) => (labels.length === 1 ? labels[0] : `${labels.slice(0, -1).join(', ')} ou ${labels.at(-1)}`);
 
 // ---------------------------------------------------------------- La monnaie
 
@@ -72,7 +70,7 @@ function monnaiePlus(level, rng) {
       key: `monnaie:deux:${a.emoji}${pa}:${b.emoji}${pb}`,
       interaction: 'pay',
       text: `${a.emoji} et ${b.emoji} : paie les deux !`,
-      instruction: `${capitalize(a.name)} ${costs(a)} ${pa} euros, et ${b.name} ${costs(b)} ${pb} euros. Touche les pièces et les billets pour payer les deux.`,
+      instruction: `${capitale(a.name)} ${costs(a)} ${pa} euros, et ${b.name} ${costs(b)} ${pb} euros. Touche les pièces et les billets pour payer les deux.`,
       short: { key: 'monnaie:deux', text: 'Paie les deux !', speak: `${pa} euros, et ${pb} euros.` },
       stage: { type: 'sentence', text: `${a.emoji} ${pa}\u00a0€ + ${b.emoji} ${pb}\u00a0€` },
       values: PAY_VALUES,
@@ -95,7 +93,7 @@ function monnaiePlus(level, rng) {
     choices: numberOptions(rng, price, 4, 1, paid),
     choiceStyle: 'numbers',
     answer: price,
-    success: { speak: `${price} plus ${change}, égale ${paid}. ${capitalize(item.name)} ${costs(item)} ${price} euros.` },
+    success: { speak: `${price} plus ${change}, égale ${paid}. ${capitale(item.name)} ${costs(item)} ${price} euros.` },
   };
 }
 
@@ -227,13 +225,13 @@ function mesuresPlus(level, rng) {
     return {
       key: `mesures:estimer:${item.emoji}`,
       text: `En vrai, combien mesure ${item.name} ?`,
-      instruction: [`En vrai, combien mesure ${item.name} ?`, `${capitalize(spokenList(spoken))} ?`],
-      short: { key: 'mesures:estimer', text: `Combien mesure ${item.name} ?`, speak: [`${capitalize(item.name)} ?`, spokenList(spoken)] },
+      instruction: [`En vrai, combien mesure ${item.name} ?`, `${capitale(listeOu(spoken))} ?`],
+      short: { key: 'mesures:estimer', text: `Combien mesure ${item.name} ?`, speak: [`${capitale(item.name)} ?`, listeOu(spoken)] },
       stage: { type: 'picture', emoji: item.emoji },
       choices: options.map((o) => ({ value: o, label: o })),
       choiceStyle: 'answers',
       answer: item.answer,
-      success: { speak: `${capitalize(item.name)} mesure à peu près ${spokenMeasure(item.answer)}.` },
+      success: { speak: `${capitale(item.name)} mesure à peu près ${spokenMeasure(item.answer)}.` },
     };
   }
   if (level === 7) {
@@ -283,7 +281,7 @@ function mesuresPlus(level, rng) {
     choices: values.map((v) => ({ value: v, label: label(v) })),
     choiceStyle: 'words',
     answer,
-    success: { speak: `${capitalize(spokenMeasure(label(answer)))}, c’est ${adjective}. ${capitalize(spokenMeasure(`${k} ${rel.big}`))}, c’est ${spokenMeasure(`${k * rel.factor} ${rel.small}`)}.` },
+    success: { speak: `${capitale(spokenMeasure(label(answer)))}, c’est ${adjective}. ${capitale(spokenMeasure(`${k} ${rel.big}`))}, c’est ${spokenMeasure(`${k * rel.factor} ${rel.small}`)}.` },
   };
 }
 

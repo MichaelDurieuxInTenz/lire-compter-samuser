@@ -7,6 +7,7 @@ import { levelRange, programFor } from '../app/js/programs.js';
 import { GRADES } from '../app/js/storage.js';
 import { createRng } from '../app/js/random.js';
 import { COLOUR_PHRASES } from '../app/js/data/anglais-data.js';
+import './jeux-charges.js';
 
 const LEVEL_COUNTS = {
   calendrier: 7, monnaie: 7, mesures: 8, saisons: 7, 'animaux-monde': 7, pays: 8,

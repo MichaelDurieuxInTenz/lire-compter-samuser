@@ -404,7 +404,7 @@ export const tables = {
   icon: '✖️',
   skill: 'Tables de multiplication (×2, ×3, ×4, ×5, ×10)',
   levels: ['Table de 2', 'Table de 5', 'Table de 10', 'Table de 3', 'Table de 4', 'Tables mélangées', 'Le nombre qui manque', 'Problèmes de paquets', 'Problèmes de partage'],
-  generate(level, rng, index = 0, context = {}) {
+  generate(level, rng, _index = 0, context = {}) {
     if (level >= 7) return tablesBeyond(level, rng, context.name || 'Lou');
     const table = pick(rng, TABLES[level - 1]);
     const n = randInt(rng, 1, 10);
@@ -659,7 +659,7 @@ export const problemes = {
     'Trouver ce qui a changé',
     'Trouver le départ',
   ],
-  generate(level, rng, index = 0, context = {}) {
+  generate(level, rng, _index = 0, context = {}) {
     const name = context.name || 'Lou';
     const obj = pick(rng, STORY_OBJECTS);
     const max = [5, 5, 10, 10, 20, 100, 20, 20, 50, 100][level - 1];
@@ -1665,6 +1665,5 @@ export const sudoku = {
     };
   },
 };
-
 
 export const MATHS_EXTRA_GAMES = [formes, algorithmes, intrus, ombres, sudoku, tables, relier, ranger, problemes, doubles, heure];

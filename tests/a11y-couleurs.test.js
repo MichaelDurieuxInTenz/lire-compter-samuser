@@ -183,5 +183,5 @@ test('retours juste / faux : un signe ✓ ou ✗ en plus du vert et du rouge, po
   assert.match(css, /\.memory-card\.found::after \{\s*content: '✓'/);
   // et la feuille est chargée par la page, et gardée hors ligne
   assert.match(readFileSync(new URL('../app/index.html', import.meta.url), 'utf8'), /href="css\/aides\.css"/);
-  assert.match(readFileSync(new URL('../app/sw.js', import.meta.url), 'utf8'), /'\.\/css\/aides\.css'/);
+  assert.match(readFileSync(new URL('../app/sw.js', import.meta.url), 'utf8'), /'css\/aides\.css'/);
 });

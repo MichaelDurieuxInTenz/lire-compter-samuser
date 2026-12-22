@@ -34,7 +34,7 @@ test('logique pour aller plus loin : consignes en phrases entières, sans préno
     for (const { level, q } of questions(id, 20)) {
       for (const s of [q.text, q.instruction, q.short.text, ...[q.success.speak].flat()]) {
         assert.match(s, /[.?!]$/, `${id} niveau ${level} : « ${s} »`);
-        assert.ok(!/Léa|Eva|Matteo/.test(s), s);
+        assert.ok(!/Léa|Alice|Lucas/.test(s), s);
       }
     }
   }

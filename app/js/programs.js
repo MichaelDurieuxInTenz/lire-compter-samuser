@@ -30,7 +30,7 @@
 // à l'enfant parmi les niveaux de sa classe. Pour « calcul », les niveaux sont les paliers
 // (1 = +5, 2 = −5, 3 = ±5, 4 = +10 … 36 = ±100).
 
-import { DOMAINS, findGame } from './games/index.js';
+import { DOMAINS, findGame } from './jeux.js';
 
 export const PROGRAMS = {
   PS: {

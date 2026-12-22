@@ -27,9 +27,10 @@ import { COMPTAGE } from './outils/comptage.js';
 import { FORMES } from './outils/formes.js';
 import { NUMERATION } from './outils/numeration.js';
 import { TEMPS } from './outils/temps.js';
+import { outilsVisibles, RUBRIQUE_OUTILS } from './outils-rubrique.js';
 import { createRng } from './random.js';
 
-export const RUBRIQUE_OUTILS = { id: 'outils', title: 'Outils', icon: '🧰' };
+export { RUBRIQUE_OUTILS };
 
 export const FAMILLES = [
   { id: 'comptage', titre: 'Compter' },
@@ -60,7 +61,7 @@ export function outilsPour(grade) {
 
 /** Les outils d'un enfant : ceux de sa classe, sauf si les parents ont masqué la rubrique. */
 export function outilsDeLEnfant(child) {
-  if ((child?.hiddenDomains || []).includes(RUBRIQUE_OUTILS.id)) return [];
+  if (!outilsVisibles(child)) return [];
   return outilsPour(child?.grade || 'CP');
 }
 

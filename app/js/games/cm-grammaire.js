@@ -11,12 +11,10 @@
 
 import { pick, sample, shuffle } from '../random.js';
 import { textChoices } from './helpers.js';
+import { capitale, listeOu } from '../texte.js';
 
 const nbsp = (text) => text.replace(/ ([?!:;])/g, ' $1');
 const styleFor = (labels) => (labels.some((l) => l.length > 12) ? 'sentences' : 'words');
-const capitalize = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
-/** « nom, verbe, adjectif ou pronom » : les réponses lues à voix haute. */
-const enListe = (labels) => (labels.length === 1 ? labels[0] : `${labels.slice(0, -1).join(', ')} ou ${labels.at(-1)}`);
 
 // ================================================================ La phrase et ses fonctions
 
@@ -181,7 +179,7 @@ function soulignee({ key, phrase, mark, question, reponse, autres, rng, success 
   return {
     key,
     text: question,
-    instruction: [question, `${capitalize(enListe(options))} ?`],
+    instruction: [question, `${capitale(listeOu(options))} ?`],
     short: { key: `grammaire-cm:${question}`, text: question },
     stage: { type: 'sentence', text: nbsp(phrase), mark },
     choices: textChoices(options),

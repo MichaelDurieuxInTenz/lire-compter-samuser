@@ -1,18 +1,16 @@
 name: Simulateur iOS
 
 # Ouvre l'app dans Safari sur de vrais simulateurs iOS (Xcode, sur les Mac de GitHub, gratuits pour un
-# dépôt public) et parcourt les écrans de scripts/ios.mjs, piloté par safaridriver (le WebDriver
+# dépôt public seulement) et parcourt les écrans de scripts/ios.mjs, piloté par safaridriver (le WebDriver
 # d'Apple) : premier lancement, accueil, un jeu de chaque rubrique, jeux du CM, explication d'une
 # erreur, chaque outil de la boîte à outils (libre et en défi), réglages des parents, fiche d'un enfant,
 # puis « Vérifier l'affichage » de l'app (chaque niveau de chaque jeu, toutes les classes) ; l'iPad
 # aussi en paysage. Les captures et le rapport (index.html,
 # rapport.md) sont dans les artefacts « ios-… » ; le résumé s'affiche sur la page de l'exécution.
-# Se lance à la main (onglet Actions → Simulateur iOS → Run workflow) et quand ce test change.
+# Se lance seulement à la main (onglet Actions → Simulateur iOS → Run workflow) : dans un dépôt privé,
+# une minute de Mac est décomptée dix fois.
 on:
   workflow_dispatch:
-  push:
-    branches: ['claude/**', 'claude_mdu/**']
-    paths: ['scripts/ios.mjs', '.github/workflows/ios.yml']
 
 permissions:
   contents: read

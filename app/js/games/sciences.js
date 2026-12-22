@@ -4,10 +4,8 @@
 // cuillère en inox, une pièce de 1 € en cuivre-nickel : jamais proposées pour l'aimant).
 
 import { pick, sample, shuffle } from '../random.js';
+import { capitale, listeOu } from '../texte.js';
 
-const capitalize = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
-/** « en bois, en métal ou en verre » : les réponses lues à voix haute. */
-const spokenList = (labels) => (labels.length === 1 ? labels[0] : `${labels.slice(0, -1).join(', ')} ou ${labels.at(-1)}`);
 const textChoices = (values) => values.map((v) => ({ value: v, label: v }));
 /** Des images à toucher : l'emoji, et son nom pour les lecteurs d'écran. */
 const pictureChoices = (items) => items.map((it) => ({ value: it.name, label: it.emoji, name: it.name }));
@@ -128,7 +126,7 @@ function livingOrNot(rng) {
   const item = pick(rng, alive ? LIVING : NOT_LIVING);
   return twoWay({
     key: `vivant:vivant:${item.name}`,
-    text: `${capitalize(item.name)}, c’est vivant ou pas vivant ?`,
+    text: `${capitale(item.name)}, c’est vivant ou pas vivant ?`,
     emoji: item.emoji,
     options: ['vivant', 'pas vivant'],
     answer: alive ? 'vivant' : 'pas vivant',
@@ -435,7 +433,7 @@ function solidOrLiquid(rng) {
   const item = pick(rng, solid ? SOLIDS : LIQUIDS);
   return twoWay({
     key: `matiere:etat:${item.name}`,
-    text: `${capitalize(item.name)}, c’est solide ou liquide ?`,
+    text: `${capitale(item.name)}, c’est solide ou liquide ?`,
     emoji: item.emoji,
     options: ['solide', 'liquide'],
     answer: solid ? 'solide' : 'liquide',
@@ -446,7 +444,7 @@ function solidOrLiquid(rng) {
 // ---------------------------------------------------------------- 2 et 3. Glace, eau liquide ou vapeur
 
 const WATER = ['de la glace', 'de l’eau liquide', 'de la vapeur'];
-const WATER_SPOKEN = `${capitalize(spokenList(WATER))} ?`;
+const WATER_SPOKEN = `${capitale(listeOu(WATER))} ?`;
 const [ICE, LIQUID, VAPOUR] = WATER;
 // La vapeur d'eau est un gaz invisible : la buée et les nuages sont faits de gouttelettes (jamais
 // présentés comme de la vapeur).
@@ -584,11 +582,11 @@ function materials(rng) {
   // trois matières dans l'ordre habituel (bois, métal, plastique, verre) : la phrase lue reste la même
   const others = sample(rng, MATERIALS.filter((m) => m !== item.material), 2);
   const options = MATERIALS.filter((m) => m === item.material || others.includes(m));
-  const text = `${capitalize(item.name)} est en quelle matière ?`;
+  const text = `${capitale(item.name)} est en quelle matière ?`;
   return {
     key: `matiere:matiere:${item.name}:${options.join(',')}`,
     text,
-    instruction: [text, `${capitalize(spokenList(options.map((m) => `en ${m}`)))} ?`],
+    instruction: [text, `${capitale(listeOu(options.map((m) => `en ${m}`)))} ?`],
     stage: { type: 'picture', emoji: item.emoji },
     choices: textChoices(options),
     choiceStyle: 'words',
@@ -615,7 +613,7 @@ function transparency(rng) {
   const item = pick(rng, clear ? TRANSPARENT : OPAQUE);
   return twoWay({
     key: `matiere:lumiere:${item.name}`,
-    text: `${capitalize(item.name)}, c’est transparent ou opaque ?`,
+    text: `${capitale(item.name)}, c’est transparent ou opaque ?`,
     emoji: item.emoji,
     options: ['transparent', 'opaque'],
     answer: clear ? 'transparent' : 'opaque',

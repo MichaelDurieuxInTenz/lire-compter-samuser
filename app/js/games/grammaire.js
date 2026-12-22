@@ -20,6 +20,8 @@ const IRREGULAR = {
   futur: {
     être: ['serai', 'seras', 'sera', 'serons', 'serez', 'seront'],
     avoir: ['aurai', 'auras', 'aura', 'aurons', 'aurez', 'auront'],
+    aller: ['irai', 'iras', 'ira', 'irons', 'irez', 'iront'],
+    faire: ['ferai', 'feras', 'fera', 'ferons', 'ferez', 'feront'],
   },
 };
 const ENDINGS = {

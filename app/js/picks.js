@@ -1,7 +1,7 @@
 // Tirage des jeux, sans dépendance au DOM (testé dans tests/) : défi du jour, révisions et
 // partie à plusieurs. Les rubriques et les jeux masqués par les parents ne sont jamais tirés.
 
-import { findGame } from './games/index.js';
+import { findGame } from './jeux.js';
 import { isGameHidden, nearestLevel, programForChild } from './programs.js';
 import { createRng, sample, shuffle } from './random.js';
 import { gameStats, MAX_CHILDREN } from './storage.js';

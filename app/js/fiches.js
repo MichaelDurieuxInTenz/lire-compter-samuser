@@ -3,7 +3,7 @@
 // une case, relier, numéroter…), avec leurs corrigés. Ce fichier ne fabrique que des données
 // (pas de DOM) : le dessin de la fiche et l'écran sont dans fiches-ecran.js.
 
-import { GAMES } from './games/index.js';
+import { GAMES } from './jeux.js';
 import { createRng } from './random.js';
 
 export const FICHE_MIN = 6;

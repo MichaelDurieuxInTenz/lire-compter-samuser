@@ -5,7 +5,7 @@
 // pendant la vérification (main.js, verifierAffichage). Le rapport ne contient aucun prénom :
 // l'appareil, le navigateur, les classes, les jeux et les niveaux.
 
-import { findGame } from './games/index.js';
+import { findGame } from './jeux.js';
 import { levelRange, PROGRAMS } from './programs.js';
 import { GRADES } from './storage.js';
 import { navigateur } from './installation.js';

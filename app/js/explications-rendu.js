@@ -5,7 +5,7 @@
 // couleur seule : point plein (le nombre de départ), rond creux (ce qu'on ajoute), point barré
 // (ce qu'on enlève), case vide.
 
-import { h } from './render.js';
+import { h } from './render-base.js';
 
 /** Une étape : un calcul, ou une phrase avec un morceau mis en valeur (et ✔ / ✘ pour un essai). */
 function stepEl(step) {

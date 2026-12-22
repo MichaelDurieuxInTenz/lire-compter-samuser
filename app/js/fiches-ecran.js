@@ -3,12 +3,14 @@
 // aperçu, « Imprimer ou PDF »). Les exercices viennent de fiches.js ; la mise en page et
 // l'impression sont dans css/fiches.css.
 
-import { clockSvg, h, objectsGrid, renderChoiceContent, renderStage, setAides } from './render.js';
+import { clockSvg, objectsGrid, renderChoiceContent, renderStage, setAides } from './render.js';
+import { h } from './render-base.js';
 import { answerText, choiceText, ficheLevels, isPrintable, isWide, makeFiche, FICHE_MIN } from './fiches.js';
 import { levelRange, nearestLevel, programFor } from './programs.js';
 import { gameStats } from './storage.js';
 import { seasonOf } from './themes.js';
-import { findGame } from './games/index.js';
+import { findGame } from './jeux.js';
+import { compte } from './texte.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const noop = () => {};
@@ -466,8 +468,6 @@ function defaultLevel(kid, entry) {
   return entry.levels.reduce((best, l) => (Math.abs(l - current) < Math.abs(best - current) ? l : best), entry.levels[0]);
 }
 
-const plural = (n, one, many = `${one}s`) => `${n} ${n > 1 ? many : one}`;
-
 /** Le jour, dans le nom du PDF : « 11 octobre 2026 ». */
 const shortDate = (date = new Date()) => date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -549,7 +549,7 @@ export function fichesScreen(deps) {
     }
     for (const { chosen, games } of counters) {
       const titles = games.filter((e) => picks.has(e.game.id)).map((e) => e.game.title);
-      chosen.textContent = titles.length ? `✓ ${titles.join(' · ')}` : plural(games.length, 'jeu', 'jeux');
+      chosen.textContent = titles.length ? `✓ ${titles.join(' · ')}` : compte(games.length, 'jeu', 'jeux');
       chosen.classList.toggle('on', titles.length > 0);
     }
   };

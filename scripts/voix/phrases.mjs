@@ -34,8 +34,8 @@ const HERE = new URL('.', import.meta.url).pathname;
 // 87 petits textes et 7 textes du CM de plus : sans cela, 4 % des phrases seraient dites mot à mot)
 const BUDGET = Number(process.argv[2]) || 520000;
 const SEEDS = 300;
-const SEASONS = ['hiver', 'printemps', 'ete', 'automne', 'noel', 'halloween'];
-const PLACEHOLDER = 'Zélie'; // prénom de l'enfant pendant les tirages (découpé ensuite)
+export const SEASONS = ['hiver', 'printemps', 'ete', 'automne', 'noel', 'halloween'];
+export const PLACEHOLDER = 'Zélie'; // prénom de l'enfant pendant les tirages (découpé ensuite)
 const PRENOMS = readFileSync(`${HERE}prenoms.txt`, 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
 // une seule voix : Estelle, en français comme en anglais (modèle anglais de Pocket TTS)
 export const VOICES = { fr: 'estelle', en: 'estelle' };
@@ -102,7 +102,7 @@ export function outilsUtterances(tirages = SEEDS, decalage = 0) {
 
 // 1. ce que l'enfant entend
 const LOG = `${HERE}parole-e2e.json`;
-const SCENARIO_NAMES = ['Eva-Rose', 'Éva-Rose', 'Matteo', 'Lou', 'Zoé', 'Paris Saint-Germain Féminines'];
+export const SCENARIO_NAMES = ['Alice', 'Lucas', 'Lou', 'Zoé', 'Paris Saint-Germain Féminines'];
 // phrases fixes toujours enregistrées (dont celle du bouton d'essai des Réglages, vérifiée par le test)
 const TOUJOURS = ['Bravo ! Tu as trouvé la bonne réponse.', 'Essaie encore !', 'Bravo !', 'Choisis un jeu !', 'Choisis ton niveau !',
   // fin de partie au dernier niveau (main.js, finishSession)
@@ -146,11 +146,9 @@ const TOUJOURS = ['Bravo ! Tu as trouvé la bonne réponse.', 'Essaie encore !',
 // qu'il faut entendre naturellement). Chacune est donc enregistrée entière, comme celles de TOUJOURS.
 const ENTIERES = new Set(['histoire', 'geographie', 'republique', 'sciences-cm', 'anglais-cm', 'vocabulaire-cm', 'histoires', 'petits-textes', 'lecture-cm']);
 
-export function allUtterances() {
-  const list = gameUtterances();
-  const entieres = new Map();
-  for (const u of list) if (ENTIERES.has(u.game)) entieres.set(`${u.lang}|${u.rate}|${u.text}`, { ...u, poids: 1 });
-  list.push(...entieres.values());
+/** Ce que l'app dit hors des questions des jeux : menus, félicitations, outils, jeux bonus. */
+export function autresUtterances() {
+  const list = [];
   if (existsSync(LOG)) {
     for (const { text, lang, rate, count } of JSON.parse(readFileSync(LOG, 'utf8'))) {
       list.push({ text, lang, rate, poids: count * 0.2, names: SCENARIO_NAMES, game: 'app' });
@@ -164,6 +162,15 @@ export function allUtterances() {
   // les jeux bonus (1.25.0) : leurs consignes et leurs fins, enregistrées entières
   for (const text of phrasesBonus()) list.push({ text, poids: 1, names: [], game: 'bonus' });
   list.push(...outilsUtterances());
+  return list;
+}
+
+export function allUtterances() {
+  const list = gameUtterances();
+  const entieres = new Map();
+  for (const u of list) if (ENTIERES.has(u.game)) entieres.set(`${u.lang}|${u.rate}|${u.text}`, { ...u, poids: 1 });
+  list.push(...entieres.values());
+  list.push(...autresUtterances());
   return list;
 }
 
@@ -193,7 +200,7 @@ function select(utterances) {
   const considered = new Map(); // tous les candidats, choisis ou non
   const pick = (candidates, limit, type) => {
     for (const [key, { text, opts }] of candidates) if (!considered.has(key)) considered.set(key, { text, opts, type });
-    for (const [key, { w, text, opts }] of [...candidates].sort((a, b) => score(b[1].w, b[1].text) - score(a[1].w, a[1].text))) {
+    for (const [key, { text, opts }] of [...candidates].sort((a, b) => score(b[1].w, b[1].text) - score(a[1].w, a[1].text))) {
       if (spent >= limit) break;
       if (units.has(key)) continue;
       addUnit(text, opts, type);

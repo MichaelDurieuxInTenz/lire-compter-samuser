@@ -1,0 +1,16 @@
+/* ---------- Vie privée et sauvegarde protégée ---------- */
+
+.texte-suivi { max-width: 70ch; line-height: 1.55; }
+.texte-suivi p { margin: 8px 0 0; }
+.texte-suivi ul { margin: 8px 0 0; padding-left: 1.3em; }
+.texte-suivi li + li { margin-top: 6px; }
+.texte-suivi .link-action, [data-vie-privee] { min-height: 0; display: inline; overflow-wrap: anywhere; }
+.texte-suivi .big-btn { margin-top: 14px; }
+.backup-secret { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
+.backup-secret[hidden] { display: none; }
+.backup-secret .text-input { width: 100%; max-width: 26rem; }
+.backup-protege:empty { display: none; }
+
+/* ---- Un écran qui se charge (partie/lancer.js) ---- */
+.chargement { cursor: progress; }
+.hors-ligne { position: fixed; z-index: 50; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: min(92vw, 420px); margin: 0; padding: 14px 20px; border-radius: var(--r-l); background: #2b2440; color: #fff; font-size: 17px; font-weight: 700; text-align: center; }

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { APP, CHANGELOG } from '../app/js/config.js';
-import { offlineSafe, voiceScore } from '../app/js/speech.js';
+import { voiceScore, voixLocales } from '../app/js/speech.js';
 import { addChild, defaultStore, loadStore, resetChild, saveStore } from '../app/js/storage.js';
 import { avatarSvg, makeCharacter } from '../app/js/characters.js';
 
@@ -34,17 +34,14 @@ test('voix : Premium > améliorée > compacte, voix gadget écartées, accent de
   assert.ok(voiceScore(v('Rocko (français (France))')) < compact);
   assert.ok(voiceScore(v('Amélie', 'fr-CA')) < compact);
   assert.ok(voiceScore(v('Audrey', 'fr-FR', 'com.apple.voice.premium.fr-FR.Audrey')) > compact);
-  const edge = { ...v('Microsoft Denise Online (Natural) - French (France)'), localService: false };
-  assert.ok(voiceScore(edge) > voiceScore(v('Microsoft Hortense - French (France)')));
 });
 
-test('voix : hors connexion, une voix en ligne est remplacée par une voix de l’appareil', () => {
-  const online = { name: 'Google français', lang: 'fr-FR', localService: false };
-  const local = { name: 'Thomas', lang: 'fr-FR', localService: true };
-  assert.equal(offlineSafe(online, [online, local], 'fr-FR', true), online);
-  assert.equal(offlineSafe(online, [online, local], 'fr-FR', false), local);
-  assert.equal(offlineSafe(local, [online, local], 'fr-FR', false), local);
-  assert.equal(offlineSafe(online, [online], 'fr-FR', false), online, 'faute de mieux, on garde la voix choisie');
+test('voix : une voix en ligne n’est jamais utilisée (elle enverrait le prénom de l’enfant à Google ou à Microsoft)', () => {
+  const google = { name: 'Google français', lang: 'fr-FR', localService: false };
+  const thomas = { name: 'Thomas', lang: 'fr-FR', localService: true };
+  const daniel = { name: 'Daniel', lang: 'en-GB', localService: true };
+  assert.deepEqual(voixLocales([google, thomas, daniel], 'fr'), [thomas]);
+  assert.deepEqual(voixLocales([google], 'fr'), []);
 });
 
 function memoryStorage() {
@@ -55,18 +52,18 @@ function memoryStorage() {
 test('photo de profil : enregistrée, conservée après « effacer la progression », refusée si invalide', () => {
   const storage = memoryStorage();
   const store = defaultStore();
-  addChild(store, { name: 'Eva-Rose', look: 'fille' });
-  addChild(store, { name: 'Matteo', look: 'garcon' });
-  store.profiles.matteo.photo = 'data:image/jpeg;base64,AAAA';
-  store.profiles.matteo.stars = 8;
-  store.profiles['eva-rose'].photo = 'javascript:alert(1)';
+  addChild(store, { name: 'Alice', look: 'fille' });
+  addChild(store, { name: 'Lucas', look: 'garcon' });
+  store.profiles.lucas.photo = 'data:image/jpeg;base64,AAAA';
+  store.profiles.lucas.stars = 8;
+  store.profiles['alice'].photo = 'javascript:alert(1)';
   saveStore(store, storage);
   const loaded = loadStore(storage);
-  assert.equal(loaded.profiles.matteo.photo, 'data:image/jpeg;base64,AAAA');
-  assert.equal(loaded.profiles['eva-rose'].photo, null);
-  resetChild(loaded, 'matteo');
-  assert.equal(loaded.profiles.matteo.stars, 0);
-  assert.equal(loaded.profiles.matteo.photo, 'data:image/jpeg;base64,AAAA');
+  assert.equal(loaded.profiles.lucas.photo, 'data:image/jpeg;base64,AAAA');
+  assert.equal(loaded.profiles['alice'].photo, null);
+  resetChild(loaded, 'lucas');
+  assert.equal(loaded.profiles.lucas.stars, 0);
+  assert.equal(loaded.profiles.lucas.photo, 'data:image/jpeg;base64,AAAA');
 });
 
 test('réglages : les préférences de voix existent par défaut', () => {
