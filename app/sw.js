@@ -4,16 +4,16 @@
 // VERSION et FICHIERS (chaque fichier de l'app et son empreinte) sont écrits par « npm run preparer » : dès
 // qu'un fichier change, ce fichier-ci change aussi, et les navigateurs voient qu'il y a une mise à jour.
 
-const VERSION = 'a5919c761571';
+const VERSION = '685c31210965';
 const CACHE = `lire-et-compter-${VERSION}`;
-// Sons de la voix naturelle (voix/fr/…, voix/en/…) : leurs noms changent avec leur contenu, on les
-// garde donc d'une version à l'autre (seuls ceux qui ne sont plus dans voix/manifest.json sont retirés).
-// Ils ne sont pas dans FICHIERS. Sur le site, ils sont rangés dans des paquets (voix/paquet-….mp3) :
-// l'app télécharge les paquets et les redécoupe (voir prefetchVoices dans voix-telechargement.js) ; un son demandé
-// avant est pris directement dans son paquet (une partie du fichier seulement).
-// nouveau nom quand toute la voix change (1.23.0, nouveau modèle) : l'ancien cache est effacé d'un coup à
-// l'activation, sans avoir à le lister (au-delà d'environ 20 000 sons, Chrome refuse cache.keys())
-const VOICE_CACHE = 'lire-et-compter-voix-2';
+// Sons de la voix naturelle (voix/fr/…, voix/en/…) : rangés sur le site dans une cinquantaine de paquets
+// (voix/paquet-….mp3), dont le nom change avec le contenu. L'app les télécharge (prefetchVoices dans
+// voix-telechargement.js) et les garde entiers, d'une version à l'autre ; ils ne sont pas dans FICHIERS. Un son est
+// découpé ici, dans son paquet, au moment de le donner ; si le paquet n'est pas encore là, sa partie vient du site.
+// Ne jamais garder les sons un par un : Safari relit tout ce que l'app a gardé avant de rendre le premier fichier,
+// et 36 000 sons laissaient l'écran blanc au lancement (1.27.0).
+// Nouveau nom quand toute la voix ou son rangement change : l'ancien cache est effacé d'un coup à l'activation.
+const VOICE_CACHE = 'lire-et-compter-voix-3';
 const isVoiceClip = (url) => /\/voix\/(fr|en)\/[0-9a-f]+\.mp3$/.test(url.pathname);
 const isVoicePack = (url) => /\/voix\/paquet-[0-9a-f]+\.mp3$/.test(url.pathname);
 
@@ -65,7 +65,7 @@ const FICHIERS = {
   'js/characters.js': '440039dba2be',
   'js/code-parental.js': '0b5db95cb31e',
   'js/commun.js': 'aef15320005a',
-  'js/config.js': '7b5f01e67941',
+  'js/config.js': '6f85cfd8cf51',
   'js/couleurs.js': '9459fec7535f',
   'js/dashboard.js': 'b95af180abb5',
   'js/data/anglais-data.js': 'fd0d376b75cf',
@@ -189,7 +189,7 @@ const FICHIERS = {
   'js/themes.js': '6d20d8d460f9',
   'js/verif-affichage.js': '495661b09e7c',
   'js/voix-cles.js': '8908de3438c5',
-  'js/voix-telechargement.js': '8a19f2852e10',
+  'js/voix-telechargement.js': 'c55c192c2301',
   'js/zones/cartes.js': '839318c3f177',
   'js/zones/choix.js': 'f0802cb98bae',
   'js/zones/fluence.js': '51309324b741',
@@ -213,7 +213,7 @@ const EMPREINTES = './empreintes.json'; // rangé dans le cache : ce que contena
 async function copiesDejaLa() {
   const copies = new Map();
   for (const nom of await caches.keys()) {
-    if (nom === CACHE || nom === VOICE_CACHE || !nom.startsWith('lire-et-compter-')) continue;
+    if (nom === CACHE || nom.startsWith('lire-et-compter-voix-') || !nom.startsWith('lire-et-compter-')) continue;
     const cache = await caches.open(nom);
     const empreintes = await (await cache.match(EMPREINTES))?.json();
     for (const [fichier, empreinte] of Object.entries(empreintes || {})) copies.set(empreinte, () => cache.match(`./${fichier}`));
@@ -274,61 +274,58 @@ self.addEventListener('install', (event) => {
   event.waitUntil(installer().then(() => self.skipWaiting()));
 });
 
-/**
- * Retire du cache des voix les sons qui ne sont plus dans le manifeste de cette version. Au-delà
- * d'environ 20 000 sons, Chrome refuse de lister le cache (cache.keys()) : le nettoyage est alors
- * sauté (l'erreur est ignorée à l'activation) ; les anciens sons restent, sans gêner.
- */
+const manifesteDesVoix = async () => (await (await caches.open(CACHE)).match('./voix/manifest.json')) || fetch('./voix/manifest.json');
+
+/** Retire du cache des voix les paquets qui ne sont plus dans le manifeste de cette version. */
 async function pruneVoices() {
-  const manifest = await caches.match('./voix/manifest.json');
-  if (!manifest) return;
-  const wanted = new Set(Object.values((await manifest.json()).clips || {}));
+  const wanted = new Set(((await (await manifesteDesVoix()).json()).paquets || []).map(({ nom }) => nom));
   const cache = await caches.open(VOICE_CACHE);
   for (const request of await cache.keys()) {
-    const file = new URL(request.url).pathname.split('/voix/')[1];
-    if (!wanted.has(file)) await cache.delete(request);
+    if (!wanted.has(new URL(request.url).pathname.split('/voix/')[1])) await cache.delete(request);
   }
 }
 
-let packIndex = null; // son → { nom du paquet, début, taille }
+let packIndex = null; // son → { nom du paquet, début, fin }
 
 async function voiceIndex() {
   if (packIndex) return packIndex;
-  const response = (await caches.match('./voix/manifest.json')) || (await fetch('./voix/manifest.json'));
   const index = new Map();
-  for (const pack of (await response.json()).paquets || []) {
-    let start = 0;
-    for (const [file, size] of pack.sons) {
-      index.set(file, { pack, start, size });
-      start += size;
+  for (const { nom, sons } of (await (await manifesteDesVoix()).json()).paquets || []) {
+    let debut = 0;
+    for (const [file, taille] of sons) {
+      index.set(file, { nom, debut, fin: debut + taille });
+      debut += taille;
     }
   }
   packIndex = index;
   return index;
 }
 
-/** Un son pas encore sur l'appareil : sa partie du paquet (ou tout le paquet, si le serveur ne sait pas). */
-async function voiceFromPack(request, cache) {
-  const file = new URL(request.url).pathname.split('/voix/')[1];
-  const where = (await voiceIndex()).get(file);
-  if (!where) return fetch(request);
-  const end = where.start + where.size - 1;
-  const response = await fetch(new URL(`voix/${where.pack.nom}`, self.registration.scope), { headers: { Range: `bytes=${where.start}-${end}` } });
-  if (!response.ok) return response;
-  const body = await response.arrayBuffer();
-  const clip = (bytes) => new Response(bytes, { headers: { 'Content-Type': 'audio/mpeg' } });
-  if (response.status === 206) {
-    await cache.put(request, clip(body));
-    return clip(body);
-  }
-  // le paquet entier est arrivé : tous ses sons sont gardés
-  let start = 0;
-  await Promise.all(where.pack.sons.map(([name, size]) => {
-    const part = body.slice(start, start + size);
-    start += size;
-    return cache.put(new URL(`voix/${name}`, self.registration.scope).href, clip(part));
-  }));
-  return clip(body.slice(where.start, end + 1));
+// les derniers paquets lus, gardés en mémoire : une consigne prend souvent plusieurs sons dans les mêmes
+const PAQUETS_EN_MEMOIRE = 4;
+const paquetsLus = new Map(); // nom → promesse de son contenu (null s'il n'est pas sur l'appareil)
+
+function paquetGarde(nom) {
+  const lecture = paquetsLus.get(nom) || caches.open(VOICE_CACHE).then((cache) => cache.match(`./voix/${nom}`)).then((copie) => copie?.blob() ?? null);
+  const oublier = () => { if (paquetsLus.get(nom) === lecture) paquetsLus.delete(nom); };
+  paquetsLus.delete(nom); // remis en dernier : le plus ancien est oublié d'abord
+  paquetsLus.set(nom, lecture);
+  if (paquetsLus.size > PAQUETS_EN_MEMOIRE) paquetsLus.delete(paquetsLus.keys().next().value);
+  lecture.then((contenu) => { if (!contenu) oublier(); }, oublier);
+  return lecture;
+}
+
+/** Un son : découpé dans son paquet gardé sur l'appareil ; sinon, sa partie du paquet, demandée au site. */
+async function voiceFromPack(request) {
+  const place = (await voiceIndex()).get(new URL(request.url).pathname.split('/voix/')[1]);
+  if (!place) return fetch(request);
+  const { nom, debut, fin } = place;
+  const son = (paquet) => new Response(paquet.slice(debut, fin, 'audio/mpeg'), { headers: { 'Content-Type': 'audio/mpeg' } });
+  const garde = await paquetGarde(nom).catch(() => null);
+  if (garde) return son(garde);
+  const response = await fetch(new URL(`voix/${nom}`, self.registration.scope), { headers: { Range: `bytes=${debut}-${fin - 1}` } });
+  // 200 : un serveur qui ne sait pas envoyer un morceau envoie le paquet entier
+  return response.status === 200 ? son(await response.blob()) : response.ok ? new Response(await response.blob(), { headers: { 'Content-Type': 'audio/mpeg' } }) : response;
 }
 
 /** Une page ouverte pendant la publication a pu recevoir, elle aussi, des fichiers de deux versions (voir main.js). */
@@ -353,7 +350,7 @@ self.addEventListener('activate', (event) => {
 async function depuisLAppareil(request) {
   for (let essai = 0; essai < 2; essai++) {
     try {
-      // seulement dans le cache de l'app (petit), jamais dans celui des voix, trop long à parcourir
+      // seulement dans le cache de l'app, jamais dans celui des voix
       const copie = await (await caches.open(CACHE)).match(request, { ignoreSearch: true });
       if (!copie) return null;
       return new Response(await copie.arrayBuffer(), { status: copie.status, headers: copie.headers });
@@ -366,15 +363,10 @@ async function depuisLAppareil(request) {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== location.origin) return;
-  // un paquet de sons : téléchargé par l'app, qui le redécoupe (jamais gardé en entier)
+  // un paquet de sons : téléchargé par l'app, qui le garde
   if (isVoicePack(url)) return;
-  // un son de la voix naturelle ne change jamais : le cache d'abord, son paquet s'il n'y est pas encore.
-  // Recherche par adresse exacte : avec ignoreSearch, le navigateur parcourt les 14 000 sons à chaque fois.
   if (isVoiceClip(url)) {
-    event.respondWith(caches.open(VOICE_CACHE).then(async (cache) => {
-      const hit = await cache.match(event.request);
-      return hit || voiceFromPack(event.request, cache);
-    }));
+    event.respondWith(voiceFromPack(event.request));
     return;
   }
   event.respondWith(depuisLAppareil(event.request).then((copie) => copie || fetch(event.request)));
