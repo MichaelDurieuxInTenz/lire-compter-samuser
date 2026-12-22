@@ -360,8 +360,10 @@ Les consignes, les histoires, les nombres, les félicitations et environ 300 pr�
 dits par une **voix enregistrée à l'avance** avec Pocket TTS (Kyutai), bien plus naturelle que les
 voix de synthèse : une seule voix, Estelle, en français comme en anglais. Chaque phrase est dite d'un
 seul tenant, avec une petite pause entre les phrases ; les phrases rares sont dites par morceaux, mais
-toujours par Estelle. Les sons se téléchargent en arrière-plan après la première ouverture ;
-*Réglages → Son et voix* montre où en est le téléchargement. Ensuite, la voix marche aussi en mode avion. Un prénom
+toujours par Estelle. L'app télécharge en arrière-plan les sons utiles aux classes de vos
+enfants (17 à 74 Mo selon la classe), mais rien d'avance sur les données mobiles, quand le navigateur les
+signale (pas l'iPhone). *Réglages → Son et voix* montre où en est le téléchargement, et *Tout télécharger*
+prend les 154 Mo avant un voyage. Ensuite, la voix marche aussi en mode avion. Un prénom
 peu courant, ou un son pas encore téléchargé, est dit par la voix de l'appareil, comme quand on coupe
 *Réglages → Son et voix → Voix naturelle*.
 
@@ -371,7 +373,8 @@ Pour que la voix de l'appareil soit, elle aussi, plus naturelle :
   télécharger une voix « Premium » ou « améliorée » (et une voix anglaise pour l'anglais).
 - **Android** : *Paramètres → Accessibilité → Synthèse vocale* : moteur Google, langue
   française, et télécharger la voix de meilleure qualité.
-- **Windows** : avec Edge, les voix « Natural » de Microsoft sont proposées.
+- **Windows** : *Paramètres → Heure et langue → Voix*, puis ajouter une voix française. Les voix en ligne
+  (« Online », « Natural » dans Edge) ne sont pas utilisées : elles enverraient chaque phrase à Microsoft.
 
 ---
 
@@ -387,8 +390,7 @@ images, les sons et les progrès sont sur l'appareil (le test automatique ouvre 
 mode avion). Les mises à jour arrivent toutes seules : à chaque retour dans l'application (avec
 Internet), elle demande au serveur s'il y a une nouvelle version, puis se recharge sur « Qui joue ? »
 ou sur l'accueil d'un enfant, jamais pendant une partie (le test automatique publie une nouvelle
-version pendant qu'elle est ouverte). Elle redemande chaque fichier au serveur, sans reprendre une
-copie gardée par le téléphone.
+version pendant qu'elle est ouverte). Seuls les fichiers qui ont changé sont téléchargés.
 La voix naturelle marche hors connexion une fois ses sons téléchargés (automatiquement, après la
 première ouverture). La voix de l'appareil, pour les phrases rares, marche aussi hors connexion sur
 iPhone, iPad et Android (si la voix française est téléchargée) ; sur ordinateur, l'app choisit alors
@@ -422,14 +424,20 @@ Toute donnée nouvelle gardée ou envoyée doit y être décrite (`app/js/parent
 ## Pour les développeurs
 
 Aucune étape de compilation : HTML, CSS et JavaScript (modules ES) dans `app/`, publiés sur
-Cloudflare Pages (projet `lire-compter-samuser`, adresse `fun.ermdx.app`) à chaque fusion sur `master`.
-Réglages du projet : branche `master`, aucune commande de construction, dossier de sortie `app`.
+Cloudflare Pages (projet `lire-compter-samuser`, adresse `fun.ermdx.app`).
+
+**Mise en production.** Une fusion sur `master` qui change `app/` lance la série complète de tests
+(`.github/workflows/production.yml`). Si tout passe, la branche `production` avance, et Cloudflare Pages la publie.
+Réglages du projet Cloudflare : branche de production `production`, aucune commande de construction, dossier de
+sortie `app`. Correction urgente : lancer ce workflow à la main avec « rapide ».
 Chaque pull request reçoit aussi une adresse d'aperçu `….lire-compter-samuser.pages.dev`.
 
 ```bash
-npm install          # Playwright, pour le test de bout en bout et les icônes
+npm install          # outils de test seulement (Playwright, ESLint, sources de vérification)
 npm start            # http://localhost:8080
-npm test             # tests unitaires (node --test)
+npm run preparer     # après tout changement dans app/ : catalogue des jeux, modules du démarrage, service worker
+npm run lint         # contrôle du code (ESLint)
+npm test             # ESLint, puis tests unitaires (node --test)
 npm run test:e2e     # parcours complet + mise en page sur 14 iPhone (dont 3 en paysage), 12 iPad, 8 Android + 3 grands écrans
 npm run icons        # régénère les icônes
 ```
@@ -441,9 +449,11 @@ parcours complet ou la mise en page seulement), `SHARD=2/4` (un quart de la mise
 `PORT=8124` (plusieurs tests en même temps), `CHROMIUM_PATH=…` (un Chromium déjà installé).
 Aussi : `A11Y=1` (le profil d'accessibilité exigeant), `DEVICES=375x667,667x375` (quelques écrans),
 `SCREENSHOTS=dossier` (une capture de chaque écran fautif), `PARTS=a11y` (contrastes, axe-core, clavier).
-Sur GitHub, le test tourne en 10 morceaux en même temps : le parcours complet, 4 quarts de la mise en
+Sur GitHub, chaque pull request passe un contrôle court (`ECHANTILLON=1` : six écrans types). La série
+complète passe avant chaque mise en production, en 10 morceaux : le parcours complet, 4 quarts de la mise en
 page, l'accessibilité et 4 quarts du profil d'accessibilité exigeant (`A11Y=1` : tous les jeux, au
-premier niveau, à celui du milieu et au dernier, sur tous les appareils).
+premier niveau, à celui du milieu et au dernier, sur tous les appareils). Elle prend environ 6 heures de
+machine : dans un dépôt privé, ces minutes sont comptées.
 
 Ces tests utilisent Chromium à la taille de chaque appareil. Pour voir l'app dans le vrai Safari
 d'iOS, `npm run test:ios` (sur un Mac avec Xcode, après `sudo safaridriver --enable`) l'ouvre dans
@@ -457,9 +467,15 @@ sur la machine Xcode 27 de GitHub, Safari ne se laisse pas piloter dans le simul
 | Fichier | Rôle |
 |---|---|
 | `app/js/games/*.js` | Les jeux : chacun génère des questions décrites par des données |
+| `app/js/jeux.js`, `app/js/catalogue.js` | La fiche de chaque jeu ; son contenu est chargé quand on y joue |
 | `app/js/programs.js` | Programme par classe (jeux et niveaux) |
-| `app/js/main.js` | Écrans, profils et déroulement d'une partie |
-| `app/js/render.js` | Dessin des questions (objets, horloge, scènes…) |
+| `app/js/main.js` | Démarrage de l'app |
+| `app/js/etat.js`, `ecran.js`, `barre.js`, `navigation.js` | Données en cours, affichage d'un écran, barre du haut, retour |
+| `app/js/ecrans/` | « Qui joue ? », accueil, rubriques, à plusieurs, récompenses |
+| `app/js/partie/`, `app/js/zones/` | Déroulement d'une partie, façons de répondre |
+| `app/js/parents/` | Espace parents, réglages, vie privée |
+| `app/js/render.js`, `render-base.js` | Dessin des questions (objets, horloge, scènes…), création des éléments |
+| `app/css/` | Un fichier par sujet ; couleurs et arrondis communs dans `socle.css` |
 | `app/js/dashboard.js` | Tableau de bord des parents |
 | `app/js/characters.js` | Personnages fille et garçon (SVG), prénom sur le tee-shirt |
 | `app/js/storage.js` | Profils et progression, enregistrés sur l'appareil |
@@ -471,7 +487,8 @@ sur la machine Xcode 27 de GitHub, Safari ne se laisse pas piloter dans le simul
 | `app/js/demo.js` | La main qui montre le geste la première fois |
 | `app/js/fiches.js`, `app/js/fiches-ecran.js` | Fiches à imprimer |
 | `app/js/outils.js`, `app/js/outils/` | La boîte à outils |
-| `app/sw.js` | Mode hors ligne : tout nouveau fichier doit être ajouté à `PRECACHE` |
+| `app/sw.js` | Mode hors ligne et mises à jour (liste des fichiers écrite par `npm run preparer`) |
+| `docs/sources-des-donnees.md` | D'où viennent les données des jeux, ce qui est vérifié et ce qui reste à relire |
 | `app/js/speech.js`, `app/js/voix-cles.js` | Voix naturelle (sons de `app/voix/`), sinon voix de l'appareil |
 | `scripts/voix/` | Fabrication des sons de la voix naturelle (voir ci-dessous) |
 | `scripts/smoke.mjs`, `scripts/ios.mjs` | Test de bout en bout (Chromium), parcours dans Safari sur simulateur iOS |
