@@ -430,6 +430,9 @@ Cloudflare Pages (projet `lire-compter-samuser`, adresse `fun.ermdx.app`).
 (`.github/workflows/production.yml`). Si tout passe, la branche `production` avance, et Cloudflare Pages la publie.
 Réglages du projet Cloudflare : branche de production `production`, aucune commande de construction, dossier de
 sortie `app`. Correction urgente : lancer ce workflow à la main avec « rapide ».
+La série complète prend environ 420 minutes de machine. Lancée avant la fusion (*Actions → Tests → Run workflow*,
+« complet », sur une branche à jour avec `master`), elle n'est pas refaite après : si le contenu est identique au
+fichier près, la publication suit en quelques minutes.
 Chaque pull request reçoit aussi une adresse d'aperçu `….lire-compter-samuser.pages.dev`.
 
 ```bash

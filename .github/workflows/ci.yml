@@ -1,7 +1,8 @@
 name: Tests
 
 # Contrôle rapide de chaque pull request (échantillon d'écrans). La série complète passe avant chaque
-# mise en production (production.yml) ; elle peut aussi être lancée ici à la main sur une branche.
+# mise en production (production.yml) ; elle peut aussi être lancée ici à la main sur une branche à jour avec
+# master, avant la fusion : production.yml reprend alors son résultat au lieu de la refaire.
 on:
   pull_request:
     paths-ignore: ['**/*.md']
@@ -26,3 +27,13 @@ jobs:
     uses: ./.github/workflows/tests.yml
     with:
       complet: ${{ inputs.complet || false }}
+
+  # la preuve que cherche scripts/deja-teste.sh (ce nom y est écrit aussi) : seulement si tout a passé
+  complete:
+    name: série complète verte
+    needs: tests
+    if: ${{ inputs.complet }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "Tout est passé sur ${{ github.sha }}"

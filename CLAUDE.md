@@ -21,6 +21,8 @@ Interface et commentaires en français.
   et dans `sw.js` la liste des fichiers, leurs empreintes et `VERSION`. Ne rien y changer à la main (les tests vérifient).
 - Publication : une fusion sur `master` lance la série complète de tests (`production.yml`) ; si tout passe, la branche
   `production` avance et Cloudflare Pages la publie (https://fun.ermdx.app). Ne jamais pousser sur `production`.
+  La série complète (environ 420 minutes de machine) ne se paie qu'une fois : lancée avant la fusion (`ci.yml`, « complet »)
+  sur une branche à jour avec `master`, elle n'est pas refaite après, si le contenu est identique (`scripts/deja-teste.sh`).
 - Navigation : chaque écran a son bouton Retour en haut à gauche (`topBar({ onBack })` ou `cornerActions`), marqué
   `data-retour` ; le bouton Retour du navigateur et le geste d'Android font la même chose (`navigation.js`).
   Dans l'app installée sur iPhone, glisser depuis le bord gauche aussi (`geste-retour.js`, `ONLY=geste`).
