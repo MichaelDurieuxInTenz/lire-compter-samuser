@@ -1,7 +1,9 @@
 name: Mise en production
 
 # À chaque fusion sur master qui change l'app : la série complète de tests, puis, seulement si tout
-# passe, la branche « production » avance jusqu'à ce commit. Cloudflare Pages publie cette branche
+# passe, la branche « production » avance jusqu'à ce commit. Si la série complète est déjà passée avant la
+# fusion (ci.yml, « complet ») sur exactement le même contenu, elle n'est pas refaite : la publication suit
+# en quelques minutes. Cloudflare Pages publie cette branche
 # (réglage du projet : branche de production = « production »), jamais master directement.
 # Correction urgente : lancer ce workflow à la main avec « rapide » (échantillon d'écrans).
 on:
@@ -24,16 +26,40 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # le même contenu (même arbre git : app, tests, workflows…) a-t-il déjà passé la série complète ?
+  deja-teste:
+    name: déjà testé ?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      fait: ${{ steps.chercher.outputs.fait }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DEPOT: ${{ github.repository }}
+      COMMIT: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: chercher
+        run: bash scripts/deja-teste.sh
+
   tests:
     name: tests
+    needs: deja-teste
+    # au moindre doute (rien trouvé, recherche en panne), toute la série est refaite
+    if: ${{ !cancelled() && needs.deja-teste.outputs.fait != 'true' }}
     uses: ./.github/workflows/tests.yml
     with:
       complet: ${{ !inputs.rapide }}
 
   publier:
     name: publier
-    needs: tests
-    if: github.ref == 'refs/heads/master'
+    needs: [deja-teste, tests]
+    if: >-
+      ${{ !cancelled() && github.ref == 'refs/heads/master' &&
+      (needs.tests.result == 'success' || (needs.tests.result == 'skipped' && needs.deja-teste.outputs.fait == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     # le seul travail qui écrit dans le dépôt : il déplace la branche « production », rien d'autre
