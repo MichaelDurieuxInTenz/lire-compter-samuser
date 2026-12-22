@@ -15,6 +15,8 @@ Interface et commentaires en français.
   `jeux.js` / `catalogue.js` ; `games/index.js` (tous les jeux) ne sert qu'aux scripts et aux tests.
 - Jamais de page vide : `secours.js` (script à part, sans import) recharge la page si un fichier du démarrage n'arrive
   pas, puis affiche un message ; le service worker lit chaque fichier en entier avant de le donner (`ONLY=secours`).
+- Jamais deux versions mélangées : le service worker n'installe une version que si chaque fichier a la bonne empreinte
+  (`ONLY=mise-a-jour`). Ne donc activer chez Cloudflare aucune option qui modifie les fichiers (minification, Rocket Loader…).
 - `npm run preparer` après tout changement dans `app/` : il écrit `catalogue.js`, les `modulepreload` de `index.html`,
   et dans `sw.js` la liste des fichiers, leurs empreintes et `VERSION`. Ne rien y changer à la main (les tests vérifient).
 - Publication : une fusion sur `master` lance la série complète de tests (`production.yml`) ; si tout passe, la branche

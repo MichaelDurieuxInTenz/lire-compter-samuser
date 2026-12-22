@@ -389,7 +389,8 @@ images, les sons et les progrès sont sur l'appareil (le test automatique ouvre 
 mode avion). Les mises à jour arrivent toutes seules : à chaque retour dans l'application (avec
 Internet), elle demande au serveur s'il y a une nouvelle version, puis se recharge sur « Qui joue ? »
 ou sur l'accueil d'un enfant, jamais pendant une partie (le test automatique publie une nouvelle
-version pendant qu'elle est ouverte). Seuls les fichiers qui ont changé sont téléchargés.
+version pendant qu'elle est ouverte). Seuls les fichiers qui ont changé sont téléchargés, et une version
+n'est installée que si tous ses fichiers sont les bons : deux versions ne se mélangent jamais.
 La voix naturelle marche hors connexion une fois ses sons téléchargés (automatiquement, après la
 première ouverture). La voix de l'appareil, pour les phrases rares, marche aussi hors connexion sur
 iPhone, iPad et Android (si la voix française est téléchargée) ; sur ordinateur, l'app choisit alors

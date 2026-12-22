@@ -4,7 +4,7 @@
 
 export const APP = {
   name: 'Lire, compter et s’amuser\u00a0!',
-  version: '1.27.0',
+  version: '1.27.1',
   author: 'Michaël Durieux',
   viePrivee: '22\u00a0décembre\u00a02026', // date de la page « Vie privée » (parents/vie-privee.js)
   contact: 'Michael.Durieux@gmail.com', // remarques, bugs, idées d'évolution
@@ -12,6 +12,14 @@ export const APP = {
 
 /** Journal des modifications, de la plus récente à la plus ancienne. */
 export const CHANGELOG = [
+  {
+    version: '1.27.1',
+    date: '2026-12-22',
+    changes: [
+      'Mise à jour plus sûre : une app ouverte au moment où une nouvelle version est publiée ne peut plus garder des morceaux de l’ancienne.',
+      'Très grands caractères sur petit téléphone : dans une dizaine de niveaux, les réponses ou le dessin ne sortent plus de l’écran.',
+    ],
+  },
   {
     version: '1.27.0',
     date: '2026-12-22',
