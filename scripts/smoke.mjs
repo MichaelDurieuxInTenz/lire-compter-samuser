@@ -2283,6 +2283,9 @@ await page.evaluate(() => { window.__voixNaturelle = false; });
 // téléchargement des sons pour le mode avion : en paquets, avec une barre en haut de l'écran
 if (voiceManifest.paquets?.length) {
   const started = Date.now();
+  let morceaux = 0; // les parties de paquets demandées (Range) : la classe des enfants seulement, pas tout
+  const noter = (request) => { if (/\/paquet-/.test(request.url()) && request.headers().range) morceaux++; };
+  page.on('request', noter);
   await page.evaluate(() => { window.__telechargerVoix = true; window.dispatchEvent(new Event('online')); });
   await page.waitForSelector('.voice-progress', { timeout: 15000 });
   const during = await page.textContent('.voice-progress-text');
@@ -2293,11 +2296,11 @@ if (voiceManifest.paquets?.length) {
   await page.waitForSelector('.voice-progress', { state: 'detached', timeout: 5000 });
   // d'abord seulement la classe des enfants, puis tout, quand les parents le demandent
   const files = new Set(Object.values(voiceManifest.clips));
-  const part = await page.evaluate(() => performance.getEntriesByType('resource').filter((r) => /paquet-/.test(r.name)).length);
+  page.off('request', noter);
   await page.waitForFunction(() => /marche sans Internet pour/.test(document.querySelector('.natural-voice-state')?.textContent || ''));
   await page.click('[data-voix="tout"]');
   await page.waitForFunction(() => /Toute la voix est sur l’appareil/.test(document.querySelector('.natural-voice-state')?.textContent || ''), null, { timeout: 180000 });
-  if (!part) fail('voix : aucun morceau de paquet demandé');
+  if (!morceaux) fail('voix : aucun morceau de paquet demandé pour la classe des enfants');
   await page.waitForSelector('.voice-progress', { state: 'detached', timeout: 5000 });
   // son par son (cache.keys() refuse au-delà d'environ 20 000 sons sur Chrome)
   const missing = await page.evaluate(async (list) => {
