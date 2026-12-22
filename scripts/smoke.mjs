@@ -2291,8 +2291,8 @@ await page.evaluate(() => { window.__voixNaturelle = false; });
 // téléchargement des sons pour le mode avion : en paquets, avec une barre en haut de l'écran
 if (voiceManifest.paquets?.length) {
   const started = Date.now();
-  let morceaux = 0; // les parties de paquets demandées (Range) : la classe des enfants d'abord
-  const noter = (request) => { if (/\/paquet-/.test(request.url()) && request.headers().range) morceaux++; };
+  let demandes = 0; // les paquets demandés
+  const noter = (request) => { if (/\/paquet-/.test(request.url())) demandes++; };
   page.on('request', noter);
   await page.evaluate(() => { window.__telechargerVoix = true; window.dispatchEvent(new Event('online')); });
   await page.waitForSelector('.voice-progress', { timeout: 15000 });
@@ -2302,31 +2302,37 @@ if (voiceManifest.paquets?.length) {
   const after = await page.textContent('.voice-progress-text');
   if (after !== 'Voix d’Estelle prête ✓') fail(`barre de téléchargement à la fin : « ${after} »`);
   await page.waitForSelector('.voice-progress', { state: 'detached', timeout: 5000 });
-  // la classe des enfants d'abord (des morceaux de paquets), puis tout le reste, sans rien demander
+  // tout, sans rien demander
   const files = new Set(Object.values(voiceManifest.clips));
-  page.off('request', noter);
   await page.waitForFunction(() => /Toute la voix est sur l’appareil/.test(document.querySelector('.natural-voice-state')?.textContent || ''), null, { timeout: 180000 });
-  if (!morceaux) fail('voix : aucun morceau de paquet demandé pour la classe des enfants');
-  // son par son (cache.keys() refuse au-delà d'environ 20 000 sons sur Chrome)
-  const missing = await page.evaluate(async (list) => {
-    const cache = await caches.open('lire-et-compter-voix-2');
+  // les paquets entiers, et rien d'autre : trop de fichiers gardés, et l'app reste blanche au lancement sur iPhone
+  const gardes = await page.evaluate(async () => {
+    const out = {};
+    for (const nom of await caches.keys()) out[nom] = (await (await caches.open(nom)).keys()).map((r) => new URL(r.url).pathname.split('/').pop());
+    return out;
+  });
+  const paquets = Object.entries(gardes).filter(([nom]) => nom.includes('-voix-'));
+  if (paquets.length !== 1 || [...paquets[0][1]].sort().join() !== voiceManifest.paquets.map((p) => p.nom).sort().join()) fail(`voix : ce qui est gardé n’est pas la liste des paquets (${paquets.map(([nom, l]) => `${nom} : ${l.length}`)})`);
+  const nombre = Object.values(gardes).flat().length;
+  if (nombre > 600) fail(`${nombre} fichiers gardés sur l’appareil : l’app resterait blanche au lancement sur iPhone`);
+  // lancement suivant : tout est là, rien à retélécharger
+  demandes = 0;
+  await page.evaluate(() => window.dispatchEvent(new Event('online')));
+  await page.waitForTimeout(1500);
+  if (demandes || await page.locator('.voice-progress').count()) fail('voix : des sons retéléchargés alors qu’ils sont déjà là');
+  // des sons lus dans les paquets gardés, sans réseau : le début, la fin, et chacun à sa taille
+  const tailles = voiceManifest.paquets.flatMap(({ sons }) => [sons[0], sons[Math.floor(sons.length / 2)], sons.at(-1)]);
+  const mauvais = await page.evaluate(async (list) => {
     const out = [];
-    for (let i = 0; i < list.length; i += 200) {
-      const batch = list.slice(i, i + 200);
-      const hits = await Promise.all(batch.map((f) => cache.match(new Request(`voix/${f}`))));
-      batch.forEach((f, j) => { if (!hits[j]) out.push(f); });
+    for (const [file, taille] of list) {
+      const octets = new Uint8Array(await (await fetch(`voix/${file}`)).arrayBuffer());
+      if (octets.length !== taille || octets[0] !== 0xff || (octets[1] & 0xe0) !== 0xe0) out.push(file);
     }
     return out;
-  }, [...files]);
-  if (missing.length) fail(`téléchargement des sons : ${missing.length} manquants (${missing.slice(0, 3).join(', ')})`);
-  // lancement suivant : tous les sons sont là, rien à retélécharger, même quand le cache est trop
-  // grand pour être listé d'un coup ; une fois vérifié, c'est noté pour cette version de la voix
-  await page.evaluate(() => { localStorage.removeItem('lire-et-compter:voix-complete'); window.dispatchEvent(new Event('online')); });
-  await page.waitForFunction(() => localStorage.getItem('lire-et-compter:voix-complete'), null, { timeout: 120000 });
-  if (await page.locator('.voice-progress').count()) fail('voix : des sons retéléchargés alors qu’ils sont déjà là');
-  // un son gardé est bien un MP3 (redécoupé au bon endroit dans son paquet)
-  const head = await page.evaluate(async (file) => [...new Uint8Array(await (await fetch(`voix/${file}`)).arrayBuffer()).slice(0, 2)], [...files][5]);
-  if (head[0] !== 0xff || (head[1] & 0xe0) !== 0xe0) fail(`son mal découpé : ${head}`);
+  }, tailles);
+  if (mauvais.length) fail(`sons mal découpés : ${mauvais.slice(0, 3).join(', ')} (${mauvais.length})`);
+  if (demandes) fail(`voix : ${demandes} paquets redemandés au site alors qu’ils sont gardés`);
+  page.off('request', noter);
   await page.evaluate(() => { window.__telechargerVoix = false; });
   console.log(`✔ voix : ${files.size} sons téléchargés en ${voiceManifest.paquets.length} paquets (${(voiceManifest.octets / 1e6).toFixed(0)} Mo) en ${((Date.now() - started) / 1000).toFixed(0)} s, barre « ${during} » puis « ${after} »`);
 }

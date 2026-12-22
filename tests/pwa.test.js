@@ -48,14 +48,23 @@ test('catalogue : mêmes jeux et mêmes fiches que games/index.js, contenu charg
   }
 });
 
-test('hors ligne : un fichier de l’app est cherché dans le cache de l’app seul, un son par son adresse exacte', () => {
+test('hors ligne : un fichier de l’app est cherché dans le cache de l’app seul', () => {
   const sw = readFileSync(join(APP, 'sw.js'), 'utf8');
-  // caches.match(…, { ignoreSearch: true }) parcourt tous les caches, dont celui des 14 000 sons, en entier :
+  // caches.match(…, { ignoreSearch: true }) parcourt tous les caches, dont celui des voix, en entier :
   // 23 ms par fichier au lieu de 0,4 ms, et l'app mettait des dizaines de secondes à s'ouvrir hors ligne
   assert.doesNotMatch(sw, /caches\.match\([^)]*ignoreSearch/);
-  const clips = sw.slice(sw.indexOf('if (isVoiceClip(url)) {'), sw.indexOf('voiceFromPack(event.request'));
-  assert.ok(clips.includes('cache.match(event.request)'), 'son cherché par adresse exacte');
-  assert.doesNotMatch(clips, /ignoreSearch/);
+});
+
+test('écran blanc sur iPhone : la voix est gardée par paquets, jamais son par son', () => {
+  // Safari relit tout ce que l'app a gardé avant de rendre son premier fichier : avec 36 000 sons gardés un par un
+  // (1.27.0), l'app restait blanche au lancement. Le parcours complet compte aussi ce qui est gardé (scripts/smoke.mjs).
+  const sw = readFileSync(join(APP, 'sw.js'), 'utf8');
+  const page = lire('js/voix-telechargement.js');
+  assert.deepEqual([...page.matchAll(/cache\.put\(([^,]+),/g)].map((m) => m[1]), ['`voix/${paquet.nom}`']);
+  assert.doesNotMatch(sw.slice(sw.indexOf('async function voiceFromPack')), /\.put\(/, 'le service worker ne garde aucun son');
+  const nom = (texte) => texte.match(/const VOICE_CACHE = '([^']+)'/)[1];
+  assert.equal(nom(sw), nom(page));
+  assert.notEqual(nom(sw), 'lire-et-compter-voix-2', 'l’ancien cache, son par son, est effacé à la mise à jour');
 });
 
 test('mises à jour : chaque fichier de l’app est redemandé au serveur, l’app se recharge au bon moment', () => {

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { PROGRAMS } from '../app/js/programs.js';
-import { economiseur, morceauxDuPaquet, planDesPaquets, sonsVoulus } from '../app/js/voix-telechargement.js';
+import { economiseur, planDesPaquets, sonsVoulus } from '../app/js/voix-telechargement.js';
 
 const lire = (nom) => JSON.parse(readFileSync(new URL(`../app/voix/${nom}`, import.meta.url), 'utf8'));
 const manifeste = lire('manifest.json');
@@ -30,30 +30,18 @@ test('voix par classe : un paquet plus récent que la répartition est pris en e
   assert.deepEqual([...sonsVoulus({ paquets, repartition: { classes: ['PS'], paquets: {} }, classes: ['PS'] })], ['fr/a.mp3', 'fr/b.mp3']);
 });
 
-test('morceaux d’un paquet : les sons proches ensemble, les autres à part, tout si presque tout manque', () => {
-  const sons = [['a', 1000], ['b', 1000], ['c', 90000], ['d', 1000], ['e', 1000]];
-  const deux = morceauxDuPaquet(sons, (f) => 'ade'.includes(f));
-  assert.deepEqual(deux.map(({ debut, fin }) => [debut, fin]), [[0, 1000], [92000, 94000]]);
-  assert.deepEqual(deux[1].sons.map((s) => [s.file, s.debut, s.fin]), [['d', 92000, 93000], ['e', 93000, 94000]]);
-  const colle = morceauxDuPaquet([['a', 1000], ['b', 1000], ['c', 1000], ['z', 90000]], (f) => 'ac'.includes(f));
-  assert.deepEqual(colle.map((m) => m.sons.map((s) => s.file)), [['a', 'b', 'c']]);
-  assert.equal(morceauxDuPaquet(sons, () => true)[0].entier, true);
-  assert.deepEqual(morceauxDuPaquet(sons, () => false), []);
-});
-
-test('ordre du téléchargement : la classe des enfants d’abord, puis tout le reste', () => {
-  const paquets = [{ nom: 'p1', sons: [['a', 50000], ['b', 50000], ['c', 50000]] }, { nom: 'p2', sons: [['d', 50000], ['e', 50000]] }];
-  const plan = planDesPaquets(paquets, (f) => f !== 'e', new Set(['b', 'e']));
-  assert.deepEqual(plan.map((m) => [m.nom, m.sons.map((s) => s.file).join('')]), [['p1', 'b'], ['p1', 'a'], ['p1', 'c'], ['p2', 'd']]);
-  // les vrais paquets, pour le CP : tous les sons, une fois chacun, et ceux du CP avant les autres
-  const cp = sonsVoulus({ paquets: manifeste.paquets, repartition, classes: ['CP'] });
-  const plans = planDesPaquets(manifeste.paquets, () => true, cp);
-  const vrais = [...new Set(plans.flatMap((m) => m.sons.map((s) => s.file)))]; // un son entre deux morceaux peut être repris
-  const tous = manifeste.paquets.flatMap((p) => p.sons.map(([f]) => f));
-  assert.equal(vrais.length, tous.length);
-  assert.ok(plans.reduce((somme, m) => somme + m.fin - m.debut, 0) < manifeste.octets * 1.1, 'presque rien n’est demandé deux fois');
-  const dernier = vrais.reduce((max, f, i) => (cp.has(f) ? i : max), 0);
-  assert.ok(dernier < tous.length * 0.75, `dernier son du CP : ${dernier} sur ${tous.length}`);
+test('ordre du téléchargement : les paquets les plus utiles aux enfants d’abord, puis tous les autres', () => {
+  const paquets = [{ nom: 'p1', sons: [['a', 10], ['b', 30]] }, { nom: 'p2', sons: [['c', 10], ['d', 10]] }, { nom: 'p3', sons: [['e', 10]] }];
+  const plan = planDesPaquets(paquets, new Set(['p3']), new Set(['a', 'c', 'e']));
+  assert.deepEqual(plan.map(({ nom, octets, voulus }) => [nom, octets, voulus]), [['p2', 20, 1], ['p1', 40, 1]], 'un paquet déjà gardé n’est pas redemandé');
+  // les vrais paquets, pour chaque classe : tous, une fois chacun, et bien plus de sons de la classe dans la première moitié
+  for (const classe of repartition.classes) {
+    const voulus = sonsVoulus({ paquets: manifeste.paquets, repartition, classes: [classe] });
+    const vrais = planDesPaquets(manifeste.paquets, new Set(), voulus);
+    assert.equal(new Set(vrais.map((p) => p.nom)).size, manifeste.paquets.length);
+    const compte = (liste) => liste.reduce((n, { sons }) => n + sons.filter(([f]) => voulus.has(f)).length, 0);
+    assert.ok(compte(vrais.slice(0, 24)) > compte(vrais) * 0.6, `${classe} : ${compte(vrais.slice(0, 24))} sur ${compte(vrais)}`);
+  }
 });
 
 test('économiseur de données : rien d’avance ; sinon, tout, quel que soit le réseau', () => {
