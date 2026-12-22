@@ -41,7 +41,7 @@ import { STORY_DATA } from '../app/js/games/histoires.js';
 import { PROGRAMS } from '../app/js/programs.js';
 import { starsFor } from '../app/js/progress.js';
 import { stickersUnlocked } from '../app/js/rewards.js';
-import { STORAGE_KEY } from '../app/js/storage.js';
+import { addChild, defaultStore, STORAGE_KEY, storeSnapshot } from '../app/js/storage.js';
 import { canMove } from '../app/js/games/labyrinthes.js';
 import { APP } from '../app/js/config.js';
 import { seasonOf } from '../app/js/themes.js';
@@ -2364,6 +2364,61 @@ await checkOffline(context, page);
 await context.close();
 }
 
+/**
+ * En pleine publication, Cloudflare donne encore d'anciens fichiers à leur adresse habituelle : une première visite
+ * finit sur la version entière, et une app installée ne prend la nouvelle que si tous ses fichiers sont les bons.
+ */
+async function checkPublication() {
+  const port = PORT + 13;
+  const config = readFileSync(new URL('../app/js/config.js', import.meta.url), 'utf8');
+  const version = (numero) => config.replace(`version: '${APP.version}',`, `version: '${numero}',`);
+  let anciens = 0;
+  const replaced = new Map([['/js/config.js', (url) => {
+    if (url.includes('?v=')) return config;
+    anciens++;
+    return version('0.0.1');
+  }]]);
+  const server = await startServer(port, undefined, { cacheControl: 'public, max-age=14400', replaced });
+  const context = await newContext({ width: 390, height: 844 });
+  const page = await context.newPage();
+  page.on('pageerror', (e) => errors.push(`publication : ${e.message}`));
+  // un enfant déjà là : « Qui joue ? » dès l'arrivée, où la page peut se recharger
+  const enfants = defaultStore();
+  addChild(enfants, { name: 'Lou', look: 'fille', grade: 'CP' });
+  await context.addInitScript(([cle, valeur]) => localStorage.setItem(cle, valeur), [STORAGE_KEY, JSON.stringify(storeSnapshot(enfants))]);
+  let ouvertures = 0;
+  page.on('framenavigated', () => { ouvertures++; });
+  await page.goto(`http://localhost:${port}/`);
+  const attendre = (numero, quoi) => page.waitForFunction((n) => document.querySelector('.profiles [data-version]')?.dataset.version === n, numero, { timeout: 20000 })
+    .catch(async () => fail(`publication : ${quoi} : version ${numero} attendue, ${await page.getAttribute('[data-version]', 'data-version').catch(() => 'aucune')} affichée`));
+  await attendre(APP.version, 'première visite avec un ancien fichier');
+  if (!anciens || ouvertures !== 2) fail(`publication : ${anciens} anciens fichiers donnés, page ouverte ${ouvertures} fois (2 attendues)`);
+
+  // une nouvelle version dont un fichier reste ancien, quelle que soit l'adresse : rien ne change
+  const nouveau = version('9.9.3');
+  const sw = readFileSync(new URL('../app/sw.js', import.meta.url), 'utf8').replace(/const VERSION = '[^']+';/, "const VERSION = 'v-essai-3';")
+    .replace(/'js\/config\.js': '[^']+'/, `'js/config.js': '${createHash('sha256').update(nouveau).digest('hex').slice(0, 12)}'`);
+  replaced.set('/sw.js', sw);
+  let demandes = 0;
+  replaced.set('/js/config.js', () => { demandes++; return config; });
+  const revenir = () => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await revenir();
+  // l'installation commence, puis échoue
+  const installe = () => page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return Boolean(r.installing || r.waiting); });
+  for (let i = 0; i < 50 && !(await installe()); i++) await page.waitForTimeout(100);
+  for (let i = 0; i < 200 && (await installe()); i++) await page.waitForTimeout(100);
+  if (demandes < 4) fail(`publication : l'ancien fichier n'a été redemandé que ${demandes} fois`);
+  await page.reload();
+  await attendre(APP.version, 'mise à jour avec un fichier de la version d’avant');
+  // le serveur a fini : la nouvelle version arrive, entière
+  replaced.set('/js/config.js', nouveau);
+  await revenir();
+  await attendre('9.9.3', 'publication terminée');
+  await context.close();
+  server.close();
+  console.log('✔ publication en cours : première visite rechargée sur la version entière ; une mise à jour incomplète n’est pas installée, puis reprise');
+}
+
 /** Mode avion : après une première visite avec réseau, chaque jeu s'ouvre sans connexion. */
 async function checkOffline(context, page) {
   await page.goto(BASE);
@@ -3485,7 +3540,10 @@ else if (ONLY?.includes('hors-ligne')) {
   await checkOffline(context, page);
   await context.close();
 }
-if ((!ONLY && PARTS.includes('scenario')) || ONLY?.includes('mise-a-jour')) await checkUpdate();
+if ((!ONLY && PARTS.includes('scenario')) || ONLY?.includes('mise-a-jour')) {
+  await checkUpdate();
+  await checkPublication();
+}
 if ((!ONLY && PARTS.includes('scenario')) || ONLY?.includes('fiches')) await checkFiches();
 // accessibilité : avec le parcours complet (PARTS=scenario), ou seule (PARTS=a11y, ou ONLY=a11y)
 if ((!ONLY && (PARTS.includes('scenario') || PARTS.includes('a11y'))) || ONLY?.includes('a11y')) await a11yChecks();

@@ -4,7 +4,7 @@
 // VERSION et FICHIERS (chaque fichier de l'app et son empreinte) sont écrits par « npm run preparer » : dès
 // qu'un fichier change, ce fichier-ci change aussi, et les navigateurs voient qu'il y a une mise à jour.
 
-const VERSION = 'e20bc15fceb8';
+const VERSION = 'ee6afa66dbf7';
 const CACHE = `lire-et-compter-${VERSION}`;
 // Sons de la voix naturelle (voix/fr/…, voix/en/…) : leurs noms changent avec leur contenu, on les
 // garde donc d'une version à l'autre (seuls ceux qui ne sont plus dans voix/manifest.json sont retirés).
@@ -65,7 +65,7 @@ const FICHIERS = {
   'js/characters.js': '440039dba2be',
   'js/code-parental.js': '0b5db95cb31e',
   'js/commun.js': 'aef15320005a',
-  'js/config.js': '43daecd785de',
+  'js/config.js': '272bddeea465',
   'js/couleurs.js': '9459fec7535f',
   'js/dashboard.js': 'b95af180abb5',
   'js/data/anglais-data.js': 'fd0d376b75cf',
@@ -141,7 +141,7 @@ const FICHIERS = {
   'js/icones.js': 'c2c2a37a047d',
   'js/installation.js': '07d412ad4b1d',
   'js/jeux.js': '8b3c8cf83a50',
-  'js/main.js': 'ec3b2dcaaa22',
+  'js/main.js': '52d951bc5b09',
   'js/mise-a-jour.js': '8988bb76293f',
   'js/navigation.js': 'a59321768cfa',
   'js/outils-ecran.js': '80ca9ffa17e2',
@@ -221,9 +221,13 @@ async function copiesDejaLa() {
   return copies;
 }
 
-/** Un fichier demandé au serveur ; « index.html » par « ./ », car l'hébergeur renvoie l'un vers l'autre. */
-async function telecharger(fichier, cache) {
-  const response = await fetch(new Request(fichier === 'index.html' ? './' : `./${fichier}`, { cache }));
+/**
+ * Un fichier demandé au serveur ; « index.html » par « ./ », car l'hébergeur renvoie l'un vers l'autre. `frais` : à une
+ * adresse jamais demandée, car Cloudflare garde une copie de chaque adresse, parfois celle de la version d'avant.
+ */
+async function telecharger(fichier, frais) {
+  const adresse = `${fichier === 'index.html' ? './' : `./${fichier}`}${frais ? `?v=${Date.now()}` : ''}`;
+  const response = await fetch(new Request(adresse, { cache: frais ? 'reload' : 'no-cache' }));
   if (!response.ok || response.redirected) throw new Error(`${fichier} : ${response.status}`);
   return response;
 }
@@ -233,33 +237,37 @@ async function empreinteDe(response) {
   return [...octets].map((o) => o.toString(16).padStart(2, '0')).join('');
 }
 
+const ATTENTES = [0, 0, 2000, 5000]; // avant chaque essai, en millisecondes
+let publicationEnCours = false; // le serveur a donné au moins un fichier d'une autre version
+
+/** Le fichier de cette version, reconnu à son empreinte. En pleine publication, le serveur peut donner l'ancien. */
+async function bonFichier(fichier, empreinte) {
+  for (const [essai, attente] of ATTENTES.entries()) {
+    if (attente) await new Promise((resolve) => { setTimeout(resolve, attente); });
+    const response = await telecharger(fichier, essai > 0);
+    if ((await empreinteDe(response.clone())).startsWith(empreinte)) return response;
+    publicationEnCours = true;
+  }
+  throw new Error(`${fichier} : pas celui de cette version`);
+}
+
 /**
  * Installe cette version : un fichier qui n'a pas changé est repris de la version d'avant ; les autres viennent
  * du serveur (cache: 'no-cache' : le navigateur lui demande toujours si sa copie est encore bonne). Un seul
- * fichier manquant et rien n'est installé : l'app garde la version d'avant, entière.
+ * fichier manquant, ou d'une autre version, et rien n'est installé : l'app garde la version d'avant, entière, et
+ * réessaie au prochain lancement ou retour dans l'app. Deux versions ne sont donc jamais mélangées.
  */
 async function installer() {
   const cache = await caches.open(CACHE);
   const copies = await copiesDejaLa();
   const fichiers = Object.entries(FICHIERS);
-  const gardes = {}; // fichier → empreinte de ce qui est vraiment gardé
   const un = async ([fichier, empreinte]) => {
-    let response = await copies.get(empreinte)?.();
-    // en pleine publication, le serveur peut encore donner l'ancien fichier : on le redemande une fois
-    for (let essai = 0; !response && essai < 2; essai++) {
-      const recu = await telecharger(fichier, essai ? 'reload' : 'no-cache');
-      const bon = (await empreinteDe(recu.clone())).startsWith(empreinte);
-      if (bon || essai) response = recu;
-      else await new Promise((resolve) => { setTimeout(resolve, 2000); });
-      if (essai && !bon) empreinte = ''; // gardé, mais jamais repris par la version suivante
-    }
-    await cache.put(`./${fichier}`, response);
-    if (empreinte) gardes[fichier] = empreinte;
+    await cache.put(`./${fichier}`, (await copies.get(empreinte)?.()) || (await bonFichier(fichier, empreinte)));
   };
   let suivant = 0;
   await Promise.all(Array.from({ length: 12 }, async () => { while (suivant < fichiers.length) await un(fichiers[suivant++]); }));
   await cache.put('./', await cache.match('./index.html'));
-  await cache.put(EMPREINTES, new Response(JSON.stringify(gardes), { headers: { 'Content-Type': 'application/json' } }));
+  await cache.put(EMPREINTES, new Response(JSON.stringify(FICHIERS), { headers: { 'Content-Type': 'application/json' } }));
 }
 
 self.addEventListener('install', (event) => {
@@ -323,12 +331,18 @@ async function voiceFromPack(request, cache) {
   return clip(body.slice(where.start, end + 1));
 }
 
+/** Une page ouverte pendant la publication a pu recevoir, elle aussi, des fichiers de deux versions (voir main.js). */
+async function prevenirLesPages() {
+  for (const page of await self.clients.matchAll()) page.postMessage('publication-en-cours');
+}
+
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== VOICE_CACHE).map((k) => caches.delete(k))))
       .then(() => pruneVoices().catch(() => {}))
-      .then(() => self.clients.claim()),
+      .then(() => self.clients.claim())
+      .then(() => publicationEnCours && prevenirLesPages()),
   );
 });
 

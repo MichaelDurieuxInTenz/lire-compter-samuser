@@ -62,7 +62,9 @@ test('mises à jour : chaque fichier de l’app est redemandé au serveur, l’a
   const sw = readFileSync(join(APP, 'sw.js'), 'utf8');
   // sans « no-cache », le navigateur resservait sa copie (gardée jusqu'à 4 h par le serveur) : une app
   // de l'écran d'accueil restait sur l'ancienne version (scripts/smoke.mjs, checkUpdate, le vérifie aussi)
-  assert.match(sw, /telecharger\(fichier, essai \? 'reload' : 'no-cache'\)/);
+  assert.match(sw, /cache: frais \? 'reload' : 'no-cache'/);
+  // un fichier d'une autre version n'est jamais gardé : l'installation échoue (checkPublication le vérifie aussi)
+  assert.match(sw, /throw new Error\(`\$\{fichier\} : pas celui de cette version`\)/);
   assert.match(lire('js/main.js'), /register\('\.\/sw\.js', \{ updateViaCache: 'none' \}\)/);
   assert.match(sw, /self\.skipWaiting\(\)/);
   assert.match(sw, /self\.clients\.claim\(\)/);

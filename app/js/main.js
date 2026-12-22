@@ -30,7 +30,13 @@ document.addEventListener('pointerdown', (e) => {
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   // la page était déjà servie par un service worker : un nouveau qui prend la main est une mise à jour
-  let controlled = Boolean(navigator.serviceWorker.controller);
+  const dejaInstallee = Boolean(navigator.serviceWorker.controller);
+  let controlled = dejaInstallee;
+  // première visite en pleine publication : la page a pu recevoir un mélange de deux versions ; celle qui vient
+  // d'être installée est entière, on la prend dès que possible
+  navigator.serviceWorker.addEventListener('message', ({ data }) => {
+    if (data === 'publication-en-cours' && !dejaInstallee) reloadWhenSafe();
+  });
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (controlled) reloadWhenSafe();
     else prefetchVoices(); // première visite : l'app vient d'être installée, la voix peut suivre

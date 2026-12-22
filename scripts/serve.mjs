@@ -53,11 +53,11 @@ export function headersFor(rules, path) {
 /**
  * Options (test de mise à jour, scripts/smoke.mjs) : `cacheControl`, l'en-tête envoyé (par défaut, le
  * navigateur redemande chaque fichier) ; `replaced`, des fichiers servis à la place de ceux du disque
- * (adresse → contenu, ou fonction qui le donne), comme une nouvelle version publiée.
+ * (adresse → contenu, ou fonction qui le donne d'après l'adresse complète), comme une nouvelle version publiée.
  */
 export function startServer(port = PORT, root = ROOT, { cacheControl = 'no-cache', replaced = null } = {}) {
   const rules = existsSync(join(root, '_headers')) ? parseHeaders(readFileSync(join(root, '_headers'), 'utf8')) : [];
-  const contenu = (valeur) => (typeof valeur === 'function' ? valeur() : valeur);
+  const contenu = (valeur, url) => (typeof valeur === 'function' ? valeur(url) : valeur);
   const server = createServer(async (req, res) => {
     const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     for (const [name, value] of Object.entries(headersFor(rules, path))) res.setHeader(name, value);
@@ -71,7 +71,7 @@ export function startServer(port = PORT, root = ROOT, { cacheControl = 'no-cache
       return;
     }
     try {
-      const body = replaced?.has(path) ? Buffer.from(await contenu(replaced.get(path))) : await readFile(file);
+      const body = replaced?.has(path) ? Buffer.from(await contenu(replaced.get(path), req.url)) : await readFile(file);
       const type = TYPES[extname(file)] || 'application/octet-stream';
       // une partie du fichier (« Range: bytes=a-b ») : un son pris dans un paquet de sons, comme sur GitHub Pages
       const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
