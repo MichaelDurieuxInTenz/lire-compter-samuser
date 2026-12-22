@@ -14,6 +14,7 @@ import { homeScreen } from './accueil.js';
 import { welcomeScreen } from './bienvenue.js';
 import { duoButton } from './duo.js';
 import { installHint } from './installation.js';
+import { prefetchVoices } from '../voix-telechargement.js';
 
 /** Le bouton unique de l'espace parents (protégé par une multiplication). */
 function parentButton() {
@@ -103,5 +104,6 @@ function chooseProfile(id) {
   store.active = id;
   save();
   homeScreen();
+  prefetchVoices(); // un nouvel enfant, une nouvelle classe : ses sons
   say(me(), `Bonjour ${me().spoken} !`);
 }

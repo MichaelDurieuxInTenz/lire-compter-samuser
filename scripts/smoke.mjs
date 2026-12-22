@@ -2288,7 +2288,14 @@ if (voiceManifest.paquets?.length) {
   const after = await page.textContent('.voice-progress-text');
   if (after !== 'Voix d’Estelle prête ✓') fail(`barre de téléchargement à la fin : « ${after} »`);
   await page.waitForSelector('.voice-progress', { state: 'detached', timeout: 5000 });
+  // d'abord seulement la classe des enfants, puis tout, quand les parents le demandent
   const files = new Set(Object.values(voiceManifest.clips));
+  const part = await page.evaluate(() => performance.getEntriesByType('resource').filter((r) => /paquet-/.test(r.name)).length);
+  await page.waitForFunction(() => /marche sans Internet pour/.test(document.querySelector('.natural-voice-state')?.textContent || ''));
+  await page.click('[data-voix="tout"]');
+  await page.waitForFunction(() => /Toute la voix est sur l’appareil/.test(document.querySelector('.natural-voice-state')?.textContent || ''), null, { timeout: 180000 });
+  if (!part) fail('voix : aucun morceau de paquet demandé');
+  await page.waitForSelector('.voice-progress', { state: 'detached', timeout: 5000 });
   // son par son (cache.keys() refuse au-delà d'environ 20 000 sons sur Chrome)
   const missing = await page.evaluate(async (list) => {
     const cache = await caches.open('lire-et-compter-voix-2');

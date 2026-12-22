@@ -10,8 +10,10 @@ import { applySettings, save, say, store } from '../etat.js';
 import { avatar, h } from '../render.js';
 import { dateEnClair } from '../sauvegarde.js';
 import { stopMusic } from '../sounds.js';
+import { GRADES } from '../storage.js';
 import { listFrenchVoices, naturalVoiceFiles } from '../speech.js';
-import { prefetchVoices, voiceDownload } from '../voix-telechargement.js';
+import { listeEt } from '../texte.js';
+import { prefetchVoices, reseauCompte, toutTelecharger, voiceDownload } from '../voix-telechargement.js';
 import { parentCodeCard } from './barriere.js';
 import { choiceSetting, toggle } from './champs.js';
 import { a11yState, childEditScreen } from './enfant.js';
@@ -36,9 +38,24 @@ function naturalVoiceRow() {
     else if (store.settings.naturalVoice === false) state.textContent = 'Coupée : la voix de l’appareil est utilisée.';
     else if (voiceDownload.total && voiceDownload.done < voiceDownload.total) {
       state.textContent = `Téléchargement pour jouer sans Internet : ${voiceDownload.done.toLocaleString('fr-FR')} sons sur ${voiceDownload.total.toLocaleString('fr-FR')}.`;
-    } else if (voiceDownload.total) state.textContent = `Les ${total.toLocaleString('fr-FR')} sons sont sur l’appareil : la voix marche aussi sans Internet.`;
-    else state.textContent = `${total.toLocaleString('fr-FR')} phrases enregistrées ; les autres sont dites par la voix de l’appareil.`;
+    } else if (voiceDownload.total && voiceDownload.portee === 'tout') state.textContent = 'Toute la voix est sur l’appareil : elle marche aussi sans Internet, dans toutes les classes.';
+    else if (voiceDownload.total) state.textContent = `La voix marche sans Internet pour ${classes()}. Le reste vient du réseau au moment d’être dit.`;
+    else if (reseauCompte()) state.textContent = 'Données mobiles ou économiseur de données : la voix n’est pas téléchargée d’avance.';
+    else state.textContent = 'La voix de chaque classe se télécharge toute seule, en arrière-plan.';
+    // d'avance : la classe (sur un réseau compté, seulement si on le demande), puis tout, avant un voyage
+    const libre = Boolean(total) && store.settings.naturalVoice !== false && !voiceDownload.running;
+    classeBtn.hidden = !(libre && reseauCompte() && !voiceDownload.total);
+    toutBtn.hidden = !libre || (toutTelecharger() && voiceDownload.done >= voiceDownload.total && voiceDownload.total > 0);
   };
+  const classeBtn = h('button', { type: 'button', class: 'big-btn', 'data-voix': 'classe', hidden: true, onclick: () => prefetchVoices({ demande: true }).then(draw) }, 'Télécharger maintenant');
+  const toutBtn = h('button', {
+    type: 'button', class: 'big-btn', 'data-voix': 'tout', hidden: true,
+    onclick: () => {
+      store.settings.toutesLesVoix = true;
+      save();
+      prefetchVoices({ demande: true }).then(draw);
+    },
+  }, 'Tout télécharger avant un voyage (155 Mo)');
   voiceDownload.listeners.add(draw);
   draw();
   return h('div', { class: 'natural-voice' },
@@ -50,7 +67,13 @@ function naturalVoiceRow() {
       if (v) prefetchVoices();
       say(makeCharacter('voix', { name: 'Léa' }), 'Bravo ! Tu as trouvé la bonne réponse.');
     }),
-    state);
+    state, classeBtn, toutBtn);
+}
+
+/** « la petite section et le CP » : les classes des enfants. */
+function classes() {
+  const nom = (classe) => (/section/.test(GRADES[classe]) ? `la ${GRADES[classe].toLowerCase()}` : `le ${GRADES[classe]}`);
+  return listeEt([...new Set(store.order.map((id) => nom(store.profiles[id].grade)))]);
 }
 
 function voiceRow(voiceList) {

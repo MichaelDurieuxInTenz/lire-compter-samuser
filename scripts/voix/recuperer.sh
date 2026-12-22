@@ -50,3 +50,4 @@ if (checked.length) {
 "
 rm -r "$tmp"
 node scripts/voix/manifeste.mjs
+node scripts/voix/classes.mjs   # quels sons pour quelle classe (app/voix/classes.json)

@@ -173,6 +173,7 @@ const PRECACHE = [
   './js/zones/quantites.js',
   './js/zones/trace.js',
   './manifest.webmanifest',
+  './voix/classes.json',
   './voix/manifest.json',
   './voix/pause-phrase.mp3',
   './voix/pause-virgule.mp3',
