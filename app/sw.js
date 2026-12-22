@@ -4,7 +4,7 @@
 // VERSION et FICHIERS (chaque fichier de l'app et son empreinte) sont écrits par « npm run preparer » : dès
 // qu'un fichier change, ce fichier-ci change aussi, et les navigateurs voient qu'il y a une mise à jour.
 
-const VERSION = 'ee6afa66dbf7';
+const VERSION = 'c4b13d63d06a';
 const CACHE = `lire-et-compter-${VERSION}`;
 // Sons de la voix naturelle (voix/fr/…, voix/en/…) : leurs noms changent avec leur contenu, on les
 // garde donc d'une version à l'autre (seuls ceux qui ne sont plus dans voix/manifest.json sont retirés).
@@ -18,7 +18,7 @@ const isVoiceClip = (url) => /\/voix\/(fr|en)\/[0-9a-f]+\.mp3$/.test(url.pathnam
 const isVoicePack = (url) => /\/voix\/paquet-[0-9a-f]+\.mp3$/.test(url.pathname);
 
 const FICHIERS = {
-  'css/a11y.css': '910272d8a25d',
+  'css/a11y.css': 'f6001252adde',
   'css/acces.css': 'dfb303805d86',
   'css/accueil.css': 'c992540a26e1',
   'css/aides.css': 'c70f0a9b1e72',
