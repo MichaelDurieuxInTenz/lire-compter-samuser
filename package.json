@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "test": "eslint . && node --test \"tests/*.test.js\"",
     "test:e2e": "node scripts/smoke.mjs",
+    "test:webkit": "node scripts/lancement-webkit.mjs",
     "test:ios": "node scripts/ios.mjs",
     "preparer": "node scripts/preparer.mjs",
     "icons": "node scripts/make-icons.mjs"

@@ -445,6 +445,7 @@ npm run preparer     # après tout changement dans app/ : catalogue des jeux, mo
 npm run lint         # contrôle du code (ESLint)
 npm test             # ESLint, puis tests unitaires (node --test)
 npm run test:e2e     # parcours complet + mise en page sur 14 iPhone (dont 3 en paysage), iPhone Duo (5 tailles), 12 iPad, 8 Android + 5 grands écrans
+npm run test:webkit  # lancement avec le moteur de Safari, toute la voix gardée (Linux, WebKitGTK)
 npm run icons        # régénère les icônes
 ```
 
