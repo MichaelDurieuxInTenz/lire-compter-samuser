@@ -21,6 +21,7 @@
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
+import { premierChargement } from './ios-chargement.mjs';
 import { startServer } from './serve.mjs';
 import { addChild, defaultStore, storeSnapshot, STORAGE_KEY } from '../app/js/storage.js';
 import { findGame } from '../app/js/games/index.js';
@@ -262,18 +263,12 @@ async function piloteSafari(sim) {
   }
   const id = session.sessionId;
   await wd('POST', `/session/${id}/timeouts`, { script: 30000, pageLoad: 60000 }).catch(() => {});
-  // premier chargement de l'app : Safari, sur un simulateur tout juste démarré, dépasse parfois le
-  // délai (iPhone 17, iOS 26.2, exécution 10 ; les écrans suivants passaient) ; un second essai
-  for (let essai = 1; ; essai++) {
-    try {
-      await wd('POST', `/session/${id}/url`, { url: BASE });
-      break;
-    } catch (e) {
-      if (essai >= 2 || !/timeout/i.test(e.message)) throw e;
-      console.log(`premier chargement, essai ${essai} : ${e.message} ; second essai`);
-    }
-  }
   const evaluer = (fn, ...args) => wd('POST', `/session/${id}/execute/sync`, { script: `return (${fn}).apply(null, arguments);`, args });
+  await premierChargement({
+    base: BASE,
+    ouvrir: () => wd('POST', `/session/${id}/url`, { url: BASE }),
+    adresse: () => evaluer(() => location.href),
+  });
   return {
     ouvrir: (url) => wd('POST', `/session/${id}/url`, { url }),
     evaluer,
