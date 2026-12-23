@@ -34,7 +34,9 @@ function setGateState(state) {
 }
 
 const BIOMETRIE_CONSEIL = 'Pour ouvrir l’espace parents sans taper le code. À éviter si votre enfant déverrouille cet appareil avec son visage, son doigt ou le code de l’appareil : il pourrait entrer aussi.';
-const REFUSEE = 'Rien n’a changé : la demande a été refusée ou annulée.';
+// iOS demande où ranger la clé, et propose parfois d'abord une autre app que Mots de passe
+const BIOMETRIE_CLE = 'L’appareil propose alors d’enregistrer une « clé d’accès » : choisissez « Mots de passe », puis validez.';
+const REFUSEE = 'Rien n’a changé : la demande a été refusée ou annulée. Réessayez en choisissant « Mots de passe ».';
 
 /**
  * La barrière de l'espace parents (et du temps de jeu en plus) : le code parental, à chaque fois.
@@ -118,6 +120,7 @@ export function parentGate(next, mode = store.settings.parentCode ? 'code' : 'ca
     screen('biometrie', h('div', { class: 'gate-form' },
       h('h2', {}, 'Entrer avec Face ID ou Touch ID ?'),
       h('p', { class: 'gate-intro' }, BIOMETRIE_CONSEIL),
+      h('p', { class: 'gate-intro' }, BIOMETRIE_CLE),
       h('div', { class: 'gate-actions' }, activer, h('button', { type: 'button', class: 'big-btn', 'data-biometrie-bouton': 'plus-tard', onclick: () => next() }, 'Non merci')),
       error,
       h('p', { class: 'muted small' }, 'Le code reste valable. Pour changer d’avis : Réglages → Cet appareil.')));
@@ -307,6 +310,7 @@ export function biometrieCard() {
       h('p', { class: 'muted small' }, active
         ? 'L’espace parents s’ouvre avec votre visage ou votre empreinte. Le code parental reste valable.'
         : BIOMETRIE_CONSEIL),
+      active ? null : h('p', { class: 'muted small' }, BIOMETRIE_CLE),
       bouton,
       message ? h('p', { class: 'toast', role: 'status' }, message) : null,
     ].filter(Boolean));

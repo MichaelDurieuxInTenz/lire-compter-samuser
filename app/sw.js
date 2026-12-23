@@ -4,7 +4,7 @@
 // VERSION et FICHIERS (chaque fichier de l'app et son empreinte) sont écrits par « npm run preparer » : dès
 // qu'un fichier change, ce fichier-ci change aussi, et les navigateurs voient qu'il y a une mise à jour.
 
-const VERSION = '0fedd65d756d';
+const VERSION = '4212b5ae18a7';
 const CACHE = `lire-et-compter-${VERSION}`;
 // Sons de la voix naturelle (voix/fr/…, voix/en/…) : rangés sur le site dans une cinquantaine de paquets
 // (voix/paquet-….mp3), dont le nom change avec le contenu. L'app les télécharge (prefetchVoices dans
@@ -59,14 +59,14 @@ const FICHIERS = {
   'js/a11y.js': '213733f98352',
   'js/audio-histoires.js': 'c61bdc912915',
   'js/barre.js': 'c2f167028cf7',
-  'js/biometrie.js': 'f44d83d27580',
+  'js/biometrie.js': '0e61eb5723a4',
   'js/bonus-ecran.js': 'e90290bba9af',
   'js/bonus.js': '8829a781ab28',
   'js/catalogue.js': '886cc4070f16',
   'js/characters.js': '440039dba2be',
   'js/code-parental.js': '0b5db95cb31e',
   'js/commun.js': 'aef15320005a',
-  'js/config.js': '103d8f8511c4',
+  'js/config.js': '26c0b1a0d546',
   'js/couleurs.js': '9459fec7535f',
   'js/dashboard.js': 'b95af180abb5',
   'js/data/anglais-data.js': 'fd0d376b75cf',
@@ -152,14 +152,14 @@ const FICHIERS = {
   'js/outils/formes.js': 'd91264718b8b',
   'js/outils/numeration.js': '0fcad6fdc80d',
   'js/outils/temps.js': 'bb3809cfda1e',
-  'js/parents/barriere.js': '8d27f3e61320',
+  'js/parents/barriere.js': '0d19e91f1bbb',
   'js/parents/champs.js': 'b5405d7451f8',
   'js/parents/enfant.js': '9ce95fcf036c',
   'js/parents/espace.js': '4fe750486f2e',
   'js/parents/reglages.js': '7ec567baf6a4',
   'js/parents/sauvegarde.js': '57aa45713f50',
   'js/parents/verif.js': 'fc3863265cef',
-  'js/parents/vie-privee.js': '10f3ab9e84a2',
+  'js/parents/vie-privee.js': '10dcc2502540',
   'js/parents/voix-histoires.js': 'f3a93890240c',
   'js/partie/chrono.js': '57c577d109c2',
   'js/partie/fin.js': 'b9d27f9438f0',

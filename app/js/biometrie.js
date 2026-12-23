@@ -4,7 +4,8 @@
 // L'app n'a pas de serveur : la réponse est vérifiée ici. Elle doit répondre à la question posée à l'instant
 // (défi au hasard), pour cette clé, et dire que la personne a été reconnue (bit « UV »). Le code parental reste
 // toujours valable. Ce qui est gardé ici : l'identifiant de la clé, sous sa propre clé de stockage, donc jamais
-// dans une sauvegarde. La clé elle-même est rangée par iOS dans Mots de passe.
+// dans une sauvegarde. La clé elle-même est rangée par iOS dans Mots de passe,
+// ou dans une autre app de mots de passe si le parent la choisit.
 
 import { ceNavigateur } from './installation.js';
 
