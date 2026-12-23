@@ -16,8 +16,7 @@ export const CHANGELOG = [
     version: '1.28.1',
     date: '2026-12-23',
     changes: [
-      'iPhone et iPad : après le code parental, l’app propose une fois d’utiliser Face ID ou Touch ID. C’est vous qui choisissez, et le code reste valable.',
-      'Avant d’activer Face ID, l’app explique où enregistrer la « clé d’accès » que demande l’appareil : dans « Mots de passe ».',
+      'Face ID et Touch ID sont retirés : sur l’iPhone et l’iPad, une app web doit passer par une « clé d’accès », peu pratique. L’espace parents s’ouvre avec le code parental.',
     ],
   },
   {

@@ -312,10 +312,6 @@ trouvé le calcul se lasse). Après trois erreurs de suite, il faut attendre, de
 Il ouvre trois onglets, qui restent en haut de l'écran. Chaque écran montre l'essentiel ; le détail
 s'ouvre d'un toucher (un chevron le signale), pour ne pas faire défiler longtemps :
 
-Sur iPhone et iPad, un parent peut activer **Face ID ou Touch ID** à la place du code : l'app le propose une fois, après
-le code, puis c'est dans Réglages → Cet appareil. Le
-code reste valable. iOS vérifie le visage ou l'empreinte et ne les donne jamais à l'app (`app/js/biometrie.js`).
-
 - **Suivi** : pour chaque enfant, la semaine en quatre chiffres (parties, minutes, réussite, jours
   d'affilée) et son graphique ; ce qui est à retravailler et les erreurs fréquentes, quand il y en a ;
   une ligne par matière (jeux commencés et acquis, avec une barre), qui se déplie en une ligne par jeu

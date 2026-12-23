@@ -26,8 +26,8 @@ Interface et commentaires en français.
 - Navigation : chaque écran a son bouton Retour en haut à gauche (`topBar({ onBack })` ou `cornerActions`), marqué
   `data-retour` ; le bouton Retour du navigateur et le geste d'Android font la même chose (`navigation.js`).
   Dans l'app installée sur iPhone, glisser depuis le bord gauche aussi (`geste-retour.js`, `ONLY=geste`).
-- Espace parents : code parental, ou Face ID / Touch ID sur iPhone et iPad (`biometrie.js`, `ONLY=biometrie`), au choix du parent ;
-  le code reste toujours valable, et l'identifiant de la clé n'entre jamais dans une sauvegarde.
+- Espace parents : code parental seul. Pas de Face ID ni de Touch ID : une app web ne peut les utiliser qu'avec une clé d'accès,
+  essayée dans la 1.28.0 et refusée.
 - Vie privée : toute donnée nouvelle, gardée ou envoyée, se décrit dans `parents/vie-privee.js` (et la date
   `APP.viePrivee`), et s'efface avec « Tout effacer » (`effacement.js`). Rien ne part de l'appareil.
 - Styles : `css/`, un fichier par sujet, chargés dans l'ordre de `index.html` (l'ordre compte). Couleurs et arrondis
