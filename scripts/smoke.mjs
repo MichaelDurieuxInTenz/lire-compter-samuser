@@ -18,7 +18,6 @@
 //                  d'autres réglages)
 //         ONLY=a11y   (seulement toucher sans glisser, clavier, sous-titres ; PARTS=a11y y ajoute contrastes et axe-core)
 //         ONLY=secours (seulement : jamais de page vide, si un fichier n'arrive pas)
-//         ONLY=biometrie (seulement : Face ID ou Touch ID à la place du code parental)
 //         ONLY=geste  (seulement : glisser depuis le bord gauche, dans l'app installée sur iPhone)
 //         ONLY=demo   (seulement la main qui montre le geste au premier lancement)
 //         ONLY=fiches   (seulement les fiches à imprimer : aperçu, plusieurs jeux, impression A4 en PDF)
@@ -2824,8 +2823,11 @@ async function a11yPart() {
   await audit('espace parents, choix du code');
   await passGate(page);
   await goProfiles(page);
+  // ce que la 1.28.0 gardait pour Face ID, retiré depuis, est effacé
+  await page.evaluate(() => localStorage.setItem('lire-et-compter:biometrie', 'AAAA'));
   await page.click('.parent-btn');
   await page.waitForSelector('.gate[data-gate="code"]');
+  if (await page.evaluate(() => localStorage.getItem('lire-et-compter:biometrie'))) fail('espace parents : l’identifiant de Face ID (1.28.0) est encore gardé');
   await audit('espace parents, code parental');
   // code oublié : l'attente de 5 minutes (le retour l'annule)
   await page.click('.gate-forgot');
@@ -3171,82 +3173,6 @@ async function secoursChecks() {
   await page.waitForSelector('.screen.vie-privee, [data-title="Vie privée"]', { timeout: 8000 }).catch(() => fail('secours : un écran interrompu une fois ne s’ouvre pas'));
   await context.close();
   console.log('✔ secours : un fichier interrompu fait recharger la page ; s’il n’arrive jamais, un message et « Réessayer »');
-}
-
-/**
- * Face ID ou Touch ID à la place du code parental (biometrie.js), avec un faux lecteur dans Chromium : proposé
- * seulement sur iPhone et iPad, activé dans les Réglages, puis demandé tout seul ; le code reste valable.
- */
-async function biometrieChecks() {
-  const ouvrir = async (userAgent) => {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'fr-FR', userAgent });
-    const page = await context.newPage();
-    page.on('pageerror', (e) => errors.push(`Face ID : ${e.message}`));
-    const cdp = await context.newCDPSession(page);
-    await cdp.send('WebAuthn.enable');
-    const { authenticatorId } = await cdp.send('WebAuthn.addVirtualAuthenticator', {
-      options: { protocol: 'ctap2', transport: 'internal', hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true },
-    });
-    await page.goto(BASE);
-    await setStore(page, `store.profiles['alice'].grade = 'CP'; store.settings = { ...store.settings, parentCode: '${TEST_CODE}' };`);
-    await goProfiles(page);
-    const reconnu = (oui) => cdp.send('WebAuthn.setUserVerified', { authenticatorId, isUserVerified: oui });
-    const reglages = async () => {
-      await page.click('[data-tab="reglages"]');
-      await page.click('[data-settings-page="appareil"]');
-      await page.waitForSelector('[data-parent-code]');
-      await page.waitForTimeout(200);
-    };
-    return { context, page, reconnu, reglages };
-  };
-  const iphone = await ouvrir('Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3.1 Mobile/15E148 Safari/604.1');
-  const { page } = iphone;
-  await page.click('.parent-btn');
-  await page.waitForSelector('.gate[data-gate="code"]');
-  if (await page.locator('.gate-bio').count()) fail('Face ID : proposé à la barrière sans avoir été activé');
-  await passGate(page);
-  await iphone.reglages();
-  await page.click('[data-biometrie-bouton="activer"]');
-  await page.waitForSelector('[data-biometrie-bouton="couper"]');
-  if ((await page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY)).includes('biometrie')) fail('Face ID : la clé ne doit pas être dans les données sauvegardées');
-  // reconnu : l'espace parents s'ouvre sans code
-  await goProfiles(page);
-  await page.click('.parent-btn');
-  await page.waitForSelector('.parents');
-  // pas reconnu : la barrière reste, le bouton le dit, le code marche encore
-  await iphone.reconnu(false);
-  await goProfiles(page);
-  await page.click('.parent-btn');
-  await page.waitForSelector('.gate[data-gate="code"] .gate-bio:not([disabled])');
-  await page.click('.gate-bio');
-  await page.waitForFunction(() => /Pas reconnu/.test(document.querySelector('.gate-error')?.textContent || ''));
-  // trois mauvais codes : l'attente, que Face ID peut lever
-  for (let k = 0; k < 3; k++) {
-    await page.fill('.gate-code', '1357');
-    await page.click('.gate-form button[type="submit"]');
-  }
-  await page.waitForSelector('.gate[data-gate="attente"] .gate-bio');
-  await iphone.reconnu(true);
-  await page.click('.gate-bio');
-  await page.waitForSelector('.parents');
-  // coupé : le code seul
-  await iphone.reglages();
-  await page.click('[data-biometrie-bouton="couper"]');
-  await page.waitForSelector('[data-biometrie-bouton="activer"]');
-  await goProfiles(page);
-  await page.click('.parent-btn');
-  await page.waitForSelector('.gate[data-gate="code"]');
-  if (await page.locator('.gate-bio').count()) fail('Face ID : encore proposé après « Revenir au code seul »');
-  await passGate(page);
-  await iphone.context.close();
-  // ailleurs que sur iPhone et iPad : rien n'est proposé
-  const android = await ouvrir('Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36');
-  await android.page.click('.parent-btn');
-  await passGate(android.page);
-  await android.reglages();
-  if (await android.page.locator('[data-biometrie]').isVisible()) fail('Face ID : proposé sur Android');
-  await android.context.close();
-  console.log('✔ Face ID ou Touch ID : activé dans les réglages, ouvre l’espace parents, le code reste valable, iPhone et iPad seulement');
 }
 
 /**
@@ -3632,8 +3558,6 @@ if ((!ONLY && PARTS.includes('scenario')) || ONLY?.includes('fiches')) await che
 if ((!ONLY && (PARTS.includes('scenario') || PARTS.includes('a11y'))) || ONLY?.includes('a11y')) await a11yChecks();
 // glisser depuis le bord : avec l'accessibilité et le parcours complet, ou seul (ONLY=geste)
 if ((!ONLY && (PARTS.includes('scenario') || PARTS.includes('a11y'))) || ONLY?.includes('geste')) await gesteChecks();
-// Face ID ou Touch ID : avec l'accessibilité et le parcours complet, ou seul (ONLY=biometrie)
-if ((!ONLY && (PARTS.includes('scenario') || PARTS.includes('a11y'))) || ONLY?.includes('biometrie')) await biometrieChecks();
 // jamais de page vide : avec l'accessibilité et le parcours complet, ou seul (ONLY=secours)
 if ((!ONLY && (PARTS.includes('scenario') || PARTS.includes('a11y'))) || ONLY?.includes('secours')) await secoursChecks();
 // la main qui montre le geste : avec le parcours complet, ou seule (ONLY=demo)
