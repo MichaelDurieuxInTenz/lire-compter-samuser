@@ -56,7 +56,8 @@ Interface et commentaires en français.
   Écrire les consignes en phrases entières : pas `['Écris la lettre', lettre, '!']` mais `` `Écris la lettre ${nom}.` ``
   (un mot à écouter seul reste à part : `['Touche le mot :', mot]`).
   Les sons ont leur propre cache, par paquets entiers, découpés par `sw.js` au moment de jouer. Ne jamais garder des
-  milliers de fichiers sur l'appareil : Safari les relit tous avant d'afficher l'app (écran blanc, 1.27.0). L'app
+  milliers de fichiers sur l'appareil : Safari les relit tous avant d'afficher l'app (écran blanc, 1.27.0), ce que Chrome
+  ne montre pas (`npm run test:webkit`, moteur de Safari sous Linux). L'app
   télécharge tout dès le premier lancement, les paquets les plus utiles aux classes des enfants d'abord (`app/voix/classes.json`, écrit par `scripts/voix/classes.mjs` ; `voix-telechargement.js`).
   Après avoir ajouté ou changé des phrases : `node scripts/voix/phrases.mjs`, pousser (le workflow « Voix
   naturelle » fabrique et contrôle les sons sur GitHub : hauteur, débit, diction vérifiée par Whisper,
