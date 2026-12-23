@@ -85,7 +85,7 @@
 .eg-cell.em { color: var(--accent-dark); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; box-shadow: 0 0 0 2px var(--accent-dark) inset; }
 
 /* téléphone en paysage : le retour est une bulle en haut ; l'encart reste sur une ou deux lignes */
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .play > .feedback:has(.explain) { width: max-content; max-width: min(94vw, 760px); padding: 2px 10px; }
   .explain { flex-direction: row; gap: 10px; }
   .feedback .try-small { flex-shrink: 0; max-width: 6em; }

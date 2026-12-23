@@ -19,7 +19,7 @@
   .geo-commandes { flex-direction: column; flex-wrap: nowrap; align-items: stretch; align-self: center; }
   .geo-zone { max-width: 100cqh; }
 }
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .outil-blocs-formes { container-type: size; flex-direction: row; justify-content: center; }
   .bf-commandes { flex-direction: column; flex-wrap: nowrap; align-items: stretch; align-self: center; }
   .bf-zone { max-width: calc(100cqh * 8 / 4); }
@@ -93,7 +93,7 @@
 .bf-bloc:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .bf-commandes .outil-btn:disabled { opacity: 0.45; cursor: default; }
 
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .bf-palette { grid-template-columns: repeat(3, minmax(52px, 1fr)); width: auto; align-self: center; }
   .bf-choix { flex-direction: column; min-height: 56px; gap: 2px; }
 }
@@ -124,7 +124,7 @@
 }
 .rgl-den { border-top: 1.5px solid currentColor; }
 .rgl-un::before, .rgl-num::before, .rgl-den::before { content: attr(data-t); }
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .outil-fractions { flex-direction: row; gap: 8px; }
   /* les boutons à côté, serrés : les dixièmes gardent au moins 24 px de large */
   .rgl-commandes { flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: center; gap: 6px; }
@@ -150,7 +150,7 @@
 .ardoise-trait { display: inline-block; width: 1.3em; border-radius: 999px; background: currentColor; flex: none; }
 .ardoise-trait.fin { height: 3px; }
 .ardoise-trait.epais { height: 9px; }
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .outil-ardoise { flex-direction: row; }
   /* quatre rangées de boutons à côté de l'ardoise : elles se resserrent à la hauteur disponible
      (sous la consigne d'un défi, 800 × 360), jusqu'à 48 px chacune */

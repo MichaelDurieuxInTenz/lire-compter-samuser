@@ -171,7 +171,7 @@
 .bonus-done { align-self: center; }
 
 /* ---------- téléphone en paysage : le jeu à gauche, le reste à droite ---------- */
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .bonus, .bonus-play { --libre: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 70px); }
   .bonus-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
   .bonus-card { min-height: 84px; }

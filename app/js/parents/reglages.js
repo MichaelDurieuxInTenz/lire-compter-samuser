@@ -12,7 +12,7 @@ import { dateEnClair } from '../sauvegarde.js';
 import { stopMusic } from '../sounds.js';
 import { listFrenchVoices, naturalVoiceFiles } from '../speech.js';
 import { economiseur, prefetchVoices, voiceDownload } from '../voix-telechargement.js';
-import { parentCodeCard } from './barriere.js';
+import { biometrieCard, parentCodeCard } from './barriere.js';
 import { choiceSetting, toggle } from './champs.js';
 import { a11yState, childEditScreen } from './enfant.js';
 import { openFiches, parentsScreen } from './espace.js';
@@ -145,7 +145,7 @@ const SETTINGS_PAGES = [
     return when ? `Dernière : le ${when}` : 'Pas encore de sauvegarde';
   }, () => [backupCard()]],
   ['appareil', '📱', 'Cet appareil', () => (isStandalone() ? 'Code parental, vérifier l’affichage' : 'Installer l’icône, code parental, vérifier l’affichage'),
-    () => [isStandalone() ? null : installCard(), parentCodeCard(), verifCard()]],
+    () => [isStandalone() ? null : installCard(), parentCodeCard(), biometrieCard(), verifCard()]],
   ['vieprivee', '🔒', 'Vie privée', () => 'Vos données, vos droits, tout effacer', () => viePriveeContenu()],
   ['apropos', 'ℹ️', 'À propos', () => `Version ${APP.version} · nouveautés · contact`, () => [aboutCard()]],
 ];

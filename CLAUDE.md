@@ -26,6 +26,8 @@ Interface et commentaires en français.
 - Navigation : chaque écran a son bouton Retour en haut à gauche (`topBar({ onBack })` ou `cornerActions`), marqué
   `data-retour` ; le bouton Retour du navigateur et le geste d'Android font la même chose (`navigation.js`).
   Dans l'app installée sur iPhone, glisser depuis le bord gauche aussi (`geste-retour.js`, `ONLY=geste`).
+- Espace parents : code parental, ou Face ID / Touch ID sur iPhone et iPad (`biometrie.js`, `ONLY=biometrie`), au choix du parent ;
+  le code reste toujours valable, et l'identifiant de la clé n'entre jamais dans une sauvegarde.
 - Vie privée : toute donnée nouvelle, gardée ou envoyée, se décrit dans `parents/vie-privee.js` (et la date
   `APP.viePrivee`), et s'efface avec « Tout effacer » (`effacement.js`). Rien ne part de l'appareil.
 - Styles : `css/`, un fichier par sujet, chargés dans l'ordre de `index.html` (l'ordre compte). Couleurs et arrondis
@@ -37,8 +39,9 @@ Interface et commentaires en français.
 - Programme par classe dans `programs.js` : `[idDuJeu, niveauMin, niveauMax]`.
 - Nouvelle version : mettre à jour `version` dans `package.json` et `APP.version` dans `app/js/config.js`,
   et ajouter une entrée en tête de `CHANGELOG` dans ce même fichier (les tests vérifient la cohérence).
-- Vérifier avant de pousser : `npm test` (ESLint, puis tests unitaires) puis `npm run test:e2e` (mise en page sur 14 iPhone (dont 3 en paysage), 12 iPad, 8 Android
-  et 3 grands écrans (voiture, ordinateur 1080p, portable), portrait et paysage).
+- Vérifier avant de pousser : `npm test` (ESLint, puis tests unitaires) puis `npm run test:e2e` (mise en page sur 14 iPhone (dont 3 en paysage),
+  l'iPhone Duo (5 tailles), 12 iPad, 8 Android et 5 grands écrans (voitures, ordinateur 1080p, portable), portrait et paysage).
+  Un écran en paysage de 640 points de haut ou moins a la mise en page du téléphone couché (`max-height: 640px`).
 - Couleurs : texte courant ≥ 4,5:1, gros texte (24 px, ou 18,66 px en gras) ≥ 3:1, bords des champs et
   contour de focus ≥ 3:1 ; texte blanc sur une couleur de rubrique ≥ 4,5:1. Jamais d'information portée par
   la couleur seule. Contrôlé par `PARTS=a11y npm run test:e2e` (contrastes, axe-core, clavier).

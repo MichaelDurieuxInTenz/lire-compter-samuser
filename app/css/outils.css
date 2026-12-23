@@ -38,7 +38,7 @@
   .home.has-featured .home-grid.n9 .domain-tile .domain-icon { font-size: 1.4rem; }
   .a11y-text-large .home.has-featured .home-grid.n9 .domain-tile { font-size: 0.75rem; }
 }
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .home-grid.n9 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
   .home-grid.n9 .domain-tile { flex-direction: column; gap: 0; min-height: 60px; font-size: 0.85rem; padding: 4px; }
   .home-grid.n9 .domain-tile .domain-icon { font-size: 1.4rem; }
@@ -76,7 +76,7 @@
 .outil-nombre[hidden] { display: none; }
 
 /* téléphone en paysage : peu de hauteur, tout se resserre */
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .screen.outil { gap: 2px; }
   .outil-consigne { font-size: 1rem; padding: 4px 12px; }
   .outil-retour { font-size: 1rem; }
@@ -115,7 +115,7 @@
 .cadre .case { width: var(--case); height: var(--case); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px var(--field-line); }
 .cadre .case .jeton { width: 76%; height: 76%; }
 .cadre .case .jeton.jaune { outline-offset: calc(var(--case) * -0.22); }
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .cadres { --case: min(56px, 14vh); flex-wrap: nowrap; }
 }
 /* pendant un défi, la consigne et sa réponse prennent de la place : deux cadres un peu plus petits */
@@ -126,7 +126,7 @@
   :is(.a11y-text-large, .a11y-big-targets) .outil-btn { font-size: 0.9rem; padding: 4px 10px; gap: 4px; }
   :is(.a11y-text-large, .a11y-big-targets) .outil.en-defi .cadres.n20 { --case: min(50px, 13vw, 7.5vh); }
 }
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .outil.en-defi .cadres { --case: min(52px, 12vh); }
   :is(.a11y-text-large, .a11y-big-targets) .outil-consigne { font-size: 0.9rem; padding: 2px 10px; }
 }
@@ -134,7 +134,7 @@
 /* ---------- 1.24.1 : texte agrandi, grandes cibles ou texte espacé (a11y.js) sur un téléphone ----------
    La consigne du défi, la réponse (« Pas encore… ») et le titre se resserrent (sans l'espacement des
    lettres, qui les faisait passer sur trois lignes) : l'outil et ses boutons restent dans l'écran */
-@media (orientation: portrait) and (max-width: 500px), (orientation: landscape) and (max-height: 520px) {
+@media (orientation: portrait) and (max-width: 500px), (orientation: landscape) and (max-height: 640px) {
   :is(.a11y-text-large, .a11y-big-targets, .a11y-spacing) .screen.outil { gap: 2px; }
   :is(.a11y-text-large, .a11y-big-targets, .a11y-spacing) .screen.outil .top-bar > :nth-child(2) { font-size: 1.05rem; letter-spacing: 0.02em; }
   :is(.a11y-text-large, .a11y-big-targets, .a11y-spacing) .outil-consigne {

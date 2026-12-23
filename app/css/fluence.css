@@ -88,7 +88,7 @@
 .fl-benchmark { margin-top: 10px; }
 .fl-tile { background: var(--bg); border-radius: var(--r-m); padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
 
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .screen.play.play-fluence { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: stretch; }
   /* pendant la lecture, la colonne de droite est à l'adulte : le chronomètre et ses boutons (la consigne a été dite) */
   .screen.play.play-fluence:has(.fluence-zone:not([data-phase="brief"])) { grid-template-areas: "top top" "stage zone" "stage zone"; }

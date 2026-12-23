@@ -176,7 +176,7 @@
 .map-clue-arrow { font-size: 2rem; line-height: 1; color: var(--accent-dark); }
 .map-clue .map-clue-flag { width: 66px; filter: drop-shadow(0 3px 0 var(--line)); }
 
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .pz-board { width: min(100%, calc((100dvh - 90px) * var(--cols) / var(--rows))); }
   .pz-model { height: 48px; }
   .memory-grid { gap: 6px; width: min(100%, calc((100dvh - 80px) * var(--cols) / var(--rows))); }
@@ -254,7 +254,7 @@
 .trace-word-part.spaced { margin-left: 0.45em; }
 .trace-word .on { color: var(--accent-dark); background: var(--accent-soft); border-bottom: 4px solid currentColor; border-radius: 6px 6px 0 0; padding: 0 3px; }
 
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .trace-drawing { width: min(100%, calc(100dvh - 76px)); }
   .trace-btn { width: 48px; height: 48px; }
   .trace-word.long { font-size: 1rem; letter-spacing: 0; }
@@ -347,7 +347,7 @@
 .frac-d { padding-top: 1px; }
 .frac-words { font-size: 0.95rem; text-align: center; }
 .choices-fractions .choice { min-height: 96px; padding: 6px 2px; }
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .stage-fraction .fraction-disc svg, .fraction-shade.fraction-disc svg { width: min(220px, calc(100dvh - 130px)); }
   .stage-fraction .fraction-bar svg, .fraction-shade.fraction-bar svg { width: min(100%, calc(var(--ratio) * min(120px, 30dvh))); }
   .choices-parts .choice { min-height: 84px; }
@@ -376,7 +376,7 @@
   .chrono-result p { font-size: 1.05rem; }
 }
 
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .setclock-dial { width: min(100%, calc(100dvh - 80px)); }
   .setclock-zone { gap: 8px; }
   .clock-btn { min-height: 46px; font-size: 1.05rem; }

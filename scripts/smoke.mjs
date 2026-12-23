@@ -18,6 +18,7 @@
 //                  d'autres réglages)
 //         ONLY=a11y   (seulement toucher sans glisser, clavier, sous-titres ; PARTS=a11y y ajoute contrastes et axe-core)
 //         ONLY=secours (seulement : jamais de page vide, si un fichier n'arrive pas)
+//         ONLY=biometrie (seulement : Face ID ou Touch ID à la place du code parental)
 //         ONLY=geste  (seulement : glisser depuis le bord gauche, dans l'app installée sur iPhone)
 //         ONLY=demo   (seulement la main qui montre le geste au premier lancement)
 //         ONLY=fiches   (seulement les fiches à imprimer : aperçu, plusieurs jeux, impression A4 en PDF)
@@ -3173,6 +3174,82 @@ async function secoursChecks() {
 }
 
 /**
+ * Face ID ou Touch ID à la place du code parental (biometrie.js), avec un faux lecteur dans Chromium : proposé
+ * seulement sur iPhone et iPad, activé dans les Réglages, puis demandé tout seul ; le code reste valable.
+ */
+async function biometrieChecks() {
+  const ouvrir = async (userAgent) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'fr-FR', userAgent });
+    const page = await context.newPage();
+    page.on('pageerror', (e) => errors.push(`Face ID : ${e.message}`));
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('WebAuthn.enable');
+    const { authenticatorId } = await cdp.send('WebAuthn.addVirtualAuthenticator', {
+      options: { protocol: 'ctap2', transport: 'internal', hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true },
+    });
+    await page.goto(BASE);
+    await setStore(page, `store.profiles['alice'].grade = 'CP'; store.settings = { ...store.settings, parentCode: '${TEST_CODE}' };`);
+    await goProfiles(page);
+    const reconnu = (oui) => cdp.send('WebAuthn.setUserVerified', { authenticatorId, isUserVerified: oui });
+    const reglages = async () => {
+      await page.click('[data-tab="reglages"]');
+      await page.click('[data-settings-page="appareil"]');
+      await page.waitForSelector('[data-parent-code]');
+      await page.waitForTimeout(200);
+    };
+    return { context, page, reconnu, reglages };
+  };
+  const iphone = await ouvrir('Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3.1 Mobile/15E148 Safari/604.1');
+  const { page } = iphone;
+  await page.click('.parent-btn');
+  await page.waitForSelector('.gate[data-gate="code"]');
+  if (await page.locator('.gate-bio').count()) fail('Face ID : proposé à la barrière sans avoir été activé');
+  await passGate(page);
+  await iphone.reglages();
+  await page.click('[data-biometrie-bouton="activer"]');
+  await page.waitForSelector('[data-biometrie-bouton="couper"]');
+  if ((await page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY)).includes('biometrie')) fail('Face ID : la clé ne doit pas être dans les données sauvegardées');
+  // reconnu : l'espace parents s'ouvre sans code
+  await goProfiles(page);
+  await page.click('.parent-btn');
+  await page.waitForSelector('.parents');
+  // pas reconnu : la barrière reste, le bouton le dit, le code marche encore
+  await iphone.reconnu(false);
+  await goProfiles(page);
+  await page.click('.parent-btn');
+  await page.waitForSelector('.gate[data-gate="code"] .gate-bio:not([disabled])');
+  await page.click('.gate-bio');
+  await page.waitForFunction(() => /Pas reconnu/.test(document.querySelector('.gate-error')?.textContent || ''));
+  // trois mauvais codes : l'attente, que Face ID peut lever
+  for (let k = 0; k < 3; k++) {
+    await page.fill('.gate-code', '1357');
+    await page.click('.gate-form button[type="submit"]');
+  }
+  await page.waitForSelector('.gate[data-gate="attente"] .gate-bio');
+  await iphone.reconnu(true);
+  await page.click('.gate-bio');
+  await page.waitForSelector('.parents');
+  // coupé : le code seul
+  await iphone.reglages();
+  await page.click('[data-biometrie-bouton="couper"]');
+  await page.waitForSelector('[data-biometrie-bouton="activer"]');
+  await goProfiles(page);
+  await page.click('.parent-btn');
+  await page.waitForSelector('.gate[data-gate="code"]');
+  if (await page.locator('.gate-bio').count()) fail('Face ID : encore proposé après « Revenir au code seul »');
+  await passGate(page);
+  await iphone.context.close();
+  // ailleurs que sur iPhone et iPad : rien n'est proposé
+  const android = await ouvrir('Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36');
+  await android.page.click('.parent-btn');
+  await passGate(android.page);
+  await android.reglages();
+  if (await android.page.locator('[data-biometrie]').isVisible()) fail('Face ID : proposé sur Android');
+  await android.context.close();
+  console.log('✔ Face ID ou Touch ID : activé dans les réglages, ouvre l’espace parents, le code reste valable, iPhone et iPad seulement');
+}
+
+/**
  * L'app installée sur iPhone : glisser le doigt depuis le bord gauche touche le bouton de retour de l'écran
  * (js/geste-retour.js) ; pas ailleurs, ni sur ce qu'on fait glisser dans un jeu.
  */
@@ -3555,6 +3632,8 @@ if ((!ONLY && PARTS.includes('scenario')) || ONLY?.includes('fiches')) await che
 if ((!ONLY && (PARTS.includes('scenario') || PARTS.includes('a11y'))) || ONLY?.includes('a11y')) await a11yChecks();
 // glisser depuis le bord : avec l'accessibilité et le parcours complet, ou seul (ONLY=geste)
 if ((!ONLY && (PARTS.includes('scenario') || PARTS.includes('a11y'))) || ONLY?.includes('geste')) await gesteChecks();
+// Face ID ou Touch ID : avec l'accessibilité et le parcours complet, ou seul (ONLY=biometrie)
+if ((!ONLY && (PARTS.includes('scenario') || PARTS.includes('a11y'))) || ONLY?.includes('biometrie')) await biometrieChecks();
 // jamais de page vide : avec l'accessibilité et le parcours complet, ou seul (ONLY=secours)
 if ((!ONLY && (PARTS.includes('scenario') || PARTS.includes('a11y'))) || ONLY?.includes('secours')) await secoursChecks();
 // la main qui montre le geste : avec le parcours complet, ou seule (ONLY=demo)
@@ -3563,8 +3642,8 @@ if ((!ONLY && !PLAY && PARTS.includes('scenario')) || ONLY?.includes('demo')) aw
 // ---------------------------------------------------------------- Mise en page : tous les iPhone
 
 // Tailles d'écran (points CSS) de l'iPhone 6 à l'iPhone 17 Pro Max (portrait et paysage),
-// des iPad, des principaux Android (le plus étroit : 360 points) et de 3 grands écrans en paysage :
-// 14 iPhone (dont 3 en paysage), 12 iPad, 8 Android et 3 grands écrans.
+// des iPad, des principaux Android (le plus étroit : 360 points) et de grands écrans en paysage :
+// 14 iPhone (dont 3 en paysage), 5 pour l'iPhone Duo, 12 iPad, 8 Android et 5 grands écrans.
 const DEVICES = [
   { name: 'iPhone 6-7-8-SE', width: 375, height: 667 },
   // l'app dans Safari, pas installée : les barres du navigateur ne laissent que 547 points de haut
@@ -3579,6 +3658,13 @@ const DEVICES = [
   { name: 'iPhone 14-15 Pro Max-15-16 Plus', width: 430, height: 932 },
   { name: 'iPhone 16-17 Pro-17', width: 402, height: 874 },
   { name: 'iPhone 16-17 Pro Max', width: 440, height: 956 },
+  // iPhone Duo (pliant) : tailles publiées par des sites de mesure, pas par Apple (décembre 2026). Plié, puis ouvert ;
+  // « dans Safari » : ce que ses barres laissent à la page
+  { name: 'iPhone Duo plié', width: 466, height: 678 },
+  { name: 'iPhone Duo plié dans Safari', width: 382, height: 580 },
+  { name: 'iPhone Duo ouvert', width: 890, height: 626 },
+  { name: 'iPhone Duo ouvert portrait', width: 626, height: 890 },
+  { name: 'iPhone Duo ouvert dans Safari', width: 951, height: 543 },
   // téléphones en paysage
   { name: 'iPhone 6-7-8-SE paysage', width: 667, height: 375 },
   { name: 'iPhone 12-13-14 paysage', width: 844, height: 390 },
@@ -3607,6 +3693,9 @@ const DEVICES = [
   { name: 'iPad Pro 13" (M4) paysage', width: 1376, height: 1032 },
   // grands écrans en paysage (css/grand-ecran.css, fin : accueil sur toute la largeur, jeux en deux colonnes)
   { name: 'Écran de voiture (Tesla)', width: 1600, height: 900 },
+  // depuis l'été 2026, le navigateur de la voiture agrandit tout : mesures de conducteurs, voiture garée
+  { name: 'Tesla Model Y 2026', width: 1306, height: 735 },
+  { name: 'Tesla Model 3 et Y plus anciennes', width: 773, height: 601 },
   { name: 'Ordinateur 1080p', width: 1920, height: 1080 },
   { name: 'Portable', width: 1366, height: 768 },
 ];

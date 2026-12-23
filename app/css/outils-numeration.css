@@ -161,7 +161,7 @@
   :is(.a11y-text-large, .a11y-big-targets) .outil.en-defi .balance-panneau { gap: 2px; }
 }
 /* téléphone en paysage : le dessin à gauche, le nombre et les boutons à droite */
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .base-dix-corps { flex-direction: row; align-items: stretch; gap: 12px; }
   .base-dix-tapis { max-height: none; }
   .base-dix-panneau { justify-content: center; width: min(270px, 40vw); }
