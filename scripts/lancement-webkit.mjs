@@ -5,7 +5,7 @@
 // L'app est ouverte une première fois sans la voix (la référence), puis la voix se télécharge en entier ; elle est
 // ensuite relancée plusieurs fois, à froid. Échec si elle garde trop de fichiers, ou s'ouvre bien plus lentement.
 //
-// Usage : npm run test:webkit   (Ubuntu : apt-get install webkit2gtk-driver xvfb imagemagick dbus-x11)
+// Usage : npm run test:webkit   (Ubuntu 24.04 : apt-get install webkit2gtk-driver xvfb imagemagick dbus-x11)
 //   APP=/chemin/vers/app : une autre version de l'app ; CAPTURE=image.png : l'écran du dernier lancement
 //
 // Ce n'est pas un iPhone : même façon de ranger les fichiers, mais un disque et un processeur bien plus rapides.
@@ -87,7 +87,7 @@ async function toutEstGarde() {
 }
 
 if (!existsSync(NAVIGATEUR)) {
-  console.error('WebKitGTK manque : sudo apt-get install webkit2gtk-driver xvfb imagemagick dbus-x11');
+  console.error('WebKitGTK manque (Ubuntu 24.04) : sudo apt-get install webkit2gtk-driver xvfb imagemagick dbus-x11');
   process.exit(1);
 }
 const paquets = JSON.parse(readFileSync(join(APP, 'voix/manifest.json'), 'utf8')).paquets.map(({ nom }) => nom);
