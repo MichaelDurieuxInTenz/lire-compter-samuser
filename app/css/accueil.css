@@ -73,7 +73,7 @@
   .home-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .home-grid .domain-tile:last-child:nth-child(odd) { grid-column: auto; }
 }
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .home-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .home-grid .domain-tile:last-child:nth-child(odd) { grid-column: auto; }
   .domain-tile { min-height: 60px; flex-direction: row; gap: 8px; font-size: 1rem; }

@@ -2,7 +2,7 @@
    Téléphone en paysage : le dessin à gauche, la consigne et les réponses
    à droite ; « Bravo ! » s'affiche en bulle flottante en haut.
    ===================================================================== */
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .choices-seek { width: min(100%, calc((100dvh - 120px) * var(--cols) / var(--rows))); margin-top: 4px; }
   .screen {
     max-width: 1000px;

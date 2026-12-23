@@ -185,7 +185,7 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
 
 /* téléphone en paysage avec grandes cibles : le pavé numérique occupe toute la hauteur de droite,
    la consigne passe à gauche, au-dessus du calcul */
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .a11y-big-targets .screen.play.play-keypad:has(> .stage), .a11y-text-large .screen.play.play-keypad:has(> .stage) {
     grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "top top" "instr zone" "stage zone";
   }
@@ -429,7 +429,7 @@ body.a11y-contrast { --page-bg: #fff !important; background: #fff !important; co
 .a11y-big-targets .setting input[type="checkbox"] { width: 64px; height: 40px; }
 /* téléphone en paysage (peu de hauteur) : les cibles des jeux les plus chargés restent grandes (52 px,
    au-delà des 44 px recommandés), un peu moins que 64 px, pour que tout tienne sans défiler */
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .a11y-big-targets .order-item { min-height: 52px !important; line-height: 1.1; }
   .a11y-big-targets .order-items { gap: 10px; }
   /* dictée de mots longs : 7 à 9 lettres sur deux lignes */

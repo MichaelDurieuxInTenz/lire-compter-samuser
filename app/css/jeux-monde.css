@@ -34,7 +34,7 @@
 .cube-left { fill: #f2a43a; }
 .cube-right { fill: #d97f27; }
 
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .sym-grid { width: min(100%, calc((100dvh - 90px) * var(--cols) / var(--rows))); }
   .choices-answers .choice { font-size: 1.05rem; }
   /* trois réponses côte à côte (94 points chacune sur iPhone SE) : un mot de 9 lettres (« Amsterdam »,
@@ -89,7 +89,7 @@
 .pay-add { border-radius: var(--r-m); padding: 4px; }
 .pay-add:active { transform: translateY(3px); }
 /* téléphone en paysage : la caisse, les pièces et le bouton tiennent à côté du dessin */
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .pay { gap: 6px; }
   .pay-tray { min-height: 48px; padding: 4px; }
   .pay-buttons { gap: 6px; }
@@ -130,7 +130,7 @@
 .cal-day { font-weight: 700; font-size: 0.95rem; padding: 3px 0; border-radius: var(--r-s); }
 .cal-day.mark { outline: 3px solid var(--accent); background: var(--accent-soft); }
 
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .price-item { font-size: min(80px, 20dvh); }
   .stage-money { max-width: 100%; }
   .cal-day { padding: 1px 0; font-size: 0.85rem; }
@@ -142,7 +142,7 @@
 .tangram-hole { fill: #fff; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 4 3; }
 .tangram-choice svg { display: block; width: min(56px, 13vw); height: auto; }
 .choice-piece { fill: var(--accent); stroke: var(--accent-dark); stroke-width: 2; }
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .stage-tangram svg { width: min(220px, calc(100dvh - 110px)); }
 }
 

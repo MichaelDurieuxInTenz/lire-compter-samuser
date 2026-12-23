@@ -94,7 +94,7 @@
 .picross-zone .validate-btn { min-height: 56px; padding: 0 14px; font-size: 1.2rem; }
 .play-picross .feedback { min-height: 56px; }
 
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .matrix, .play:has(.choices-figures.n4) .matrix { width: min(100%, calc(100dvh - 70px)); }
   /* texte agrandi ou grandes cibles : la barre du haut est plus haute (boutons de 64 px) */
   :is(.a11y-text-large, .a11y-big-targets) :is(.matrix, .play:has(.choices-figures.n4) .matrix) { width: min(100%, calc(100dvh - 84px)); }
@@ -152,7 +152,7 @@
   .choices-steps.n4 .choice { min-height: 76px; }
   .step-emoji { font-size: calc(var(--scale, 1) * min(34px, 9vw)); }
 }
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   /* en paysage, les 5 images tiennent sur une rangée */
   .order.captions .order-items.n5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .order.captions .order-items.n5 .order-item, .order.captions .order-items.n5 .order-item:nth-child(4) { grid-column: auto; }
@@ -186,7 +186,7 @@
 .choices-arrows .choice { min-height: 52px; padding: 6px; }
 .choices-arrows .drawing-choice svg { height: 38px; }
 
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .stage-drawing svg, .drawing-quadrillage svg { height: min(260px, calc(100dvh - 96px)); }
   .drawing-panneau svg { height: min(170px, calc(100dvh - 120px)); }
   .drawing-choice svg { height: min(84px, calc((100dvh - 150px) / 2)); }
@@ -207,7 +207,7 @@
 .stage-drawing.drawing-semaine svg { width: min(100%, 460px); }
 .stage-drawing.drawing-thermo svg { height: min(240px, 34vh); height: min(240px, 34dvh); }
 .drawing-choice.drawing-thermo svg, .drawing-choice.drawing-manche svg, .drawing-choice.drawing-eolienne svg { height: min(100px, 15vh); height: min(100px, 15dvh); }
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .stage-drawing.drawing-phases svg, .stage-drawing.drawing-systeme svg, .stage-drawing.drawing-semaine svg,
   .stage-drawing.drawing-terre svg, .stage-drawing.drawing-chemin-soleil svg, .stage-drawing.drawing-constellation svg,
   .stage-drawing.drawing-ombre svg { width: 100%; max-height: calc(100dvh - 96px); }
@@ -222,7 +222,7 @@
 .choices-circuits { grid-template-columns: minmax(0, 1fr) !important; gap: 10px; }
 .choices-circuits .choice { min-height: 0; padding: 4px 6px; }
 .choices-circuits .drawing-choice svg { height: clamp(70px, calc((100vh - 300px) / 3), 160px); height: clamp(70px, calc((100dvh - 300px) / 3), 160px); }
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .choices-circuits { gap: 6px; }
   .choices-circuits .choice { padding: 2px 6px; }
   .choices-circuits .drawing-choice svg { height: calc((100dvh - 90px) / 3); }
@@ -363,7 +363,7 @@ button.share-give:active { transform: translateY(3px); }
 .key.hint { animation: glow 1s ease-in-out infinite; box-shadow: 0 5px 0 var(--hint-dark), 0 0 0 4px var(--hint) inset; }
 .play-column .feedback, .play-share .feedback { min-height: 64px; }
 
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .column-sum { --cell: min(48px, 11dvh); padding: 4px 14px 8px; }
   .column-sum.mini { --cell: min(26px, 6.4dvh); }
   .choices-columns { gap: 8px; }
@@ -460,7 +460,7 @@ button.share-give:active { transform: translateY(3px); }
 .bm-choice .bm-seg { height: 1.8em; }
 .play[data-game="schemas"] .key { min-height: 54px; }
 
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .chart-svg { max-height: calc(100dvh - 104px); }
   .stage-chart { padding: 6px 8px 8px; }
   .chart-table td { font-size: 1.15rem; }
@@ -499,7 +499,7 @@ button.share-give:active { transform: translateY(3px); }
 .body-badge text { fill: #1b6b3a; font-size: 9px; font-weight: 700; text-anchor: middle; }
 .body-clue .body-clue-text { overflow-wrap: anywhere; }
 
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .body-svg { height: min(380px, calc(100dvh - 76px)); }
 }
 

@@ -4,7 +4,7 @@
    s'étalent sur la largeur, et dans les jeux le dessin passe à gauche, la consigne et les réponses
    à droite. Les tablettes (iPad, Galaxy Tab) ne sont pas concernées.
    ===================================================================== */
-@media (orientation: landscape) and (min-width: 1300px) and (min-height: 600px) and (min-aspect-ratio: 3/2) {
+@media (orientation: landscape) and (min-width: 1300px) and (min-height: 641px) and (min-aspect-ratio: 3/2) {
   .screen.home, .screen.domain, .screen.profiles, .screen.album, .screen.results {
     max-width: min(1240px, calc(100vw / var(--zoom, 1) - 64px));
   }

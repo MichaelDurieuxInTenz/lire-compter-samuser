@@ -164,7 +164,7 @@ html:has(.screen.play) { scroll-padding-top: calc(var(--safe-top) + 72px); }
 .stage-text.long .text-body { font-size: 1.05rem; line-height: 1.4; font-weight: 600; }
 /* tout sauf le téléphone en paysage (qui a sa mise en page, plus bas) : en portrait, et sur tablette
    ou ordinateur en paysage (l'iPad mini en paysage, agrandi, a moins de place qu'un iPhone SE) */
-@media (orientation: portrait), (min-height: 521px) {
+@media (orientation: portrait), (min-height: 641px) {
   /* un long texte du CM sur un petit écran : l'écran ne défile pas, c'est le texte qui défile
      dans sa boîte (le titre et « Écouter le texte » restent visibles), les réponses en dessous */
   .screen.play:has(.stage-text.long) { height: calc(100vh / var(--zoom, 1)); height: calc(100dvh / var(--zoom, 1)); }
@@ -181,12 +181,12 @@ html:has(.screen.play) { scroll-padding-top: calc(var(--safe-top) + 72px); }
 }
 /* écran peu haut une fois agrandi : téléphone en portrait jusqu'à 760 px, tablette en paysage
    jusqu'à 851 px (agrandie 1,12 fois, voir --zoom) */
-@media (orientation: portrait) and (max-height: 760px), (orientation: landscape) and (min-height: 521px) and (max-height: 851px) {
+@media (orientation: portrait) and (max-height: 760px), (orientation: landscape) and (min-height: 641px) and (max-height: 851px) {
   /* cinq réponses en phrases (« Quel genre de texte ? ») : deux colonnes */
   .choices-sentences.n5, .choices-sentences.n6 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .choices-sentences.n5 .choice:last-child { grid-column: 1 / -1; }
 }
-@media (orientation: landscape) and (min-height: 521px) and (max-height: 851px) {
+@media (orientation: landscape) and (min-height: 641px) and (max-height: 851px) {
   /* un texte à lire sur tablette en paysage : quatre réponses sur deux colonnes, pour garder de la
      place au texte (sur iPad mini, il n'en resterait que deux lignes) */
   .screen.play:has(.stage-text) .choices-sentences.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
@@ -240,9 +240,11 @@ mark.hl { background: none; color: var(--accent-dark, var(--ink)); font-weight: 
   border-radius: var(--r-m); border: 3px solid var(--field-line); background: var(--card);
 }
 .text-input { font-size: 1.1rem; width: 150px; text-align: left; }
-.gate-error { color: var(--bad-dark); min-height: 1.4em; }
+.gate-error { text-align: center; color: var(--bad-dark); min-height: 1.4em; }
 /* code parental : les chiffres tapés sont cachés (un enfant qui regarde l'écran ne les lit pas) */
 .gate-code { -webkit-text-security: disc; letter-spacing: 0.3em; }
+.gate-bio { min-height: 56px; font-size: 1.1rem; }
+.biometrie-card[hidden] { display: none; }
 .gate-intro { max-width: 30em; text-align: center; font-size: 1.05rem; }
 .gate-new-code { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .gate-field { display: flex; flex-direction: column; align-items: center; gap: 4px; font-weight: 700; font-size: 1rem; }
