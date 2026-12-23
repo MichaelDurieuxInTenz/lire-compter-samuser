@@ -31,7 +31,7 @@ function pourLesParents() {
         'Les étoiles, les niveaux, les réponses à revoir, la date et la durée des parties.',
         'Vos réglages, dont le code parental et les aides d’accessibilité. Ces aides peuvent révéler un besoin particulier : elles restent elles aussi sur l’appareil.',
         'Les histoires que vous enregistrez avec votre voix.'),
-      p('Face ID ou Touch ID, si vous l’activez : iOS vérifie votre visage ou votre empreinte, et l’app ne les reçoit jamais. Elle garde seulement un identifiant. iOS range la clé « Espace parents », sans aucun prénom, dans l’app Mots de passe. Si le trousseau iCloud est activé, Apple la synchronise entre vos appareils.'),
+      p('Face ID ou Touch ID, si vous l’activez : iOS vérifie votre visage ou votre empreinte, et l’app ne les reçoit jamais. Elle garde seulement un identifiant, et le fait de vous l’avoir déjà proposé. iOS range la clé « Espace parents », sans aucun prénom, dans l’app Mots de passe. Si le trousseau iCloud est activé, Apple la synchronise entre vos appareils.'),
       p('L’app n’envoie rien de tout cela. Son auteur ne peut ni le voir, ni le retrouver. Ces données servent seulement à faire jouer votre enfant à son niveau et à vous montrer ses progrès.'),
       p('Pas de compte, pas de publicité, pas de mesure d’audience, pas de cookie déposé par l’app.')),
     carte('Ce qui passe par Internet',

@@ -501,7 +501,9 @@ async function main() {
           remplir(document.querySelector('.gate-input'), String(a * b - c));
         } else for (const champ of document.querySelectorAll('.gate-code')) remplir(champ, code);
       }, etat, CODE_PARENTAL);
-      await pilote.toucher(etat === 'nouveau' ? '[data-save-code]' : '.gate-form button[type="submit"]');
+      // Face ID, proposé une fois après le code : « Non merci » (le simulateur n'a pas de visage)
+      const suite = { nouveau: '[data-save-code]', biometrie: '[data-biometrie-bouton="plus-tard"]' };
+      await pilote.toucher(suite[etat] || '.gate-form button[type="submit"]');
       await attendre(pilote, `.parents, .gate:not([data-gate="${etat}"])`);
     }
     await attendre(pilote, '.parents');

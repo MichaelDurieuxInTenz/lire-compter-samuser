@@ -2,7 +2,9 @@
 // oublié (règles dans code-parental.js).
 
 import { topBar } from '../barre.js';
-import { activerBiometrie, biometrieActive, biometriePossible, couperBiometrie, verifierBiometrie } from '../biometrie.js';
+import {
+  activerBiometrie, biometrieActive, biometrieAProposer, biometriePossible, couperBiometrie, noterProposee, verifierBiometrie,
+} from '../biometrie.js';
 import {
   apresErreur, attente, ATTENTE_OUBLI_MS, calculDifficile, calculOubli, CODE_LENGTH, dureeEnClair, etapeOubli, problemeCode,
 } from '../code-parental.js';
@@ -31,12 +33,16 @@ function setGateState(state) {
   }
 }
 
+const BIOMETRIE_CONSEIL = 'Pour ouvrir l’espace parents sans taper le code. À éviter si votre enfant déverrouille cet appareil avec son visage, son doigt ou le code de l’appareil : il pourrait entrer aussi.';
+const REFUSEE = 'Rien n’a changé : la demande a été refusée ou annulée.';
+
 /**
  * La barrière de l'espace parents (et du temps de jeu en plus) : le code parental, à chaque fois.
  * Pas encore de code : d'abord un calcul d'adulte, pour qu'un enfant ne puisse pas choisir le code ;
  * puis on choisit le code (deux fois). Code oublié : un calcul plus dur, puis 5 minutes d'attente avant
  * de choisir le nouveau. Trois erreurs de suite : une attente (30 s, puis 2 min, 10 min, 30 min).
- * Face ID ou Touch ID, s'il est activé dans les Réglages, ouvre à la place du code, même pendant une attente.
+ * Face ID ou Touch ID, s'il est activé, ouvre à la place du code, même pendant une attente. Il est proposé une seule
+ * fois, juste après le code ; ensuite, il se trouve dans les Réglages.
  * `mode` : 'code', 'calcul' ou 'nouveau' ; `why` : 'premier' (pas encore de code) ou 'oubli'.
  */
 export function parentGate(next, mode = store.settings.parentCode ? 'code' : 'calcul', why = 'premier', onCancel = null) {
@@ -50,7 +56,7 @@ export function parentGate(next, mode = store.settings.parentCode ? 'code' : 'ca
   // chaque écran a son titre (le titre de la page, lu par les lecteurs d'écran)
   const titles = {
     code: 'Espace parents : code parental', calcul: 'Espace parents : calcul', nouveau: 'Espace parents : choix du code',
-    attente: 'Espace parents : attente', patience: 'Espace parents : code oublié',
+    attente: 'Espace parents : attente', patience: 'Espace parents : code oublié', biometrie: 'Espace parents : Face ID ou Touch ID',
   };
   // le code oublié abandonné (retour, ou « J'ai retrouvé le code ») : tout sera à refaire
   const cancelOubli = () => setGateState({ ...gateState(), oubli: 0 });
@@ -89,6 +95,33 @@ export function parentGate(next, mode = store.settings.parentCode ? 'code' : 'ca
       quitte.abort();
     }, 500);
     return bouton;
+  };
+
+  // le bon code : on entre, après avoir proposé Face ID ou Touch ID la première fois
+  let aProposer = false;
+  biometrieAProposer().then((oui) => { aProposer = oui; });
+  const entrer = () => {
+    setGateState({});
+    if (!aProposer) return next();
+    noterProposee();
+    const activer = h('button', {
+      type: 'button', class: 'big-btn primary', 'data-biometrie-bouton': 'activer',
+      onclick: async () => {
+        activer.disabled = true;
+        const fait = await activerBiometrie();
+        activer.disabled = false;
+        if (!activer.isConnected) return; // retour touché entre-temps
+        if (fait) next();
+        else error.textContent = REFUSEE;
+      },
+    }, 'Activer');
+    screen('biometrie', h('div', { class: 'gate-form' },
+      h('h2', {}, 'Entrer avec Face ID ou Touch ID ?'),
+      h('p', { class: 'gate-intro' }, BIOMETRIE_CONSEIL),
+      h('div', { class: 'gate-actions' }, activer, h('button', { type: 'button', class: 'big-btn', 'data-biometrie-bouton': 'plus-tard', onclick: () => next() }, 'Non merci')),
+      error,
+      h('p', { class: 'muted small' }, 'Le code reste valable. Pour changer d’avis : Réglages → Cet appareil.')));
+    return null;
   };
 
   // trop d'erreurs : on attend, puis on peut réessayer
@@ -135,10 +168,8 @@ export function parentGate(next, mode = store.settings.parentCode ? 'code' : 'ca
     const input = codeInput('Code parental');
     const check = (e) => {
       e.preventDefault();
-      if (input.value === store.settings.parentCode) {
-        setGateState({});
-        next();
-      } else {
+      if (input.value === store.settings.parentCode) entrer();
+      else {
         wrong('Ce n’est pas le bon code.', () => { input.value = ''; input.focus(); });
       }
     };
@@ -189,8 +220,8 @@ export function parentGate(next, mode = store.settings.parentCode ? 'code' : 'ca
   const form = parentCodeForm({
     submitLabel: 'Enregistrer le code',
     onSaved: () => {
-      setGateState({}); // le code oublié est réglé
-      next();
+      if (why === 'oubli') aProposer = false; // l'ancien code n'a pas été donné : on ne propose rien
+      entrer(); // et le code oublié est réglé
     },
   });
   screen('nouveau', h('div', { class: 'gate-form' },
@@ -268,14 +299,14 @@ export function biometrieCard() {
         if (active) {
           await couperBiometrie();
           draw('C’est coupé : seul le code ouvre l’espace parents.');
-        } else draw(await activerBiometrie() ? 'C’est activé. Le code reste valable.' : 'Rien n’a changé : la demande a été refusée ou annulée.');
+        } else draw(await activerBiometrie() ? 'C’est activé. Le code reste valable.' : REFUSEE);
       },
     }, active ? 'Revenir au code seul' : 'Utiliser Face ID ou Touch ID');
     card.replaceChildren(...[
       h('h2', {}, 'Face ID ou Touch ID'),
       h('p', { class: 'muted small' }, active
         ? 'L’espace parents s’ouvre avec votre visage ou votre empreinte. Le code parental reste valable.'
-        : 'Pour ouvrir l’espace parents sans taper le code. À éviter si votre enfant déverrouille cet appareil avec son visage, son doigt ou le code de l’appareil : il pourrait entrer aussi.'),
+        : BIOMETRIE_CONSEIL),
       bouton,
       message ? h('p', { class: 'toast', role: 'status' }, message) : null,
     ].filter(Boolean));

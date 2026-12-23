@@ -9,6 +9,7 @@
 import { ceNavigateur } from './installation.js';
 
 const CLE = 'lire-et-compter:biometrie';
+const PROPOSEE = 'lire-et-compter:biometrie-proposee'; // déjà proposé à la barrière : on ne le redemande pas
 const DELAI_MS = 60_000;
 
 const auHasard = (n) => crypto.getRandomValues(new Uint8Array(n));
@@ -26,6 +27,17 @@ export const biometrieActive = () => Boolean(lireCle());
 export async function biometriePossible() {
   if (ceNavigateur().os !== 'ios' || !globalThis.PublicKeyCredential || !navigator.credentials) return false;
   try { return await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); } catch { return false; }
+}
+
+/** Faut-il le proposer après le code ? Une seule fois par appareil ; ensuite, c'est dans les Réglages. */
+export async function biometrieAProposer() {
+  try { if (localStorage.getItem(CLE) || localStorage.getItem(PROPOSEE)) return false; } catch { return false; }
+  return biometriePossible();
+}
+
+/** C'est proposé, ou le parent l'a trouvé tout seul : on n'en parle plus. */
+export function noterProposee() {
+  try { localStorage.setItem(PROPOSEE, '1'); } catch { /* navigation privée : rien n'est gardé */ }
 }
 
 /**
@@ -61,6 +73,7 @@ export async function activerBiometrie() {
     const donnees = getAuthenticatorData.call(cle.response);
     if (!reponseValable({ client, donnees, type: 'webauthn.create', defi, origine: location.origin })) return false;
     localStorage.setItem(CLE, enTexte(cle.rawId));
+    noterProposee();
     return true;
   } catch {
     return false;

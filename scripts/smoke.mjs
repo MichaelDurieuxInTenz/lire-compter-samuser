@@ -3175,7 +3175,7 @@ async function secoursChecks() {
 
 /**
  * Face ID ou Touch ID à la place du code parental (biometrie.js), avec un faux lecteur dans Chromium : proposé
- * seulement sur iPhone et iPad, activé dans les Réglages, puis demandé tout seul ; le code reste valable.
+ * seulement sur iPhone et iPad, une fois après le code ou dans les Réglages, puis demandé tout seul ; le code reste valable.
  */
 async function biometrieChecks() {
   const ouvrir = async (userAgent) => {
@@ -3199,13 +3199,47 @@ async function biometrieChecks() {
     };
     return { context, page, reconnu, reglages };
   };
-  const iphone = await ouvrir('Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3.1 Mobile/15E148 Safari/604.1');
+  const UA_IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3.1 Mobile/15E148 Safari/604.1';
+  const iphone = await ouvrir(UA_IPHONE);
   const { page } = iphone;
   await page.click('.parent-btn');
   await page.waitForSelector('.gate[data-gate="code"]');
-  if (await page.locator('.gate-bio').count()) fail('Face ID : proposé à la barrière sans avoir été activé');
-  await passGate(page);
+  if (await page.locator('.gate-bio').count()) fail('Face ID : demandé à la barrière sans avoir été activé');
+  // après le code, l'app le propose, une seule fois ; « Non merci » entre, et la fois d'après, le code seul suffit
+  const parLeCode = async () => {
+    await page.fill('.gate-code', TEST_CODE);
+    await page.click('.gate-form button[type="submit"]');
+  };
+  await page.waitForTimeout(300);
+  await parLeCode();
+  await page.waitForSelector('.gate[data-gate="biometrie"]');
+  await page.click('[data-biometrie-bouton="plus-tard"]');
+  await page.waitForSelector('.parents');
+  await goProfiles(page);
+  await page.click('.parent-btn');
+  await page.waitForTimeout(300);
+  await parLeCode();
+  await page.waitForSelector('.parents');
+  // proposé : refusé par iOS, on reste sur l'écran et on le dit ; accepté, on entre, et Face ID sert ensuite
+  await page.evaluate(() => localStorage.removeItem('lire-et-compter:biometrie-proposee'));
+  await goProfiles(page);
+  await page.click('.parent-btn');
+  await page.waitForTimeout(300);
+  await parLeCode();
+  await page.waitForSelector('.gate[data-gate="biometrie"]');
+  await iphone.reconnu(false);
+  await page.click('[data-biometrie-bouton="activer"]');
+  await page.waitForFunction(() => /refusée ou annulée/.test(document.querySelector('.gate-error')?.textContent || ''));
+  await iphone.reconnu(true);
+  await page.click('[data-biometrie-bouton="activer"]');
+  await page.waitForSelector('.parents');
+  await goProfiles(page);
+  await page.click('.parent-btn');
+  await page.waitForSelector('.parents');
+  // coupé, puis activé de nouveau dans les réglages
   await iphone.reglages();
+  await page.click('[data-biometrie-bouton="couper"]');
+  await page.waitForSelector('[data-biometrie-bouton="activer"]');
   await page.click('[data-biometrie-bouton="activer"]');
   await page.waitForSelector('[data-biometrie-bouton="couper"]');
   if ((await page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY)).includes('biometrie')) fail('Face ID : la clé ne doit pas être dans les données sauvegardées');
@@ -3239,6 +3273,21 @@ async function biometrieChecks() {
   if (await page.locator('.gate-bio').count()) fail('Face ID : encore proposé après « Revenir au code seul »');
   await passGate(page);
   await iphone.context.close();
+  // une famille qui commence : proposé dès que le code est choisi
+  const nouveau = await ouvrir(UA_IPHONE);
+  await setStore(nouveau.page, "store.settings = { ...store.settings, parentCode: '' };");
+  await goProfiles(nouveau.page);
+  await nouveau.page.click('.parent-btn');
+  await nouveau.page.waitForSelector('.gate[data-gate="calcul"]');
+  await nouveau.page.fill('.gate-input', String(gateAnswer(await nouveau.page.textContent('.gate-question'))));
+  await nouveau.page.click('.gate-form button[type="submit"]');
+  await nouveau.page.waitForSelector('.gate[data-gate="nouveau"]');
+  await nouveau.page.waitForTimeout(300);
+  await chooseCode(nouveau.page, TEST_CODE);
+  await nouveau.page.waitForSelector('.gate[data-gate="biometrie"]');
+  await nouveau.page.click('[data-biometrie-bouton="activer"]');
+  await nouveau.page.waitForSelector('.parents');
+  await nouveau.context.close();
   // ailleurs que sur iPhone et iPad : rien n'est proposé
   const android = await ouvrir('Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36');
   await android.page.click('.parent-btn');
@@ -3246,7 +3295,7 @@ async function biometrieChecks() {
   await android.reglages();
   if (await android.page.locator('[data-biometrie]').isVisible()) fail('Face ID : proposé sur Android');
   await android.context.close();
-  console.log('✔ Face ID ou Touch ID : activé dans les réglages, ouvre l’espace parents, le code reste valable, iPhone et iPad seulement');
+  console.log('✔ Face ID ou Touch ID : proposé une fois après le code, activé là ou dans les réglages, ouvre l’espace parents, le code reste valable, iPhone et iPad seulement');
 }
 
 /**

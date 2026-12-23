@@ -4,7 +4,7 @@
 
 export const APP = {
   name: 'Lire, compter et s’amuser\u00a0!',
-  version: '1.28.0',
+  version: '1.28.1',
   author: 'Michaël Durieux',
   viePrivee: '23\u00a0décembre\u00a02026', // date de la page « Vie privée » (parents/vie-privee.js)
   contact: 'Michael.Durieux@gmail.com', // remarques, bugs, idées d'évolution
@@ -12,6 +12,13 @@ export const APP = {
 
 /** Journal des modifications, de la plus récente à la plus ancienne. */
 export const CHANGELOG = [
+  {
+    version: '1.28.1',
+    date: '2026-12-23',
+    changes: [
+      'iPhone et iPad : après le code parental, l’app propose une fois d’utiliser Face ID ou Touch ID. C’est vous qui choisissez, et le code reste valable.',
+    ],
+  },
   {
     version: '1.28.0',
     date: '2026-12-23',
